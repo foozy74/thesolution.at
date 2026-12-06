@@ -12,7 +12,7 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 
-RUN apk add --no-cache curl
+RUN apk add --no-cache curl tini
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
@@ -31,4 +31,6 @@ ENV HOSTNAME="0.0.0.0"
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
     CMD curl -f http://localhost:3000/ || exit 1
 
+# tini als PID 1 räumt abgebrochene Healthcheck-curls ab (sonst Zombies unter next-server)
+ENTRYPOINT ["/sbin/tini", "--"]
 CMD ["node", "server.js"]
