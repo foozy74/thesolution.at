@@ -7,9 +7,9 @@ import { useTranslations } from "next-intl";
 const products = [
   { id: "pflegschaftskonto", logo: "/logos/pflegschaftskonto.svg", path: "https://pflegschaftskonto.at/", tags: ["LegalTech", "EU-OCR", "Österreich"], available: true },
   { id: "opengym", logo: "/logos/opengym.svg", path: "https://gym.thesolution.at/", tags: ["Fitness", "Self-Hosted", "Passkey"], available: true },
+  { id: "herthafirnbergEnergie", logo: "/logos/herthafirnberg-energie.svg", path: "https://herthafirnberg-energie.group/", tags: ["CleanTech", "Live-Telemetrie", "EAG / ElWOG"], available: true },
   { id: "analyseStock", logo: "/logos/analyse-stock.svg", path: "https://agent-eu.thesolution.at/", tags: ["AI", "Finance", "Analysis"], available: true },
   { id: "prediction", logo: "/logos/mirofish.svg", path: "https://prediction.thesolution.at/", tags: ["AI", "Prognose", "Simulation"], available: false },
-  { id: "matrix", logo: "/logos/matrix.svg", path: "/tools/product/matrix-eu", tags: ["Chat", "Video", "Kommunikation"], available: false },
 ];
 
 export default function ProductLandingPage() {

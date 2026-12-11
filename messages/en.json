@@ -339,7 +339,7 @@
     "solutionsTitle": "Our Solutions",
     "explore": "Explore Solution",
     "productsMetaTitle": "Products - thesolution.at | AI & SaaS Solutions",
-    "productsMetaDescription": "European SaaS products: PflegschaftsKonto.at, openGym, Analyse Stock Agent, Prediction Engine, and Matrix Messenger — GDPR-compliant with the highest data protection.",
+    "productsMetaDescription": "European SaaS & Clean-Tech products: PflegschaftsKonto.at, openGym, Hertha-Firnberg Energy Cell, Analyse Stock Agent, and Prediction Engine — GDPR-compliant with the highest data protection.",
     "productsTitle": "Our Products",
     "comingSoon": "Coming Soon",
     "pflegschaftskonto": {
@@ -354,9 +354,9 @@
       "name": "Prediction",
       "description": "Next-generation AI prediction engine. Make informed decisions through thousands of simulations in a digital sandbox."
     },
-    "matrix": {
-      "name": "Matrix",
-      "description": "Secure team communication - chat and video calls without Big Tech dependency. Coming soon."
+    "herthafirnbergEnergie": {
+      "name": "Hertha-Firnberg Energy Cell",
+      "description": "Clean-Tech platform for the Hertha-Firnberg-Straße pioneer district in Vienna: local solar generation, battery & live telemetry (Anker SOLIX), plus an interactive Austrian EAG / § 16a ElWOG savings calculator for residential communities."
     },
     "analyseStock": {
       "name": "Analyse Stock Agent Team",
@@ -406,12 +406,6 @@
       "metaDescription": "Tool to check the security and configuration of websites. DNS, SSL, headers and more.",
       "title": "Web Check",
       "tagline": "Tool to check the security and configuration of websites. DNS, SSL, headers and more."
-    },
-    "matrixEu": {
-      "metaTitle": "Matrix EU - Secure Team Communication",
-      "metaDescription": "Matrix EU: Secure chat and video communication for teams without Big Tech dependency. GDPR-compliant and EU-hosted.",
-      "title": "Matrix EU",
-      "tagline": "Secure team communication - chat and video calls without Big Tech dependency. GDPR-compliant and EU-hosted."
     },
     "augentrainer": {
       "metaTitle": "Eye Trainer - Dynamic Visual & Focus Training",

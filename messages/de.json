@@ -339,7 +339,7 @@
     "solutionsTitle": "Our Solutions",
     "explore": "Explore Solution",
     "productsMetaTitle": "Products - thesolution.at | AI & SaaS Lösungen",
-    "productsMetaDescription": "SaaS-Produkte aus Europa: PflegschaftsKonto.at, openGym, Analyse Stock Agent, Prediction Engine und Matrix Messenger — DSGVO-konform mit höchstem Datenschutz.",
+    "productsMetaDescription": "SaaS- & Clean-Tech-Produkte aus Europa: PflegschaftsKonto.at, openGym, Energiezelle Hertha-Firnberg, Analyse Stock Agent und Prediction Engine — DSGVO-konform mit höchstem Datenschutz.",
     "productsTitle": "Our Products",
     "comingSoon": "In Vorbereitung",
     "pflegschaftskonto": {
@@ -354,9 +354,9 @@
       "name": "Prediction",
       "description": "KI-Prognosemaschine der nächsten Generation. Treffe fundierte Entscheidungen durch Tausende von Simulationen in einer digitalen Sandbox."
     },
-    "matrix": {
-      "name": "Matrix",
-      "description": "Sichere Kommunikation für Teams - Chat und Videocalls ohne Big-Tech-Abhängigkeit. Wird in Kürze verfügbar sein."
+    "herthafirnbergEnergie": {
+      "name": "Energiezelle Hertha-Firnberg",
+      "description": "Clean-Tech-Plattform für das Pionierquartier Hertha-Firnberg-Straße (1100 Wien): PV-Erzeugung, Speicher- & Live-Telemetrie (Anker SOLIX) sowie interaktiver EAG- & § 16a ElWOG-Ersparnisrechner für Wohnhausanlagen."
     },
     "analyseStock": {
       "name": "Analyse Stock Agent Team",
@@ -406,12 +406,6 @@
       "metaDescription": "Tool zur Überprüfung der Sicherheit und Konfiguration von Websites. DNS, SSL, Headers und mehr.",
       "title": "Web Check",
       "tagline": "Tool zur Überprüfung der Sicherheit und Konfiguration von Websites. DNS, SSL, Headers und mehr."
-    },
-    "matrixEu": {
-      "metaTitle": "Matrix EU - Sichere Team-Kommunikation",
-      "metaDescription": "Matrix EU: Sichere Chat- und Video-Kommunikation für Teams ohne Big-Tech-Abhängigkeit. DSGVO-konform und EU-gehostet.",
-      "title": "Matrix EU",
-      "tagline": "Sichere Kommunikation für Teams - Chat und Videocalls ohne Big-Tech-Abhängigkeit. DSGVO-konform und EU-gehostet."
     },
     "augentrainer": {
       "metaTitle": "Augentrainer - Dynamisches Seh- & Fokus-Training",

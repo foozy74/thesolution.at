@@ -192,20 +192,4 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://thesolution.at/tools/product"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://thesolution.at/en/tools/product"/>
   </url>
-  <url>
-    <loc>https://thesolution.at/tools/product/matrix-eu</loc>
-    <lastmod>2026-06-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://thesolution.at/tools/product/matrix-eu"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://thesolution.at/en/tools/product/matrix-eu"/>
-  </url>
-  <url>
-    <loc>https://thesolution.at/en/tools/product/matrix-eu</loc>
-    <lastmod>2026-06-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="de" href="https://thesolution.at/tools/product/matrix-eu"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://thesolution.at/en/tools/product/matrix-eu"/>
-  </url>
 </urlset>
