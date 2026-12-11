@@ -101,6 +101,41 @@ export default async function BlogPostPage({ params }: Props) {
           {content.summary}
         </p>
 
+        {post.image && (
+          <figure
+            style={{
+              margin: "0 0 2.25rem",
+              padding: "0.75rem",
+              borderRadius: "14px",
+              background: "rgba(255, 255, 255, 0.04)",
+              border: "1px solid var(--glass-border)",
+            }}
+          >
+            <img
+              src={post.image.src}
+              alt={lang === "en" ? post.image.altEn : post.image.altDe}
+              style={{
+                width: "100%",
+                height: "auto",
+                borderRadius: "10px",
+                display: "block",
+              }}
+            />
+            {(lang === "en" ? post.image.captionEn : post.image.captionDe) && (
+              <figcaption
+                style={{
+                  marginTop: "0.65rem",
+                  fontSize: "0.85rem",
+                  color: "var(--text-secondary)",
+                  textAlign: "center",
+                }}
+              >
+                {lang === "en" ? post.image.captionEn : post.image.captionDe}
+              </figcaption>
+            )}
+          </figure>
+        )}
+
         {post.audio && (
           <div
             style={{

@@ -37,11 +37,20 @@ export interface LocalizedBlogContent {
   ctaLabel?: string;
 }
 
+export interface BlogImage {
+  src: string;
+  altDe: string;
+  altEn: string;
+  captionDe?: string;
+  captionEn?: string;
+}
+
 export interface BlogPost {
   slug: string;
   date: string; // YYYY-MM-DD
   tags: string[];
   audio?: BlogAudio;
+  image?: BlogImage;
   ctaHref?: string;
   ctaExternal?: boolean;
   de: LocalizedBlogContent;
@@ -512,6 +521,170 @@ spec:
         },
       ],
       ctaLabel: "Read All News on PflegschaftsKonto.at",
+    },
+  },
+  {
+    slug: "upgrade-vsphere-8-auf-vcf-9-brownfield-konvergenz",
+    date: "2026-09-04",
+    tags: ["vSphere 8.0", "VVF 9.0", "VCF 9.0", "vLCM", "Migration"],
+    image: {
+      src: "/blog/vsphere-8-to-vcf-9-architecture.png",
+      altDe: "Architektur-Übersicht: Migration von vSphere 8.0 auf Broadcom VVF 9.0 / VCF 9.0 in 6 Schritten",
+      altEn: "Architecture overview: 6-step migration from vSphere 8.0 to Broadcom VVF 9.0 / VCF 9.0",
+      captionDe: "Quellarchitektur (vSphere 8.0) → 6-Schritte-Konvergenz über VCF Installer → Zielarchitektur (VVF/VCF 9.0)",
+      captionEn: "Source architecture (vSphere 8.0) → 6-step convergence via VCF Installer → Target architecture (VVF/VCF 9.0)",
+    },
+    ctaHref: "/#contact",
+    ctaExternal: false,
+    de: {
+      title: "Upgrade von vSphere 8.0 auf VVF / VCF 9.0: Der 6-Schritte-Brownfield-Leitfaden",
+      category: "VMware & Migration",
+      summary:
+        "Bei der Migration bzw. Konvergenz einer bestehenden vSphere 8.0-Umgebung auf VMware vSphere Foundation (VVF) 9.0 oder VMware Cloud Foundation (VCF) 9.0 ist ein strikter Ablauf erforderlich — denn Version 9.0 erzwingt tiefgreifende Architekturvorgaben wie vLCM Image-Modus, VDS-Pflicht und die zentrale Orchestrierung über VCF Operations.",
+      highlights: [
+        "Zwingende Voraussetzungen: mind. vSphere 8.0 U1a (empfohlen 8.0 U3), reine VDS-Topologie, vLCM Image-Modus & aufgelöster ELM",
+        "Geordneter Ablauf: vCenter 9.0 (Stage 1 & 2) → ESXi 9.0 Rolling Upgrade → VCF Installer Brownfield-Konvergenz",
+        "Zentrale Fleet-Orchestrierung & Core-basierte Lizenzierung über VCF Operations",
+      ],
+      sections: [
+        {
+          heading: "1. Voraussetzungen & Cluster-Topologie anpassen",
+          paragraphs: [
+            "Die Quellumgebung muss vor Beginn zwingend für die Brownfield-Konvergenz vorbereitet werden:",
+          ],
+          bullets: [
+            "Mindestversion: vCenter und ESXi müssen mindestens auf Version 8.0 Update 1a laufen (empfohlen ist 8.0 U3).",
+            "Netzwerk: Alle Standard vSwitches (VSS) auflösen. Sämtliche Portgruppen und VMkernel-Adapter müssen auf vSphere Distributed Switches (VDS) migriert sein.",
+            "Lifecycle Management: Der Cluster muss vom Baseline-Modus (VUM) zwingend auf den vSphere Lifecycle Manager (vLCM) Image-Modus umgestellt sein.",
+            "SSO & Identität: Enhanced Linked Mode (ELM) wird in Version 9 nicht mehr in der bisherigen Form unterstützt und muss vorab aufgelöst werden.",
+          ],
+        },
+        {
+          heading: "2. vCenter Server auf Version 9.0 aktualisieren (Stage 1 & Stage 2)",
+          paragraphs: [
+            "Das bestehende vCenter 8.0 wird vor der eigentlichen Stack-Integration aktualisiert:",
+          ],
+          bullets: [
+            "Stage 1: Starten des vCenter 9.0 Installers (installer.exe / GUI) und Bereitstellung einer neuen vCenter Server Appliance (VCSA) 9.0 unter einer temporären IP-Adresse.",
+            "Stage 2: Ausführen der Pre-Upgrade-Checks, Übertragen der Konfigurations- und Inventardaten aus der Quell-Appliance sowie automatische Übernahme der produktiven Netzwerkidentität (IP/FQDN).",
+          ],
+        },
+        {
+          heading: "3. ESXi-Hosts auf Version 9.0 heben (Rolling Upgrade)",
+          paragraphs: [
+            "Vor oder parallel zur Stack-Konvergenz müssen die Hypervisoren clusterweise aktualisiert werden:",
+          ],
+          bullets: [
+            "Das ESXi 9.0 Software-Depot in die vCenter Image Library importieren.",
+            "Dem Cluster das neue Ziel-Image zuweisen, den Pre-Check durchführen und die Hosts nacheinander über vLCM in den Wartungsmodus versetzen und aktualisieren.",
+          ],
+        },
+        {
+          heading: "4. VCF Installer Appliance bereitstellen (Brownfield-Konvergenz)",
+          paragraphs: [
+            "Für das Onboarding in VVF bzw. VCF wird das zentrale Deployment-Tool aufgesetzt:",
+          ],
+          bullets: [
+            "Die VCF/SDDC Manager Appliance OVA im vCenter deployen (diese startet initial im Installer-Modus).",
+            "Notwendige Binärpakete über das Broadcom Online Depot oder ein lokales Offline-Depot bereitstellen.",
+            "Den Installationsassistenten öffnen und die Option „Existing vCenter“ (Brownfield / Converge) wählen.",
+          ],
+        },
+        {
+          heading: "5. Management-Stack ausrollen & validieren",
+          paragraphs: [
+            "Der automatisierte Workflow bindet die bestehende Umgebung nahtlos in den neuen Management-Stack ein:",
+          ],
+          bullets: [
+            "VCF Operations: Dimensionierung und Parameter für die VCF Operations Appliance festlegen — sie dient in VVF/VCF 9 als zentrale Verwaltungs- und Lizenzierungsinstanz.",
+            "NSX / Management: Je nach Edition (VVF vs. VCF) werden NSX-Komponenten und Management-Services automatisiert ausgerollt bzw. registriert.",
+            "Pre-Validation starten, Validierungsfehler (z. B. MTU-Diskrepanzen, Zertifikate, DNS-PTR-Einträge) beheben und den Rollout ausführen.",
+          ],
+        },
+        {
+          heading: "6. Post-Konfiguration & Lizenzierung",
+          bullets: [
+            "VVF/VCF 9.0 Core-basierte Abonnement-Lizenzen in VCF Operations bzw. vCenter zuweisen.",
+            "Backups der neuen Management-Appliances (VCSA, VCF Operations, ggf. SDDC Manager / NSX) konfigurieren und eine abschließende Funktionsprüfung der Workloads durchführen.",
+          ],
+        },
+      ],
+      ctaLabel: "vSphere-8-auf-VCF-9-Migration planen",
+    },
+    en: {
+      title: "Upgrading vSphere 8.0 to VVF / VCF 9.0: The 6-Step Brownfield Convergence Guide",
+      category: "VMware & Migration",
+      summary:
+        "Migrating and converging an existing vSphere 8.0 environment to VMware vSphere Foundation (VVF) 9.0 or VMware Cloud Foundation (VCF) 9.0 requires a strict sequence — version 9.0 mandates image-based vLCM lifecycle management, full VDS adoption, and centralized orchestration via VCF Operations.",
+      highlights: [
+        "Mandatory prerequisites: vSphere 8.0 U1a+ (8.0 U3 recommended), VDS-only networking, vLCM Image Mode & dissolved ELM",
+        "Ordered upgrade path: vCenter 9.0 (Stage 1 & 2) → ESXi 9.0 rolling upgrade → VCF Installer brownfield convergence",
+        "Centralized fleet orchestration and core-based subscription licensing via VCF Operations",
+      ],
+      sections: [
+        {
+          heading: "1. Prerequisites & Cluster Topology Preparation",
+          paragraphs: [
+            "Before starting, verify and prepare the source environment for brownfield convergence:",
+          ],
+          bullets: [
+            "Minimum version: Both vCenter and ESXi must run at least 8.0 Update 1a (8.0 U3 recommended).",
+            "Networking: Remove all Standard vSwitches (VSS). Every port group and VMkernel adapter must be migrated to vSphere Distributed Switches (VDS).",
+            "Lifecycle Management: Clusters must transition from legacy baselines (VUM) to vSphere Lifecycle Manager (vLCM) Image Mode.",
+            "SSO & Identity: Enhanced Linked Mode (ELM) is no longer supported in its legacy form in version 9 and must be dissolved beforehand.",
+          ],
+        },
+        {
+          heading: "2. Upgrade vCenter Server to Version 9.0 (Stage 1 & Stage 2)",
+          paragraphs: [
+            "Upgrade the existing vCenter 8.0 appliance prior to stack integration:",
+          ],
+          bullets: [
+            "Stage 1: Launch the vCenter 9.0 Installer and deploy a new vCenter Server Appliance (VCSA) 9.0 using a temporary IP address.",
+            "Stage 2: Run pre-upgrade checks, migrate configuration and inventory data from the source appliance, and automatically assume the production network identity (IP/FQDN).",
+          ],
+        },
+        {
+          heading: "3. Upgrade ESXi Hosts to Version 9.0 (Cluster Rolling Upgrade)",
+          paragraphs: [
+            "Before or alongside stack convergence, upgrade the cluster hypervisors:",
+          ],
+          bullets: [
+            "Import the ESXi 9.0 software depot into the vCenter Image Library.",
+            "Assign the target image to the cluster, run pre-checks, and roll through the hosts sequentially via vLCM maintenance mode.",
+          ],
+        },
+        {
+          heading: "4. Deploy the VCF Installer Appliance (Brownfield Convergence)",
+          paragraphs: [
+            "Set up the deployment appliance for VVF/VCF onboarding:",
+          ],
+          bullets: [
+            "Deploy the VCF / SDDC Manager Appliance OVA in vCenter (it boots initially in Installer mode).",
+            "Provide the required binary bundles via the Broadcom Online Depot or a local offline depot.",
+            "Open the installation wizard and choose “Existing vCenter” (Brownfield / Converge).",
+          ],
+        },
+        {
+          heading: "5. Deploy & Validate the Management Stack",
+          paragraphs: [
+            "The automated workflow integrates the existing environment into the new management plane:",
+          ],
+          bullets: [
+            "VCF Operations: Define sizing and parameters for the VCF Operations Appliance — the central fleet management and licensing authority in VVF/VCF 9.",
+            "NSX / Management: Depending on edition (VVF vs. VCF), NSX components and management services are deployed or registered automatically.",
+            "Run Pre-Validation, resolve any flagged issues (MTU mismatches, certificates, DNS PTR records), and execute the rollout.",
+          ],
+        },
+        {
+          heading: "6. Post-Configuration & Licensing",
+          bullets: [
+            "Assign VVF/VCF 9.0 core-based subscription licenses in VCF Operations / vCenter.",
+            "Configure backups for the new management appliances (VCSA, VCF Operations, and SDDC Manager / NSX where applicable) and validate workload health.",
+          ],
+        },
+      ],
+      ctaLabel: "Plan Your vSphere 8 to VCF 9 Migration",
     },
   },
 ];
