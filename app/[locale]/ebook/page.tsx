@@ -1,83 +1,82 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
+import { getVisiblePages, type Ebook, type EbooksResponse, type EbookSort } from "@/lib/ebooks";
 
-interface Ebook {
-  author: string;
-  title: string;
-  id: string;
-}
-
-const ITEMS_PER_PAGE = 20;
+const SEARCH_DEBOUNCE_MS = 250;
 
 export default function EbookPage() {
-  const [allBooks, setAllBooks] = useState<Ebook[]>([]);
-  const [filteredBooks, setFilteredBooks] = useState<Ebook[]>([]);
+  const [books, setBooks] = useState<Ebook[]>([]);
+  const [totalMatches, setTotalMatches] = useState(0);
+  const [totalBooks, setTotalBooks] = useState(0);
+  const [totalAuthors, setTotalAuthors] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedAuthor, setSelectedAuthor] = useState("");
-  const [sortBy, setSortBy] = useState<"title" | "author">("title");
-  const [authors, setAuthors] = useState<string[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+
+  const [searchInput, setSearchInput] = useState("");
+  const [authorInput, setAuthorInput] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [debouncedAuthor, setDebouncedAuthor] = useState("");
+  const [sortBy, setSortBy] = useState<EbookSort>("title");
+
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
+  const [isFetching, setIsFetching] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [retryToken, setRetryToken] = useState(0);
+
+  // Debounce text filters so typing never fires a request per keystroke
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchInput);
+      setDebouncedAuthor(authorInput);
+      setCurrentPage(1);
+    }, SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [searchInput, authorInput]);
 
   useEffect(() => {
-    const loadEbooks = async () => {
+    const controller = new AbortController();
+    const loadPage = async () => {
+      setIsFetching(true);
+      setError(null);
       try {
-        const response = await fetch("/ebooks-data.json");
-        const data: Ebook[] = await response.json();
-        setAllBooks(data);
-        setFilteredBooks(data);
-        
-        const uniqueAuthors = [...new Set(data.map((b) => b.author))].sort();
-        setAuthors(uniqueAuthors);
-      } catch (error) {
-        console.error("Error loading ebooks:", error);
+        const qs = new URLSearchParams({
+          q: debouncedSearch,
+          author: debouncedAuthor,
+          sort: sortBy,
+          page: String(currentPage),
+        });
+        const response = await fetch(`/api/ebooks?${qs.toString()}`, {
+          signal: controller.signal,
+        });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = (await response.json()) as EbooksResponse;
+        setBooks(data.items);
+        setTotalMatches(data.total);
+        setTotalBooks(data.totalBooks);
+        setTotalAuthors(data.totalAuthors);
+        setTotalPages(data.totalPages);
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        console.error("Error loading ebooks:", err);
+        setError("Der E-Book-Katalog konnte nicht geladen werden. Bitte erneut versuchen.");
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsInitialLoading(false);
+          setIsFetching(false);
+        }
       }
     };
 
-    loadEbooks();
-  }, []);
+    loadPage();
+    return () => controller.abort();
+  }, [debouncedSearch, debouncedAuthor, sortBy, currentPage, retryToken]);
 
-  const performSearch = useCallback(() => {
-    let result = [...allBooks];
+  const visiblePages = getVisiblePages(currentPage, totalPages);
 
-    if (selectedAuthor) {
-      result = result.filter((b) => b.author === selectedAuthor);
-    }
-
-    if (searchTerm) {
-      const term = searchTerm.toLowerCase();
-      result = result.filter(
-        (b) =>
-          b.title.toLowerCase().includes(term) ||
-          b.author.toLowerCase().includes(term)
-      );
-    }
-
-    result.sort((a, b) => {
-      if (sortBy === "author") {
-        return a.author.localeCompare(b.author);
-      }
-      return a.title.localeCompare(b.title);
-    });
-
-    setFilteredBooks(result);
-    setCurrentPage(1);
-  }, [allBooks, selectedAuthor, searchTerm, sortBy]);
-
-  useEffect(() => {
-    performSearch();
-  }, [performSearch]);
-
-  const totalPages = Math.ceil(filteredBooks.length / ITEMS_PER_PAGE);
-  const start = (currentPage - 1) * ITEMS_PER_PAGE;
-  const pageBooks = filteredBooks.slice(start, start + ITEMS_PER_PAGE);
-
-  const uniqueAuthors = new Set(allBooks.map((b) => b.author));
-
-  if (isLoading) {
+  if (isInitialLoading) {
     return (
       <div className="min-h-screen bg-[var(--bg-color)] text-slate-200 flex items-center justify-center">
         <div className="text-center">
@@ -108,13 +107,13 @@ export default function EbookPage() {
         <div className="grid grid-2 gap-6 max-w-2xl mx-auto mb-12">
           <div className="glass p-6 rounded-xl text-center">
             <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "var(--accent-teal)" }}>
-              {uniqueAuthors.size}
+              {totalAuthors.toLocaleString("de-AT")}
             </div>
             <div className="text-sm text-slate-400 font-semibold">Autoren</div>
           </div>
           <div className="glass p-6 rounded-xl text-center">
             <div style={{ fontSize: "2.5rem", fontWeight: 700, color: "var(--accent-teal)" }}>
-              {allBooks.length}
+              {totalBooks.toLocaleString("de-AT")}
             </div>
             <div className="text-sm text-slate-400 font-semibold">Bücher</div>
           </div>
@@ -125,62 +124,67 @@ export default function EbookPage() {
           <div className="grid md:grid-cols-4 gap-4">
             {/* Search Input */}
             <div className="md:col-span-2">
-              <label className="block text-xs uppercase tracking-wider text-slate-400 mb-2">
+              <label htmlFor="ebook-search" className="block text-xs uppercase tracking-wider text-slate-400 mb-2">
                 Suche
               </label>
               <input
+                id="ebook-search"
                 type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                onKeyPress={(e) => e.key === "Enter" && performSearch()}
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Titel oder Autor..."
                 className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-[var(--accent-teal)]"
               />
             </div>
-            
-            {/* Author Filter */}
+
+            {/* Author Text Filter (replaces 36k-option <select>) */}
             <div>
-              <label className="block text-xs uppercase tracking-wider text-slate-400 mb-2">
+              <label htmlFor="ebook-author" className="block text-xs uppercase tracking-wider text-slate-400 mb-2">
                 Autor
               </label>
-              <select
-                value={selectedAuthor}
-                onChange={(e) => setSelectedAuthor(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:border-[var(--accent-teal)]"
-              >
-                <option value="">Alle Autoren</option>
-                {authors.map((author) => (
-                  <option key={author} value={author}>
-                    {author}
-                  </option>
-                ))}
-              </select>
+              <input
+                id="ebook-author"
+                type="text"
+                value={authorInput}
+                onChange={(e) => setAuthorInput(e.target.value)}
+                placeholder="Autor filtern..."
+                className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-[var(--accent-teal)]"
+              />
             </div>
-            
+
             {/* Sort & Reset */}
             <div className="flex gap-2">
               <div className="flex-1">
-                <label className="block text-xs uppercase tracking-wider text-slate-400 mb-2">
+                <label htmlFor="ebook-sort" className="block text-xs uppercase tracking-wider text-slate-400 mb-2">
                   Sortieren
                 </label>
                 <select
+                  id="ebook-sort"
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as "title" | "author")}
+                  onChange={(e) => {
+                    setSortBy(e.target.value as EbookSort);
+                    setCurrentPage(1);
+                  }}
                   className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:border-[var(--accent-teal)]"
                 >
-                  <option value="title">Titel</option>
-                  <option value="author">Autor</option>
+                  <option value="title" className="bg-slate-900 text-white">Titel</option>
+                  <option value="author" className="bg-slate-900 text-white">Autor</option>
                 </select>
               </div>
               <div className="flex items-end">
                 <button
+                  type="button"
                   onClick={() => {
-                    setSearchTerm("");
-                    setSelectedAuthor("");
+                    setSearchInput("");
+                    setAuthorInput("");
+                    setDebouncedSearch("");
+                    setDebouncedAuthor("");
                     setSortBy("title");
+                    setCurrentPage(1);
                   }}
                   className="px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-all text-xs"
                   title="Filter zurücksetzen"
+                  aria-label="Filter zurücksetzen"
                 >
                   ✕
                 </button>
@@ -190,14 +194,31 @@ export default function EbookPage() {
         </div>
 
         {/* Results count */}
-        <div className="text-center mb-6 text-slate-400">
-          Zeige {filteredBooks.length} von {allBooks.length} Büchern
-        </div>
+        {!error && (
+          <div className="text-center mb-6 text-slate-400">
+            Zeige {totalMatches.toLocaleString("de-AT")} von {totalBooks.toLocaleString("de-AT")} Büchern
+            {isFetching ? " …" : ""}
+          </div>
+        )}
       </section>
 
       {/* Books Grid */}
       <section className="container pb-20">
-        {pageBooks.length === 0 ? (
+        {error ? (
+          <div
+            role="alert"
+            className="glass p-10 rounded-xl text-center max-w-xl mx-auto border border-red-400/40"
+          >
+            <p className="text-lg text-red-300 mb-4">{error}</p>
+            <button
+              type="button"
+              onClick={() => setRetryToken((t) => t + 1)}
+              className="px-5 py-2 rounded-lg bg-[var(--accent-teal)] text-[var(--bg-color)] font-bold hover:opacity-90 transition-all"
+            >
+              Erneut versuchen
+            </button>
+          </div>
+        ) : books.length === 0 ? (
           <div className="glass p-12 rounded-xl text-center">
             <div className="text-6xl mb-4">🔍</div>
             <p className="text-xl text-slate-400">Keine Ergebnisse gefunden</p>
@@ -205,15 +226,15 @@ export default function EbookPage() {
         ) : (
           <>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-              {pageBooks.map((book, index) => (
+              {books.map((book) => (
                 <div
-                  key={`${book.id}-${index}`}
+                  key={book.id}
                   className="glass p-6 rounded-xl transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-lg hover:shadow-[var(--accent-teal)]/20"
                 >
                   <div className="flex items-start gap-4">
                     <div className="text-3xl">📖</div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-bold text-white mb-2 truncate">
+                      <h3 className="text-lg font-bold text-white mb-2 truncate" title={book.title}>
                         {book.title}
                       </h3>
                       <p className="text-sm text-[var(--accent-teal)] font-semibold mb-2">
@@ -232,46 +253,43 @@ export default function EbookPage() {
             {totalPages > 1 && (
               <div className="flex items-center justify-center gap-2 flex-wrap">
                 <button
+                  type="button"
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
                   className="px-4 py-2 rounded-lg glass disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/20 transition-all"
+                  aria-label="Vorherige Seite"
                 >
                   ←
                 </button>
-                
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
-                  const showPage =
-                    page === 1 ||
-                    page === totalPages ||
-                    (page >= currentPage - 1 && page <= currentPage + 1);
-                  
-                  if (!showPage && page !== currentPage - 2 && page !== currentPage + 2) {
-                    return null;
-                  }
-                  
-                  if (page === currentPage - 2 || page === currentPage + 2) {
-                    return <span key={page} className="px-2 text-slate-400">...</span>;
-                  }
-                  
-                  return (
+
+                {visiblePages.map((token, idx) =>
+                  token === "..." ? (
+                    <span key={`ellipsis-${idx}`} className="px-2 text-slate-400">
+                      ...
+                    </span>
+                  ) : (
                     <button
-                      key={page}
-                      onClick={() => setCurrentPage(page)}
+                      key={token}
+                      type="button"
+                      onClick={() => setCurrentPage(token)}
+                      aria-current={currentPage === token ? "page" : undefined}
                       className={`px-4 py-2 rounded-lg transition-all ${
-                        currentPage === page
+                        currentPage === token
                           ? "bg-[var(--accent-teal)] text-[var(--bg-color)] font-bold"
                           : "glass hover:bg-white/20"
                       }`}
                     >
-                      {page}
+                      {token}
                     </button>
-                  );
-                })}
-                
+                  )
+                )}
+
                 <button
+                  type="button"
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                   disabled={currentPage === totalPages}
                   className="px-4 py-2 rounded-lg glass disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white/20 transition-all"
+                  aria-label="Nächste Seite"
                 >
                   →
                 </button>
