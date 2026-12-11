@@ -55,6 +55,11 @@ export function Footer() {
           <nav aria-label="Legal links">
             <ul style={{ display: "flex", gap: "2rem", listStyle: "none", padding: 0, margin: 0 }}>
               <li>
+                <Link href="/blog" style={{ color: "var(--text-secondary)", textDecoration: "none" }}>
+                  {t("blog")}
+                </Link>
+              </li>
+              <li>
                 <Link href="/impressum" style={{ color: "var(--text-secondary)", textDecoration: "none" }}>
                   {t("impressum")}
                 </Link>

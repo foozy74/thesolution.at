@@ -115,6 +115,9 @@ export function Navbar() {
             <NavLink href="/tools/product" pathname={pathname}>{t("products")}</NavLink>
           </li>
           <li>
+            <NavLink href="/blog" pathname={pathname}>{t("blog")}</NavLink>
+          </li>
+          <li>
             <NavLink href="/team" pathname={pathname}>{t("team")}</NavLink>
           </li>
           <li>
@@ -149,6 +152,9 @@ export function Navbar() {
           </li>
           <li>
             <NavLink href="/tools/product" pathname={pathname} mobile>{t("products")}</NavLink>
+          </li>
+          <li>
+            <NavLink href="/blog" pathname={pathname} mobile>{t("blog")}</NavLink>
           </li>
           <li>
             <NavLink href="/team" pathname={pathname} mobile>{t("team")}</NavLink>
@@ -205,6 +211,8 @@ function NavLink({ href, pathname, children, mobile = false }: { href: string; p
     } else if (href === "/tools/solution" && pathname.includes("/tools/solution")) {
       setIsActive(true);
     } else if (href === "/tools/product" && pathname.includes("/tools/product")) {
+      setIsActive(true);
+    } else if (href === "/blog" && pathname.includes("/blog")) {
       setIsActive(true);
     } else if (href === "/team" && pathname === "/team") {
       setIsActive(true);

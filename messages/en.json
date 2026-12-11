@@ -11,6 +11,7 @@
     "motion": "Motion Graphics",
     "solution": "Solution",
     "products": "Products",
+    "blog": "Blog",
     "team": "Team",
     "contact": "Contact",
     "openMenu": "Open menu"
@@ -22,6 +23,7 @@
     "emailButton": "contact@thesolution.at",
     "github": "GitHub",
     "linkedin": "LinkedIn",
+    "blog": "Blog & News",
     "impressum": "Legal Notice",
     "datenschutz": "Privacy Policy",
     "copyright": "© 2026 thesolution.at - Specialized IT Consulting & AI Solutions",
@@ -203,6 +205,15 @@
         ]
       }
     }
+  },
+  "blog": {
+    "metaTitle": "Blog & News - thesolution.at | Products, Cloud & AI Updates",
+    "metaDescription": "News, product releases, security hardening updates, and engineering notes from thesolution.at, PflegschaftsKonto.at, openGym, and European cloud infrastructure.",
+    "titlePrefix": "Blog &",
+    "titleHighlight": "News",
+    "subtitle": "Updates on our European products, hardware add-ons, security reviews, and cloud architectures.",
+    "readMore": "Read article",
+    "backToBlog": "All articles"
   },
   "team": {
     "metaTitle": "Our Team - thesolution.at | IT & AI Experts",
