@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Headphones } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { formatBlogDate, getAllBlogPosts, type BlogLocale } from "@/lib/blog";
@@ -75,6 +76,24 @@ export default async function BlogIndexPage({ params }: Props) {
                 <time dateTime={post.date} style={{ color: "var(--text-secondary)", fontSize: "0.9rem" }}>
                   {formatBlogDate(post.date, lang)}
                 </time>
+                {post.audio && (
+                  <span
+                    className="px-2.5 py-1 text-[11px] uppercase tracking-wider font-bold rounded"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "0.35rem",
+                      background: "rgba(91, 155, 213, 0.14)",
+                      color: "var(--accent-blue)",
+                      border: "1px solid rgba(91, 155, 213, 0.3)",
+                    }}
+                  >
+                    <Headphones size={12} strokeWidth={2} />
+                    <span>
+                      {t("audioBadge")} · {post.audio.duration}
+                    </span>
+                  </span>
+                )}
               </div>
 
               <h2 style={{ fontSize: "1.6rem", fontWeight: 700, marginBottom: "0.9rem", lineHeight: 1.3 }}>

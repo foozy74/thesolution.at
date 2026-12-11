@@ -213,7 +213,10 @@
     "titleHighlight": "News",
     "subtitle": "Updates on our European products, hardware add-ons, security reviews, and cloud architectures.",
     "readMore": "Read article",
-    "backToBlog": "All articles"
+    "backToBlog": "All articles",
+    "audioBadge": "Audio Blog",
+    "audioDownload": "Download audio (M4A)",
+    "audioFallback": "Your browser does not support inline audio playback."
   },
   "team": {
     "metaTitle": "Our Team - thesolution.at | IT & AI Experts",

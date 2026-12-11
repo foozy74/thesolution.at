@@ -213,7 +213,10 @@
     "titleHighlight": "News",
     "subtitle": "Neuigkeiten zu unseren europäischen Produkten, Hardware-Add-ons, Sicherheits-Reviews und Cloud-Architekturen.",
     "readMore": "Beitrag lesen",
-    "backToBlog": "Alle Beiträge"
+    "backToBlog": "Alle Beiträge",
+    "audioBadge": "Audio-Blog",
+    "audioDownload": "Audio herunterladen (M4A)",
+    "audioFallback": "Ihr Browser unterstützt die direkte Audiowiedergabe nicht."
   },
   "team": {
     "metaTitle": "Unser Team - thesolution.at | Experten für IT & AI",

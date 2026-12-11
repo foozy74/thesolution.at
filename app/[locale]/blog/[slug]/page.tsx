@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Download, Headphones } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link, routing } from "@/i18n/routing";
@@ -100,6 +101,81 @@ export default async function BlogPostPage({ params }: Props) {
           {content.summary}
         </p>
 
+        {post.audio && (
+          <div
+            style={{
+              marginBottom: "2.25rem",
+              padding: "1.25rem 1.4rem",
+              borderRadius: "14px",
+              background: "rgba(91, 155, 213, 0.08)",
+              border: "1px solid rgba(125, 211, 192, 0.28)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "0.75rem",
+                flexWrap: "wrap",
+                marginBottom: "0.65rem",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+                <Headphones size={18} strokeWidth={1.8} style={{ color: "var(--accent-teal)", flexShrink: 0 }} />
+                <strong style={{ color: "var(--text-primary)", fontSize: "1rem" }}>
+                  {lang === "en" ? post.audio.titleEn : post.audio.titleDe}
+                </strong>
+              </div>
+              <span
+                className="px-2 py-0.5 text-[11px] uppercase tracking-wider font-bold rounded"
+                style={{
+                  background: "rgba(125, 211, 192, 0.14)",
+                  color: "var(--accent-teal)",
+                  border: "1px solid rgba(125, 211, 192, 0.25)",
+                }}
+              >
+                {t("audioBadge")} · {post.audio.duration}
+              </span>
+            </div>
+
+            {(lang === "en" ? post.audio.noteEn : post.audio.noteDe) && (
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.9rem", marginBottom: "0.85rem", lineHeight: 1.55 }}>
+                {lang === "en" ? post.audio.noteEn : post.audio.noteDe}
+              </p>
+            )}
+
+            <audio
+              controls
+              preload="metadata"
+              style={{ width: "100%", height: "42px", borderRadius: "8px" }}
+              aria-label={lang === "en" ? post.audio.titleEn : post.audio.titleDe}
+            >
+              <source src={post.audio.src} type={post.audio.mimeType} />
+              {t("audioFallback")}
+            </audio>
+
+            <div style={{ marginTop: "0.65rem" }}>
+              <a
+                href={post.audio.src}
+                download
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.4rem",
+                  color: "var(--accent-teal)",
+                  fontSize: "0.85rem",
+                  fontWeight: 600,
+                  textDecoration: "none",
+                }}
+              >
+                <Download size={14} strokeWidth={2} />
+                <span>{t("audioDownload")}</span>
+              </a>
+            </div>
+          </div>
+        )}
+
         {content.sections.map((section, idx) => (
           <div key={idx} style={{ marginBottom: "1.75rem" }}>
             {section.heading && (
@@ -120,6 +196,108 @@ export default async function BlogPostPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
+            )}
+            {section.table && (
+              <div
+                style={{
+                  overflowX: "auto",
+                  marginTop: "1rem",
+                  borderRadius: "10px",
+                  border: "1px solid var(--glass-border)",
+                }}
+              >
+                <table
+                  style={{
+                    width: "100%",
+                    borderCollapse: "collapse",
+                    fontSize: "0.92rem",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  <thead>
+                    <tr style={{ background: "rgba(125, 211, 192, 0.1)" }}>
+                      {section.table.headers.map((h) => (
+                        <th
+                          key={h}
+                          style={{
+                            textAlign: "left",
+                            padding: "0.75rem 0.9rem",
+                            color: "var(--text-primary)",
+                            fontWeight: 700,
+                            borderBottom: "1px solid var(--glass-border)",
+                          }}
+                        >
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row, rIdx) => (
+                      <tr
+                        key={rIdx}
+                        style={{
+                          borderBottom:
+                            rIdx < section.table!.rows.length - 1 ? "1px solid var(--glass-border)" : "none",
+                        }}
+                      >
+                        {row.map((cell, cIdx) => (
+                          <td
+                            key={cIdx}
+                            style={{
+                              padding: "0.75rem 0.9rem",
+                              verticalAlign: "top",
+                              color: cIdx === 0 ? "var(--text-primary)" : "var(--text-secondary)",
+                              fontWeight: cIdx === 0 ? 600 : 400,
+                            }}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {section.code && (
+              <div
+                style={{
+                  marginTop: "1rem",
+                  borderRadius: "10px",
+                  overflow: "hidden",
+                  border: "1px solid var(--glass-border)",
+                  background: "rgba(6, 10, 18, 0.85)",
+                }}
+              >
+                {section.code.label && (
+                  <div
+                    style={{
+                      padding: "0.5rem 0.9rem",
+                      fontSize: "0.78rem",
+                      fontWeight: 600,
+                      color: "var(--accent-teal)",
+                      borderBottom: "1px solid var(--glass-border)",
+                      background: "rgba(125, 211, 192, 0.06)",
+                    }}
+                  >
+                    {section.code.label}
+                  </div>
+                )}
+                <pre
+                  style={{
+                    margin: 0,
+                    padding: "0.95rem 1rem",
+                    overflowX: "auto",
+                    fontSize: "0.86rem",
+                    lineHeight: 1.6,
+                    color: "#e2e8f0",
+                    fontFamily: "var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)",
+                  }}
+                >
+                  <code>{section.code.content}</code>
+                </pre>
+              </div>
             )}
           </div>
         ))}
