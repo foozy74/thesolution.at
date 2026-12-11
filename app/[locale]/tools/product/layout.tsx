@@ -2,7 +2,7 @@ import { buildMetadata } from "@/components/MetaTags";
 
 export const metadata = buildMetadata({
   title: "Products - thesolution.at | AI & SaaS Lösungen",
-  description: "SaaS-Produkte für Teams: Prediction Engine, Matrix Messenger und Analyse Stock Agent. KI-gestützte Anwendungen aus Europa mit höchstem Datenschutz.",
+  description: "SaaS-Produkte aus Europa: PflegschaftsKonto.at, openGym, Analyse Stock Agent, Prediction Engine und Matrix Messenger — DSGVO-konform mit höchstem Datenschutz.",
   canonical: "/tools/product",
 });
 

@@ -325,9 +325,17 @@
     "solutionsTitle": "Our Solutions",
     "explore": "Explore Solution",
     "productsMetaTitle": "Products - thesolution.at | AI & SaaS Lösungen",
-    "productsMetaDescription": "SaaS-Produkte für Teams: Prediction Engine, Matrix Messenger und Analyse Stock Agent. KI-gestützte Anwendungen aus Europa mit höchstem Datenschutz.",
+    "productsMetaDescription": "SaaS-Produkte aus Europa: PflegschaftsKonto.at, openGym, Analyse Stock Agent, Prediction Engine und Matrix Messenger — DSGVO-konform mit höchstem Datenschutz.",
     "productsTitle": "Our Products",
     "comingSoon": "In Vorbereitung",
+    "pflegschaftskonto": {
+      "name": "PflegschaftsKonto.at",
+      "description": "Digitale Unterstützung für Erwachsenenvertreter:innen in Österreich: Belege per EU-OCR erfassen, Barauslagen trennen, Bank-CSV importieren und druckfertige Pflegschaftsrechnung fürs Bezirksgericht erstellen."
+    },
+    "opengym": {
+      "name": "openGym",
+      "description": "Self-hosted Trainings- und Körpergewichts-Tracker mit über 5.600 Übungen, geführten Workouts, Progressionsregeln, optionalem KI-Coach und Passkey-Login — komplett unter eigener Datenkontrolle."
+    },
     "prediction": {
       "name": "Prediction",
       "description": "KI-Prognosemaschine der nächsten Generation. Treffe fundierte Entscheidungen durch Tausende von Simulationen in einer digitalen Sandbox."
