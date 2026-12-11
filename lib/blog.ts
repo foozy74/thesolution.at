@@ -59,6 +59,137 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "vsan-object-store-vcf-automation-9-1-2",
+    date: "2026-12-12",
+    tags: ["vSAN Object Store", "VCF Automation 9.1.2", "VKS", "Kubernetes", "S3 Storage"],
+    ctaHref: "/#contact",
+    ctaExternal: false,
+    de: {
+      title: "vSAN Object Store Setup und Provisioning in VCF Automation 9.1.2.0",
+      category: "VMware & Storage",
+      summary:
+        "Praxisleitfaden für die Einrichtung des vSAN Object Store Service in VCF Automation 9.1.2.0: Welche Voraussetzungen im System-Namespace zwingend erfüllt sein müssen (hartcodierte VM-Klasse best-effort-xsmall & global storage profile) und wie S3-Buckets per Target Location sauber an VKS angebunden werden.",
+      highlights: [
+        "Hartcodierte Control-Plane-Voraussetzung: VM-Klasse „best effort extra small“ muss für Region & Region KOD im System-Namespace freigegeben sein",
+        "Speicherbasis: Der Object Store Service nutzt das bei der Erstbereitstellung erzeugte global storage profile als Storage Class",
+        "VKS-Anbindung in 3 Schritten: Credentials (Org-Admin Key & Secret) anlegen → create target location abschließen",
+      ],
+      sections: [
+        {
+          heading: "1. Einleitung und Überblick zum vSAN Object Store Service",
+          paragraphs: [
+            "In modernen Enterprise-Architekturen erfordert die Bereitstellung von Cloud-Native-Speicherstrukturen eine strikte Entkopplung der Steuerungsebene von der konsumierenden Applikationsschicht. In VCF Automation 9.1.2.0 fungiert der System-Namespace als zentrale Control Plane für den vSAN Object Store Service und bildet die Brücke zwischen dem unterliegenden vSAN-Speicher-Repository und der Kubernetes-Infrastruktur.",
+            "Architektonisch unterscheidet der Ablauf zwei Phasen: die initiale Service-Bereitstellung auf Provider-Ebene — bei der ein global storage profile über die definierten Zielregionen ausgerollt wird — sowie das konsumentenseitige Bucket-Provisioning im vSphere Kubernetes service cluster management (VKS). Eine präzise Abstimmung der Control-Plane-Ressourcen im System-Namespace ist zwingend nötig, um typische Provisionierungshürden im Mandantenkontext zu vermeiden.",
+          ],
+        },
+        {
+          heading: "2. Systemanforderungen und Voraussetzungen im System-Namespace",
+          paragraphs: [
+            "Die Ausführung der Control-Plane-Komponenten des vSAN Object Store Service im System-Namespace unterliegt strikten Compute- und Storage-Vorgaben:",
+          ],
+          bullets: [
+            "Hartcodierte VM-Klasse im System-Namespace: Für die Steuerungsdienste des Object Store Service ist die VM-Klasse best effort extra small fest im System-Namespace hartcodiert.",
+            "Zugriffsrechte für Zielregionen: Sowohl die primäre Region als auch die Region KOD müssen expliziten Zugriff auf die VM-Klasse best effort extra small besitzen — fehlt diese Freigabe, schlägt die Instanziierung fehl.",
+            "Zugrundeliegende Storage Class: Als Speicherklasse greift der Dienst transparent auf das global storage profile zurück, das bei der initialen Service-Bereitstellung automatisch in den Zielregionen erzeugt wird.",
+          ],
+        },
+        {
+          heading: "Wichtiger Hinweis zu Bereitstellungsfehlern",
+          paragraphs: [
+            "Besitzt die jeweilige Region oder die Region KOD keinen Zugriff auf die hartcodierte VM-Klasse best effort extra small, bricht der Workflow vor oder während der Erstellung der Target Location mit Bereitstellungsfehlern (Failures) ab. Die Berechtigungsprüfung im System-Namespace muss daher zwingend vor allen operationalen Schritten auf Mandantenebene abgeschlossen sein.",
+          ],
+        },
+        {
+          heading: "3. Schritt-für-Schritt-Konfiguration: Credentials & Target Location",
+          paragraphs: [
+            "Nach der Bucket-Erstellung werden die vom Organisationsadministrator (Org Administrator) erzeugten Zugriffsschlüssel im VKS-Cluster-Management an den Zielstandort gebunden, wodurch das S3-kompatible Speichertier im VKS-Scope nutzbar wird:",
+          ],
+          code: {
+            label: "Navigationspfad in der Konsole",
+            content: "vSphere Kubernetes service cluster management > Credentials > Create > create target location",
+          },
+          bullets: [
+            "1. Benutzeroberfläche öffnen: In der Verwaltungskonsole zum Bereich „vSphere Kubernetes service cluster management“ wechseln.",
+            "2. Anmeldedaten (Credentials) hinterlegen: Die zuvor vom Org-Administrator erstellten Zugriffsparameter Key und Secret unter „Credentials“ eintragen und mit „Create“ speichern.",
+            "3. Zielstandort einrichten: Über „create target location“ den Zielstandort für das erstellte Bucket festlegen, an das VKS-Management binden und das Provisioning abschließen.",
+          ],
+        },
+        {
+          heading: "4. Zusammenfassung und Best Practices",
+          bullets: [
+            "Strikte Prerequisite-Prüfung: Vorab verifizieren, dass primäre Region und Region KOD Zugriff auf die hartcodierte VM-Klasse best effort extra small haben.",
+            "Einheitliche Speicherbasis: Das bei der Service-Instanziierung erzeugte global storage profile als Storage Class über alle Zielregionen hinweg nutzen.",
+            "Sichere Bindung via Org-Admin Credentials: Für das Bucket-Management im VKS-Kontext Key und Secret des Organisationsadministrators sauber hinterlegen.",
+            "Vollständiges Routing über Target Locations: Erst mit dem finalen Schritt „create target location“ ist das Bucket im vSphere Kubernetes service cluster management produktiv nutzbar.",
+          ],
+        },
+      ],
+      ctaLabel: "vSAN Object Store & VCF-Automation-Setup besprechen",
+    },
+    en: {
+      title: "vSAN Object Store Setup and Provisioning in VCF Automation 9.1.2.0",
+      category: "VMware & Storage",
+      summary:
+        "Practical setup guide for the vSAN Object Store Service in VCF Automation 9.1.2.0: required System Namespace prerequisites (hardcoded best effort extra small VM class and global storage profile) plus the 3-step VKS Target Location binding workflow.",
+      highlights: [
+        "Hardcoded control-plane requirement: Both the primary region and Region KOD must have access to the best effort extra small VM class in the System Namespace",
+        "Storage foundation: The Object Store Service uses the global storage profile created during initial service deployment",
+        "3-step VKS integration: Add Org Administrator Key & Secret under Credentials → complete create target location",
+      ],
+      sections: [
+        {
+          heading: "1. Overview of the vSAN Object Store Service",
+          paragraphs: [
+            "In modern enterprise architectures, delivering cloud-native object storage requires cleanly decoupling the control plane from consuming workloads. In VCF Automation 9.1.2.0, the System Namespace acts as the central control plane for the vSAN Object Store Service — bridging the underlying vSAN storage repository with Kubernetes.",
+            "Operationally, the lifecycle splits into two phases: initial provider-level service deployment (which provisions a global storage profile across target regions) and tenant-side bucket provisioning within vSphere Kubernetes service cluster management (VKS). Aligning System Namespace resources upfront is essential to avoid provisioning failures.",
+          ],
+        },
+        {
+          heading: "2. System Namespace Prerequisites",
+          paragraphs: [
+            "Running the vSAN Object Store Service control-plane components in the System Namespace enforces strict compute and storage prerequisites:",
+          ],
+          bullets: [
+            "Hardcoded VM class: The Object Store Service control plane hardcodes the best effort extra small VM class inside the System Namespace.",
+            "Target region permissions: Both the primary region and Region KOD must explicitly have access to the best effort extra small VM class — otherwise instance allocation fails.",
+            "Underlying storage class: The service transparently consumes the global storage profile automatically generated across target regions during initial service enablement.",
+          ],
+        },
+        {
+          heading: "Important Warning on Provisioning Failures",
+          paragraphs: [
+            "If either the target region or Region KOD lacks permission to use the hardcoded best effort extra small VM class, the workflow aborts with provisioning failures before or during Target Location creation. Always complete this System Namespace check before running tenant-level provisioning steps.",
+          ],
+        },
+        {
+          heading: "3. Step-by-Step Configuration: Credentials & Target Location",
+          paragraphs: [
+            "Once the bucket is created, bind the Org Administrator access keys to a Target Location in VKS cluster management so S3-compatible bucket storage becomes available in the VKS scope:",
+          ],
+          code: {
+            label: "Console navigation path",
+            content: "vSphere Kubernetes service cluster management > Credentials > Create > create target location",
+          },
+          bullets: [
+            "1. Open VKS management: Navigate to “vSphere Kubernetes service cluster management” in the management console.",
+            "2. Add credentials: Enter the Org Administrator Key and Secret under “Credentials” and click “Create”.",
+            "3. Configure Target Location: Click “create target location” to bind the bucket to VKS management and complete provisioning.",
+          ],
+        },
+        {
+          heading: "4. Summary & Best Practices",
+          bullets: [
+            "Verify prerequisites first: Confirm both the primary region and Region KOD have access to the hardcoded best effort extra small VM class.",
+            "Use a consistent storage policy: Rely on the automatically generated global storage profile across target regions.",
+            "Bind securely via Org-Admin credentials: Store the Org Administrator Key and Secret accurately for VKS bucket access.",
+            "Complete Target Location routing: The bucket only becomes operational inside VKS cluster management once “create target location” is finalized.",
+          ],
+        },
+      ],
+      ctaLabel: "Discuss vSAN Object Store & VCF Automation",
+    },
+  },
+  {
     slug: "vmware-cloud-foundation-9-1-2-ztp-ulm-security",
     date: "2026-12-12",
     tags: ["VCF 9.1.2", "ULM", "Zero Touch Provisioning", "Confidential Computing", "Memory Tiering"],
