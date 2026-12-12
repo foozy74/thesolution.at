@@ -60,12 +60,12 @@
     }
   },
   "home": {
-    "metaTitle": "thesolution.at – Souveräne Infrastruktur, VMware VCF 9.x & Private AI",
-    "metaDescription": "Senior IT-Consulting aus Wien für VMware Cloud Foundation 9.x, Hypervisor-Migrationen (CloudShift), Kubernetes und souveräne Private-AI-Architekturen in Österreich & DACH.",
+    "metaTitle": "thesolution.at – Souveräne Infrastruktur, Hybrid Cloud & Private AI",
+    "metaDescription": "Herstellerunabhängiges Senior IT-Consulting aus Wien für Enterprise-Virtualisierung, Hypervisor-Migrationen, Hybrid Cloud, Kubernetes und souveräne Private-AI-Architekturen in Europa.",
     "heroTitle1": "Souveräne Infrastruktur.",
-    "heroTitle2": "VCF 9.x & Private AI.",
-    "heroSubtitle": "Senior IT-Consulting aus Wien für VMware Cloud Foundation 9.x, Hypervisor-Migrationen und produktionsreife KI-Architekturen in Europa.",
-    "heroIntro": "Kein Berater-Wasserkopf, sondern 25+ Jahre Enterprise-Praxis direkt vom Principal Architect: Wir begleiten Unternehmen im DACH-Raum bei VCF-9-Konvergenz und Broadcom-Strategien, bauen hardware-isolierte Private-AI-Plattformen und betreiben eigene EU-SaaS-Produkte. Entdecken Sie unsere",
+    "heroTitle2": "Hybrid Cloud & Private AI.",
+    "heroSubtitle": "Herstellerunabhängiges Senior IT-Consulting aus Wien für Enterprise-Virtualisierung, Hypervisor-Migrationen und produktionsreife KI-Architekturen in Europa.",
+    "heroIntro": "Kein Berater-Wasserkopf, sondern 25+ Jahre Enterprise-Praxis direkt vom Principal Architect: Wir begleiten Unternehmen im DACH-Raum bei Infrastruktur-Modernisierung und Multi-Hypervisor-Strategien, bauen hardware-isolierte Private-AI-Plattformen und betreiben eigene EU-SaaS-Produkte. Entdecken Sie unsere",
     "heroIntroOr": "oder unsere",
     "solutionsLink": "Consulting-Lösungen",
     "blogLink": "Praxis-Artikel im Blog",

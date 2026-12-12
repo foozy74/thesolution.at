@@ -60,12 +60,12 @@
     }
   },
   "home": {
-    "metaTitle": "thesolution.at – Sovereign Infrastructure, VMware VCF 9.x & Private AI",
-    "metaDescription": "Vienna-based senior IT consulting for VMware Cloud Foundation 9.x, hypervisor migrations (CloudShift), Kubernetes, and sovereign Private AI architectures across Europe.",
+    "metaTitle": "thesolution.at – Sovereign Infrastructure, Hybrid Cloud & Private AI",
+    "metaDescription": "Vendor-independent senior IT consulting from Vienna for enterprise virtualization, hypervisor migrations, hybrid cloud, Kubernetes, and sovereign Private AI architectures across Europe.",
     "heroTitle1": "Sovereign Infrastructure.",
-    "heroTitle2": "VCF 9.x & Private AI.",
-    "heroSubtitle": "Vienna-based senior IT consulting for VMware Cloud Foundation 9.x, hypervisor migrations, and production-grade AI architectures across Europe.",
-    "heroIntro": "No consulting overhead — direct access to 25+ years of enterprise architecture experience. We guide DACH organizations through VCF 9 brownfield convergence and Broadcom-era strategy, engineer hardware-isolated Private AI platforms, and operate our own European SaaS products. Explore our",
+    "heroTitle2": "Hybrid Cloud & Private AI.",
+    "heroSubtitle": "Vendor-independent senior IT consulting from Vienna for enterprise virtualization, hypervisor migrations, and production-grade AI architectures across Europe.",
+    "heroIntro": "No consulting overhead — direct access to 25+ years of enterprise architecture experience. We guide DACH organizations through infrastructure modernization and multi-hypervisor strategies, engineer hardware-isolated Private AI platforms, and operate our own European SaaS products. Explore our",
     "heroIntroOr": "or our",
     "solutionsLink": "consulting solutions",
     "blogLink": "engineering blog",

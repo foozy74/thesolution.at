@@ -83,8 +83,8 @@ function buildOrganizationJsonLd(locale: string) {
         },
         image: `${SITE_URL}/logo.jpeg`,
         description: isDe
-          ? "Unabhängige Enterprise-Architektur für VMware VCF 9.x, souveräne Cloud- & Kubernetes-Infrastruktur und Private AI in Wien & DACH."
-          : "Independent enterprise architecture for VMware VCF 9.x, sovereign cloud & Kubernetes infrastructure, and Private AI based in Vienna, Austria.",
+          ? "Herstellerunabhängige Enterprise-Architektur für Virtualisierung, souveräne Hybrid-Cloud- & Kubernetes-Infrastruktur und Private AI in Wien & DACH."
+          : "Vendor-independent enterprise architecture for virtualization, sovereign hybrid cloud & Kubernetes infrastructure, and Private AI based in Vienna, Austria.",
         email: "office@thesolution.at",
         address: {
           "@type": "PostalAddress",
