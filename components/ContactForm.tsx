@@ -3,16 +3,18 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import emailjs from "@emailjs/browser";
-import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, Loader2, Mail } from "lucide-react";
 
 export function ContactForm() {
   const t = useTranslations("footer.form");
+  const tFooter = useTranslations("footer");
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
     message: "",
+    website: "", // honeypot
   });
 
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -27,6 +29,14 @@ export function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    // Honeypot check: silently ignore automated bot submissions
+    if (formData.website.trim().length > 0) {
+      setStatus("success");
+      setFormData({ name: "", email: "", subject: "", message: "", website: "" });
+      return;
+    }
+
     setStatus("sending");
     setErrorMessage(null);
 
@@ -35,7 +45,6 @@ export function ContactForm() {
     const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
     if (!serviceId || !templateId || !publicKey) {
-      console.warn("EmailJS environment variables are missing.");
       setStatus("error");
       setErrorMessage(t("errorConfig"));
       return;
@@ -53,11 +62,11 @@ export function ContactForm() {
         serviceId,
         templateId,
         {
-          name: formData.name,
-          from_name: formData.name,
-          email: formData.email,
-          user_email: formData.email,
-          reply_to: formData.email,
+          name: formData.name.trim(),
+          from_name: formData.name.trim(),
+          email: formData.email.trim(),
+          user_email: formData.email.trim(),
+          reply_to: formData.email.trim(),
           time: formattedTime,
           date: formattedTime,
           subject: subjectText,
@@ -67,15 +76,14 @@ export function ContactForm() {
           topic: subjectText,
           heading: subjectText,
           betreff: subjectText,
-          message: formData.message,
+          message: formData.message.trim(),
         },
         publicKey
       );
 
       setStatus("success");
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    } catch (err: unknown) {
-      console.error("EmailJS Error:", err);
+      setFormData({ name: "", email: "", subject: "", message: "", website: "" });
+    } catch {
       setStatus("error");
       setErrorMessage(t("errorGeneric"));
     }
@@ -90,16 +98,16 @@ export function ContactForm() {
     <div
       className="glass"
       style={{
-        padding: "2.5rem",
+        padding: "clamp(1.25rem, 4vw, 2.5rem)",
         borderRadius: "16px",
         maxWidth: "680px",
-        margin: "0 auto 3rem auto",
+        margin: "0 auto 2.5rem auto",
         textAlign: "left",
       }}
     >
       <h3
         style={{
-          fontSize: "1.75rem",
+          fontSize: "1.6rem",
           marginBottom: "1.5rem",
           textAlign: "center",
         }}
@@ -136,6 +144,20 @@ export function ContactForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+          {/* Honeypot field for bot filtering */}
+          <div style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }} aria-hidden="true">
+            <label htmlFor="contact-website">Website</label>
+            <input
+              id="contact-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={formData.website}
+              onChange={handleChange}
+            />
+          </div>
+
           {status === "error" && (
             <div
               style={{
@@ -159,7 +181,7 @@ export function ContactForm() {
             </div>
           )}
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1.25rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "1.25rem" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
               <label htmlFor="contact-name" style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--text-primary)" }}>
                 {t("nameLabel")} <span style={{ color: "var(--accent-teal)" }}>*</span>
@@ -169,22 +191,11 @@ export function ContactForm() {
                 name="name"
                 type="text"
                 required
+                maxLength={120}
                 value={formData.name}
                 onChange={handleChange}
                 placeholder={t("namePlaceholder")}
-                style={{
-                  width: "100%",
-                  padding: "0.8rem 1rem",
-                  borderRadius: "10px",
-                  background: "rgba(255, 255, 255, 0.04)",
-                  border: "1px solid rgba(255, 255, 255, 0.12)",
-                  color: "var(--text-primary)",
-                  fontSize: "0.95rem",
-                  outline: "none",
-                  transition: "var(--transition)",
-                }}
-                onFocus={(e) => (e.target.style.borderColor = "var(--accent-teal)")}
-                onBlur={(e) => (e.target.style.borderColor = "rgba(255, 255, 255, 0.12)")}
+                className="contact-input"
               />
             </div>
 
@@ -197,22 +208,11 @@ export function ContactForm() {
                 name="email"
                 type="email"
                 required
+                maxLength={200}
                 value={formData.email}
                 onChange={handleChange}
                 placeholder={t("emailPlaceholder")}
-                style={{
-                  width: "100%",
-                  padding: "0.8rem 1rem",
-                  borderRadius: "10px",
-                  background: "rgba(255, 255, 255, 0.04)",
-                  border: "1px solid rgba(255, 255, 255, 0.12)",
-                  color: "var(--text-primary)",
-                  fontSize: "0.95rem",
-                  outline: "none",
-                  transition: "var(--transition)",
-                }}
-                onFocus={(e) => (e.target.style.borderColor = "var(--accent-teal)")}
-                onBlur={(e) => (e.target.style.borderColor = "rgba(255, 255, 255, 0.12)")}
+                className="contact-input"
               />
             </div>
           </div>
@@ -225,22 +225,11 @@ export function ContactForm() {
               id="contact-subject"
               name="subject"
               type="text"
+              maxLength={180}
               value={formData.subject}
               onChange={handleChange}
               placeholder={t("subjectPlaceholder")}
-              style={{
-                width: "100%",
-                padding: "0.8rem 1rem",
-                borderRadius: "10px",
-                background: "rgba(255, 255, 255, 0.04)",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
-                color: "var(--text-primary)",
-                fontSize: "0.95rem",
-                outline: "none",
-                transition: "var(--transition)",
-              }}
-              onFocus={(e) => (e.target.style.borderColor = "var(--accent-teal)")}
-              onBlur={(e) => (e.target.style.borderColor = "rgba(255, 255, 255, 0.12)")}
+              className="contact-input"
             />
           </div>
 
@@ -253,23 +242,12 @@ export function ContactForm() {
               name="message"
               required
               rows={4}
+              maxLength={4000}
               value={formData.message}
               onChange={handleChange}
               placeholder={t("messagePlaceholder")}
-              style={{
-                width: "100%",
-                padding: "0.8rem 1rem",
-                borderRadius: "10px",
-                background: "rgba(255, 255, 255, 0.04)",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
-                color: "var(--text-primary)",
-                fontSize: "0.95rem",
-                outline: "none",
-                resize: "vertical",
-                transition: "var(--transition)",
-              }}
-              onFocus={(e) => (e.target.style.borderColor = "var(--accent-teal)")}
-              onBlur={(e) => (e.target.style.borderColor = "rgba(255, 255, 255, 0.12)")}
+              className="contact-input"
+              style={{ resize: "vertical" }}
             />
           </div>
 
@@ -301,6 +279,24 @@ export function ContactForm() {
               </>
             )}
           </button>
+
+          <p style={{ textAlign: "center", fontSize: "0.88rem", color: "var(--text-secondary)", marginTop: "0.25rem" }}>
+            {tFooter("directEmailLabel")}{" "}
+            <a
+              href="mailto:office@thesolution.at"
+              style={{
+                color: "var(--accent-teal)",
+                textDecoration: "underline",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.3rem",
+                fontWeight: 600,
+              }}
+            >
+              <Mail size={14} aria-hidden="true" />
+              <span>office@thesolution.at</span>
+            </a>
+          </p>
         </form>
       )}
     </div>

@@ -174,6 +174,8 @@ Contact.connect({
 
   const [currentSceneIdx, setCurrentSceneIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [isInView, setIsInView] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [progress, setProgress] = useState(0);
   const [isAudioEnabled, setIsAudioEnabled] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -187,6 +189,39 @@ Contact.connect({
   const elapsedPauseTimeRef = useRef<number>(0);
 
   const currentScene = scenes[currentSceneIdx] || scenes[0];
+
+  // Respect prefers-reduced-motion
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = (matches: boolean) => {
+      setPrefersReducedMotion(matches);
+      if (matches) setIsPlaying(false);
+    };
+    update(media.matches);
+    const handler = (e: MediaQueryListEvent) => update(e.matches);
+    media.addEventListener("change", handler);
+    return () => media.removeEventListener("change", handler);
+  }, []);
+
+  // Pause timers & canvas animation when scrolled off-screen
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        setIsInView(visible);
+        if (visible) {
+          sceneStartTimeRef.current = Date.now() - elapsedPauseTimeRef.current;
+        } else {
+          elapsedPauseTimeRef.current = Date.now() - sceneStartTimeRef.current;
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Background Ambient Music Synchronization
   useEffect(() => {
@@ -262,11 +297,11 @@ Contact.connect({
     playSceneTransitionChime();
   }, [currentSceneIdx, playSceneTransitionChime]);
 
-  // Main timer loop for autoplay and progress calculation
+  // Main timer loop for autoplay and progress calculation (runs only when visible)
   useEffect(() => {
-    let intervalId: NodeJS.Timeout;
+    let intervalId: NodeJS.Timeout | undefined;
 
-    if (isPlaying) {
+    if (isPlaying && isInView && !prefersReducedMotion) {
       intervalId = setInterval(() => {
         const now = Date.now();
         const elapsed = now - sceneStartTimeRef.current;
@@ -276,11 +311,13 @@ Contact.connect({
         if (elapsed >= SCENE_DURATION_MS) {
           nextScene();
         }
-      }, 50);
+      }, 100);
     }
 
-    return () => clearInterval(intervalId);
-  }, [isPlaying, nextScene]);
+    return () => {
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [isPlaying, isInView, prefersReducedMotion, nextScene]);
 
   // Handle Play/Pause
   const togglePlayPause = () => {
@@ -434,7 +471,9 @@ Contact.connect({
         ctx.fill();
       });
 
-      animFrameRef.current = requestAnimationFrame(render);
+      if (isInView && !prefersReducedMotion) {
+        animFrameRef.current = requestAnimationFrame(render);
+      }
     };
 
     render();
@@ -443,7 +482,7 @@ Contact.connect({
       window.removeEventListener("resize", handleResize);
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
     };
-  }, [currentSceneIdx, scenes]);
+  }, [currentSceneIdx, scenes, isInView, prefersReducedMotion]);
 
   // Fullscreen toggle handler
   const toggleFullscreen = () => {
@@ -519,8 +558,8 @@ Contact.connect({
           }}
         />
 
-        {/* Background Ambient Audio Track (Ummbrella - Deep Abstract Ambient) */}
-        <audio ref={backgroundAudioRef} src="/audio/ambient-motion.mp3" loop preload="auto" />
+        {/* Background Ambient Audio Track (lazy-loaded only on user click) */}
+        <audio ref={backgroundAudioRef} src="/audio/ambient-motion.mp3" loop preload="none" />
 
         {/* Top Control Bar: Scene Selector Tabs & Status */}
         <div
@@ -653,10 +692,10 @@ Contact.connect({
             position: "relative",
             zIndex: 1,
             flex: 1,
-            padding: "2.5rem",
+            padding: "clamp(1.25rem, 3vw, 2.5rem)",
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: "2.5rem",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))",
+            gap: "clamp(1.5rem, 3vw, 2.5rem)",
             alignItems: "center",
           }}
         >
@@ -891,7 +930,7 @@ Contact.connect({
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(3, 1fr)",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))",
                   gap: "0.75rem",
                   marginBottom: "1.25rem",
                 }}
@@ -1040,10 +1079,10 @@ Contact.connect({
                     ? "linear-gradient(135deg, var(--accent-blue), var(--accent-teal))"
                     : "rgba(255, 255, 255, 0.1)",
                   border: "none",
-                  color: "#fff",
+                  color: isPlaying ? "#0a0f1a" : "var(--text-primary)",
                   borderRadius: "8px",
                   padding: "0.5rem 1.1rem",
-                  fontWeight: 600,
+                  fontWeight: 700,
                   fontSize: "0.85rem",
                   cursor: "pointer",
                   display: "flex",

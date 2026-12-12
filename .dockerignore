@@ -1,0 +1,30 @@
+# Version control & local metadata
+.git
+.gitignore
+.DS_Store
+**/.DS_Store
+
+# Dependencies & build caches
+node_modules
+.next
+tsconfig.tsbuildinfo
+
+# Legacy Vite / local non-runtime artifacts
+dist
+ebook
+pic
+*.bak
+**/*.bak
+
+# Local environment & editor/agent directories
+.env
+.env.local
+.env.*.local
+.agent
+.agents
+.claude
+.opencode
+.qwen
+.squirrel
+.vibe
+install_squirrelscan.sh

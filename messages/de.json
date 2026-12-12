@@ -7,60 +7,175 @@
     "languageSwitch": "Sprache wechseln"
   },
   "nav": {
-    "services": "Services",
+    "services": "Leistungen",
     "motion": "Motion Graphics",
-    "solution": "Solution",
-    "products": "Products",
+    "solution": "Lösungen",
+    "products": "Produkte",
     "blog": "Blog",
     "team": "Team",
-    "contact": "Contact",
+    "contact": "Erstgespräch",
     "openMenu": "Menü öffnen"
   },
+  "cookieBanner": {
+    "title": "Datenschutz-Hinweis",
+    "text": "Diese Website verwendet keine Marketing-Cookies, kein Tracking und keine Session-Replays. Es werden keine Drittanbieter-Tracker beim Seitenaufruf geladen.",
+    "learnMore": "Datenschutz lesen",
+    "acknowledge": "Verstanden",
+    "storageNote": "Ihre Bestätigung wird ausschließlich lokal in Ihrem Browser gespeichert."
+  },
   "footer": {
-    "heading": "Bereit für deine Lösung?",
-    "subtitle": "Interessiert an einer Zusammenarbeit? Lass uns connecten!",
-    "description": "Schicke uns direkt eine Nachricht über das Kontaktformular für spezialisiertes IT-Consulting und AI-Implementierung.",
-    "emailButton": "contact@thesolution.at",
+    "heading": "Klare Architektur statt Lizenz- oder KI-Risiko?",
+    "headingPrefix": "Klare Architektur statt ",
+    "headingHighlight": "Lizenz- oder KI-Risiko?",
+    "subtitle": "Kostenloses 30-Minuten-Architekturgespräch direkt mit Jürgen Müller — technisch, unverbindlich und ohne Vertriebs-Pitch.",
+    "description": "Senden Sie uns Ihr Anliegen direkt über das Kontaktformular oder per E-Mail für spezialisiertes IT-Consulting, VCF 9.x und Private-AI-Architekturen.",
+    "emailButton": "office@thesolution.at",
+    "directEmailLabel": "Oder direkt per E-Mail:",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "blog": "Blog & News",
+    "about": "Über uns",
+    "products": "EU Product Lab",
+    "blog": "Blog & Audio-Blog",
     "impressum": "Impressum",
     "datenschutz": "Datenschutz",
-    "copyright": "© 2026 thesolution.at - Spezialisiertes IT-Consulting & AI-Lösungen",
+    "copyright": "© 2026 thesolution.at – Spezialisiertes IT-Consulting & Private-AI-Architekturen",
     "form": {
-      "title": "Kontaktformular",
+      "title": "Kontakt & Erstgespräch",
       "nameLabel": "Name / Unternehmen",
-      "namePlaceholder": "Max Mustermann",
-      "emailLabel": "E-Mail-Adresse",
-      "emailPlaceholder": "max@beispiel.at",
-      "subjectLabel": "Anliegen / Betreff",
-      "subjectPlaceholder": "z.B. Cloud-Migration, AI Consulting...",
+      "namePlaceholder": "Max Mustermann · Muster GmbH",
+      "emailLabel": "Geschäftliche E-Mail-Adresse",
+      "emailPlaceholder": "name@unternehmen.at",
+      "subjectLabel": "Anliegen / Paket",
+      "subjectPlaceholder": "z.B. VCF 9.x Assessment, Private AI Sprint, CloudShift-Workshop...",
       "messageLabel": "Nachricht",
-      "messagePlaceholder": "Beschreibe dein Projekt oder deine Frage...",
-      "submit": "Nachricht senden",
+      "messagePlaceholder": "Beschreiben Sie kurz Ihre Infrastruktur, Ihr Ziel oder Ihren Zeitrahmen...",
+      "submit": "Anfrage senden",
       "sending": "Wird gesendet...",
       "successTitle": "Nachricht erfolgreich gesendet!",
-      "successText": "Vielen Dank für deine Anfrage. Wir werden uns in Kürze bei dir melden.",
+      "successText": "Vielen Dank für Ihre Anfrage. Jürgen Müller meldet sich in der Regel innerhalb eines Werktags persönlich bei Ihnen.",
       "sendAnother": "Weitere Nachricht senden",
-      "errorTitle": "Fehler beim Senden",
-      "errorConfig": "EmailJS ist auf dem Server noch nicht vollständig konfiguriert (NEXT_PUBLIC_EMAILJS_*). Bitte trage die Keys in .env.local ein.",
-      "errorGeneric": "Beim Versenden der Nachricht ist ein Fehler aufgetreten. Bitte versuche es später erneut."
+      "errorTitle": "Versand aktuell nicht möglich",
+      "errorConfig": "Das Kontaktformular ist momentan nicht erreichbar. Bitte senden Sie Ihre Anfrage direkt an office@thesolution.at.",
+      "errorGeneric": "Beim Versenden Ihrer Nachricht ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder schreiben Sie direkt an office@thesolution.at."
     }
   },
   "home": {
-    "metaTitle": "thesolution.at - IT Consulting & AI Lösungen",
-    "metaDescription": "IT Consulting für Datacenter, Virtualisierung, AWS, GCP und AI. Experte für Kubernetes, Terraform und Databricks in Österreich.",
-    "heroTitle1": "Elevating Infrastructure,",
-    "heroTitle2": "Mastering AI.",
-    "heroSubtitle": "Expert IT Consulting for Datacenter Virtualization, AWS & GCP Multicloud, and Cutting-edge AI Solutions.",
-    "heroIntro": "Wir architektieren Enterprise-grade Infrastructure-as-Code auf Oracle Cloud und AWS, modernisieren VMware-Umgebungen für die Broadcom-Ära und bauen produktionsreife AI-Systeme. Von Kubernetes-Plattformen und Databricks-Lakehouses bis zu Self-hosted PaaS und Custom-ML-Pipelines — unsere Lösungen betreiben geschäftskritische Workloads in ganz Europa. Entdecke unsere",
-    "heroIntroOr": "oder probiere unsere",
-    "solutionsLink": "IT-Lösungen",
-    "teamLink": "Expert-Team",
-    "productsLink": "AI-Produkte",
-    "cta": "Projekt starten",
-    "expertise": "Unsere Expertise",
-    "statsTitle": "Infrastructure Expertise",
+    "metaTitle": "thesolution.at – Souveräne Infrastruktur, VMware VCF 9.x & Private AI",
+    "metaDescription": "Senior IT-Consulting aus Wien für VMware Cloud Foundation 9.x, Hypervisor-Migrationen (CloudShift), Kubernetes und souveräne Private-AI-Architekturen in Österreich & DACH.",
+    "heroTitle1": "Souveräne Infrastruktur.",
+    "heroTitle2": "VCF 9.x & Private AI.",
+    "heroSubtitle": "Senior IT-Consulting aus Wien für VMware Cloud Foundation 9.x, Hypervisor-Migrationen und produktionsreife KI-Architekturen in Europa.",
+    "heroIntro": "Kein Berater-Wasserkopf, sondern 25+ Jahre Enterprise-Praxis direkt vom Principal Architect: Wir begleiten Unternehmen im DACH-Raum bei VCF-9-Konvergenz und Broadcom-Strategien, bauen hardware-isolierte Private-AI-Plattformen und betreiben eigene EU-SaaS-Produkte. Entdecken Sie unsere",
+    "heroIntroOr": "oder unsere",
+    "solutionsLink": "Consulting-Lösungen",
+    "blogLink": "Praxis-Artikel im Blog",
+    "teamLink": "Experten-Team",
+    "productsLink": "EU-Produkte",
+    "cta": "30-Min. Erstgespräch buchen",
+    "expertise": "Pakete & Leistungen",
+    "trust": {
+      "yearsValue": "25+ Jahre",
+      "yearsLabel": "Enterprise- & KRITIS-Praxis",
+      "euValue": "100 % EU",
+      "euLabel": "DSGVO-konformes EU-Hosting",
+      "directValue": "Principal Architect",
+      "directLabel": "Direkter Ansprechpartner in Wien"
+    },
+    "statsTitle": "Kernkompetenzen",
+    "servicesSubtitle": "Herstellerunabhängige Enterprise-Architektur ohne Vertriebs-Umwege — von der Broadcom-Strategie bis zur produktiven KI-Plattform.",
+    "servicesExplore": "Vertiefen",
+    "services": {
+      "vcf": {
+        "title": "VMware VCF 9.x & Broadcom",
+        "items": [
+          "VCF 9.1.x Brownfield-Konvergenz & Audit",
+          "User-Level Monitor (ULM) & vVols-Ablöse",
+          "vSAN Object Store & VKS-Integration",
+          "Broadcom-Lizenz- & Core-Optimierung"
+        ]
+      },
+      "datacenter": {
+        "title": "Datacenter & Kubernetes",
+        "items": [
+          "vSphere, Proxmox VE, OLVM & Hyper-V",
+          "Kubernetes, VKS, KubeVirt & Cilium eBPF",
+          "Zero-Touch-Provisioning & GitOps (Argo CD)",
+          "Hochverfügbarkeit & Disaster Recovery"
+        ]
+      },
+      "privateAi": {
+        "title": "Sovereign Private AI",
+        "items": [
+          "Confidential Computing (AMD SEV-SNP / Intel TDX)",
+          "Isolierte KI-Agenten- & LLM-Workloads",
+          "Databricks Lakehouse, Spark & MLflow",
+          "EU-AI-Act- & DSGVO-konforme Datenflüsse"
+        ]
+      },
+      "iac": {
+        "title": "CloudShift & Terraform IaC",
+        "items": [
+          "Zero-Downtime Hypervisor-Exit (CloudShift)",
+          "Terraform & OpenTofu auf OCI, AWS & GCP",
+          "Self-Hosted PaaS & Sovereign Cloud Stacks",
+          "Security by Design & NIS2-Readiness"
+        ]
+      }
+    },
+    "packages": {
+      "badge": "Productized Consulting · Fixpreis",
+      "titlePrefix": "Klar umrissene ",
+      "titleHighlight": "Einstiegspakete",
+      "subtitle": "Festes Ergebnis, transparente Laufzeit und direkte Umsetzbarkeit ohne monatelange RFP-Zyklen.",
+      "cta": "Paket unverbindlich anfragen",
+      "items": [
+        {
+          "tag": "5 Personentage · 2 Wochen",
+          "title": "VCF 9.x Brownfield & Broadcom-Readiness Assessment",
+          "audience": "Für IT-Leiter & VMware-Plattformteams (vSphere 7/8)",
+          "deliverables": [
+            "Executive Decision Memo inkl. 3-Jahres-TCO (VCF 9 vs. Rightsize vs. Exit)",
+            "Prüfung aller VCF-9-Blocker (VDS, vLCM, ELM, vVols, ULM, KB 449016)",
+            "Technisches 6-Schritte-Runbook & 90-Min.-Review-Workshop"
+          ]
+        },
+        {
+          "tag": "5–8 Personentage · 2–3 Wochen",
+          "title": "Sovereign Private AI & Confidential Computing Sprint",
+          "audience": "Für CISOs, CIOs & AI-Leads in regulierten Branchen",
+          "deliverables": [
+            "Referenzarchitektur mit Hardware-TEE (AMD SEV-SNP / Intel TDX)",
+            "Lauffähiges IaC-/GitOps-Starterkit (Terraform / VM-CRDs / VKS)",
+            "DSGVO- & EU-AI-Act-Security-Checkliste (Data at Rest / Transit / Use)"
+          ]
+        },
+        {
+          "tag": "3–5 Personentage · Pilot",
+          "title": "Broadcom-Exit & CloudShift Migration Blueprint",
+          "audience": "Für Teams mit Fokus auf Proxmox VE, OLVM, Hyper-V oder KubeVirt",
+          "deliverables": [
+            "Objektive Zielplattform-Matrix (TCO, Backup, Betrieb, Skill-Gap)",
+            "Live-Testmigration von 3–5 Pilot-VMs inkl. Cutover- & Rollback-Messung",
+            "Phasenplan für die risikofreie Wellenmigration"
+          ]
+        }
+      ]
+    },
+    "productLab": {
+      "badge": "EU Product Lab · Architects who ship",
+      "titlePrefix": "Eigene ",
+      "titleHighlight": "EU-Live-Produkte",
+      "subtitle": "Wir schreiben nicht nur Folien — wir entwickeln, härten und betreiben eigene europäische SaaS-, KI- und CleanTech-Plattformen im produktiven Einsatz.",
+      "viewAll": "Alle Produkte im Überblick"
+    },
+    "latestBlog": {
+      "badge": "Praxiswissen & Audio-Blog",
+      "titlePrefix": "Aktuelle ",
+      "titleHighlight": "Architektur-Deep-Dives",
+      "subtitle": "Konkrete Praxisleitfäden zu VMware VCF 9.1.2, User-Level Monitor, vSAN Object Store und KI-Infrastruktur — inkl. Audio-Blog zum Anhören.",
+      "viewAll": "Alle Beiträge ansehen",
+      "readMore": "Beitrag lesen"
+    },
     "statsToggle": "Mehr Details",
     "statsToggleLess": "Weniger Details",
     "statsYears": "Jahre Erfahrung",
@@ -188,19 +303,19 @@
       },
       "finale": {
         "badge": "06 / 06 • CONNECT",
-        "title": "Bereit für deine Lösung?",
-        "tagline": "DEIN PARTNER FÜR IT-EXZELLENZ",
-        "category": "Get in Touch",
-        "description": "Lass uns deine Infrastruktur, Cloud-Workloads und Datenplattformen gemeinsam auf das nächste Level heben. Wir freuen uns auf dein Projekt.",
+        "title": "Bereit für Ihre Lösung?",
+        "tagline": "IHR PARTNER FÜR IT-EXZELLENZ",
+        "category": "Kontakt",
+        "description": "Heben wir Ihre Infrastruktur, Cloud-Workloads und Datenplattformen gemeinsam auf das nächste Level. Wir freuen uns auf Ihr Projekt.",
         "features": [
-          "Unverbindliches Erstgespräch & Architektur-Check",
-          "Maßgeschneiderte POCs & Roadmaps",
+          "Unverbindliches 30-Min.-Erstgespräch & Architektur-Check",
+          "Maßgeschneiderte POCs & Fixpreis-Assessments",
           "Langjährige Erfahrung in KRITIS- & Enterprise-Umgebungen",
           "Direkter Kontakt ohne Vertriebs-Umwege"
         ],
         "metrics": [
-          { "label": "RESPONSE TIME", "value": "< 24 Stunden", "status": "ACTIVE" },
-          { "label": "KUNDENZUFRIEDENHEIT", "value": "98%+", "status": "TOP" },
+          { "label": "ANTWORTZEIT", "value": "< 24 Stunden", "status": "ACTIVE" },
+          { "label": "HOSTING", "value": "100 % EU / DSGVO", "status": "VERIFIED" },
           { "label": "STANDORT", "value": "Wien & DACH", "status": "DIRECT" }
         ]
       }
@@ -219,10 +334,15 @@
     "audioFallback": "Ihr Browser unterstützt die direkte Audiowiedergabe nicht."
   },
   "team": {
-    "metaTitle": "Unser Team - thesolution.at | Experten für IT & AI",
-    "metaDescription": "Lernen Sie das Team hinter thesolution.at kennen - Experten für Datacenter, Cloud, Kubernetes, Terraform und AI aus Österreich.",
+    "metaTitle": "Unser Team – thesolution.at | Senior Infrastructure & AI Architects",
+    "metaDescription": "Lernen Sie das Team hinter thesolution.at kennen – Principal Infrastructure & AI Architects aus Wien mit über 25 Jahren Enterprise-Praxis.",
     "title": "Unser Team",
-    "subtitle": "Lernen Sie die Experten hinter thesolution.at kennen",
+    "subtitle": "Direkter Zugang zu erfahrenen Architekten und Engineers — ohne Vertriebs-Filter.",
+    "directCallTitle": "Direktes Architektur-Erstgespräch",
+    "directCallRole": "30 Min. · Unverbindlich & technisch",
+    "directCallBio": "Kein Sales-Umweg: Sie sprechen direkt mit dem Principal Architect über Ihre VCF-9.x-, CloudShift- oder Private-AI-Roadmap.",
+    "directCallSkills": ["Architektur-Check", "VCF 9.x & Broadcom", "Private AI", "Wien & Remote"],
+    "directCallCta": "Erstgespräch vereinbaren",
     "hiring": "Werde Teil des Teams",
     "hiringRole": "Offene Position",
     "hiringBio": "Wir suchen talentierte Entwickler, Architekten und AI-Enthusiasten.",
@@ -230,42 +350,50 @@
     "members": {
       "jurgen": {
         "name": "Jürgen Müller",
-        "role": "Founder & Senior Cloud Architect",
-        "bio": "25+ Jahre Erfahrung in Datacenter-Virtualisierung, AWS & GCP Multicloud und AI-Lösungen."
+        "role": "Gründer & Principal Infrastructure & AI Architect",
+        "bio": "Über 25 Jahre Erfahrung in Enterprise-Rechenzentren, Virtualisierung und Cloud-Architektur. Begleitet IT-Leiter und Plattformteams im DACH-Raum bei VMware VCF 9.x, Broadcom-Strategien, Kubernetes/VKS und souveränen Private-AI-Plattformen — direkt, pragmatisch und hands-on.",
+        "skills": ["VMware VCF 9.x", "Confidential Computing", "Kubernetes / VKS", "Terraform IaC", "AWS & OCI", "Private AI"]
       },
       "moritz": {
         "name": "Moritz Müller",
-        "role": "Business Developer",
-        "bio": "Junges Business Developer-Talent mit psychologischem Hintergrund."
+        "role": "Client Relations & Workshop Facilitation",
+        "bio": "Verbindet strukturierte Anforderungsanalyse mit psychologischem Hintergrund für klare Stakeholder-Kommunikation, Workshop-Moderation und verlässliche Projektbegleitung vom Erstgespräch bis zur Übergabe.",
+        "skills": ["Stakeholder Alignment", "Workshop-Moderation", "Discovery & Scoping", "KPI-Reporting"]
       },
       "felix": {
         "name": "Felix Müller",
-        "role": "AI/ML Engineer | Web Designer",
-        "bio": "Vereint KI-Engineering mit kreativem Web-Design; inspiriert positiv Community und Kunden."
+        "role": "AI/ML Engineer & Product Frontend",
+        "bio": "Entwickelt produktive KI-Workflows, Agenten-Systeme und performante Web-Oberflächen für unsere EU-SaaS-Plattformen — von Dokumenten-OCR und ML-Pipelines bis zu barrierefreiem UI-Engineering.",
+        "skills": ["Python & PyTorch", "AI Agents & OCR", "Next.js / TypeScript", "MLOps", "UI/UX Engineering"]
       }
     }
   },
   "about": {
-    "metaTitle": "Über uns - thesolution.at | IT Consulting Team",
-    "metaDescription": "Erfahren Sie mehr über thesolution.at - Ihr Partner für IT Consulting, Datacenter-Virtualisierung, Cloud und AI in Österreich.",
+    "metaTitle": "Über uns – thesolution.at | Senior Infrastructure & AI Consulting Wien",
+    "metaDescription": "Erfahren Sie mehr über thesolution.at – Ihre unabhängige Architektur- und Engineering-Boutique für VMware VCF 9.x, Cloud und Private AI in Wien.",
     "title": "Über thesolution.at",
-    "intro": "Wir sind ein spezialisiertes IT-Consulting-Unternehmen aus Wien, Österreich. Unser Team kombiniert über 25 Jahre Erfahrung in Datacenter-Virtualisierung, Cloud-Architektur und künstlicher Intelligenz, um maßgeschneiderte Lösungen für Unternehmen jeder Größe zu entwickeln.",
+    "intro": "thesolution.at ist eine spezialisierte Architektur- und Engineering-Boutique aus Wien. Unter der Leitung von Jürgen Müller verbinden wir über 25 Jahre Erfahrung in geschäftskritischen Rechenzentren mit moderner Cloud-, Kubernetes- und KI-Entwicklung — 100 % EU-orientiert, herstellerunabhängig und ohne Vertriebs-Umwege.",
     "mission": {
       "title": "Unsere Mission",
-      "text": "Wir befähigen Unternehmen, das volle Potenzial moderner IT-Infrastruktur auszuschöpfen. Durch die Kombination von bewährter Enterprise-Expertise mit modernsten Cloud- und AI-Technologien helfen wir unseren Kunden, agiler, sicherer und kosteneffizienter zu werden."
+      "text": "Wir liefern belastbare Entscheidungen statt Folienbergen. Ob VMware-Cloud-Foundation-9-Upgrade, strukturierter Broadcom-Exit oder der Aufbau einer souveränen Private-AI-Plattform: Unsere Kunden erhalten produktionsreife Architekturen, die ihre eigenen Teams langfristig sicher betreiben können."
     },
     "expertise": {
       "title": "Unsere Expertise",
-      "text": "Spezialisiert auf VMware-Migration im Broadcom-Zeitalter, AWS & GCP Multicloud-Strategien, Kubernetes-Orchestrierung mit Cilium, Databricks Lakehouse-Architekturen, und Infrastructure-as-Code mit Terraform. Zusätzlich entwickeln wir produktionsreife AI- und ML-Lösungen."
+      "text": "Unsere Kernkompetenz liegt in der Tiefe: VMware Cloud Foundation 9.x (Brownfield-Konvergenz, ULM, vSAN Object Store, VKS, GitOps), Live-Migrationen auf Proxmox/OLVM/Hyper-V (CloudShift), Confidential Computing (AMD SEV-SNP, Intel TDX), Infrastructure-as-Code (Terraform, OCI, AWS) sowie Databricks Lakehouse & produktive KI-Pipelines."
     },
     "values": {
-      "title": "Unsere Werte",
-      "text": "Transparenz, Datenschutz und technische Exzellenz stehen im Mittelpunkt unserer Arbeit. Alle unsere Lösungen werden in der EU gehostet, sind DSGVO-konform und folgen dem Prinzip \"Security by Design\". Wir setzen auf Open-Source-Technologien und vermeiden Vendor-Lock-in."
+      "title": "EU Product Lab & Werte",
+      "text": "Unabhängigkeit, Datenschutz und Betriebssicherheit leiten jedes Projekt. Weil wir eigene europäische SaaS- und CleanTech-Anwendungen (u. a. PflegschaftsKonto.at, openGym, Energiezelle Hertha-Firnberg) produktiv hosten und härten, beraten wir ausschließlich auf Basis von Architekturen, die sich im echten Betrieb bewährt haben."
     },
     "location": {
-      "title": "Unser Standort",
-      "text": "Hauptsitz in Wien, Österreich. Wir betreuen Kunden in der gesamten DACH-Region und remote in ganz Europa. Unsere Hosting-Infrastruktur läuft auf Oracle Cloud Infrastructure (OCI) mit Standorten in der Europäischen Union."
-    }
+      "title": "Standort & Arbeitsweise",
+      "text": "Sitz in Wien, aktiv in ganz Österreich und der DACH-Region — vor Ort für Architektur-Workshops und remote für hands-on Engineering. Alle eigenen Plattformen laufen DSGVO-konform in europäischen Rechenzentren."
+    },
+    "ctaTitle": "Lassen Sie uns Ihre Architektur besprechen",
+    "ctaPrimary": "30-Min. Erstgespräch buchen",
+    "ctaSolutions": "Lösungen ansehen",
+    "ctaProducts": "EU Product Lab",
+    "ctaBlog": "Blog & Audio-Blog"
   },
   "privacy": {
     "metaTitle": "Datenschutz - thesolution.at | Privacy Policy",
@@ -319,28 +447,36 @@
     "backHome": "Zurück zur Startseite"
   },
   "legal": {
-    "metaTitle": "Impressum - thesolution.at | Legal Notice",
-    "metaDescription": "Impressum und rechtliche Informationen für thesolution.at - The Solution Virtualization Consolidation Company e.U., Wien, Österreich.",
-    "title": "Legal Notice",
-    "company": "Company Information",
-    "owner": "Owner",
-    "court": "Commercial Court",
-    "register": "Commercial Register Number",
+    "metaTitle": "Impressum – thesolution.at | Rechtliche Angaben",
+    "metaDescription": "Impressum und rechtliche Pflichtangaben gemäß § 5 ECG / § 14 UGB für thesolution.at – The Solution Virtualization Consolidation Company e.U., Wien.",
+    "title": "Impressum",
+    "company": "Unternehmensangaben",
+    "owner": "Inhaber",
+    "court": "Firmenbuchgericht",
+    "register": "Firmenbuchnummer",
     "gln": "GLN",
-    "address": "Contact Address",
-    "about": "About Our Services",
-    "aboutText": "thesolution.at is a specialized IT consulting company based in Vienna, Austria. We provide expert services in datacenter virtualization, cloud architecture (AWS and OCI), Kubernetes orchestration, and AI/ML solutions. Our team combines decades of enterprise experience with modern Infrastructure-as-Code practices to deliver scalable, secure, and cost-effective solutions for businesses of all sizes.",
-    "responsible": "Responsible for Content",
-    "responsibleText": "Jürgen Müller, Hertha-Firnberg-Straße 9/3/307, 1100 Wien, Austria"
+    "address": "Anschrift",
+    "about": "Unternehmensgegenstand",
+    "aboutText": "thesolution.at ist ein spezialisiertes IT-Consulting- und Software-Engineering-Unternehmen mit Sitz in Wien, Österreich. Schwerpunkte sind Datacenter-Virtualisierung (VMware Cloud Foundation 9.x), Cloud-Architektur (OCI, AWS, GCP), Kubernetes-Orchestrierung, Infrastructure-as-Code sowie DSGVO-konforme KI- und SaaS-Lösungen.",
+    "responsible": "Verantwortlich für den Inhalt",
+    "responsibleText": "Jürgen Müller, Hertha-Firnberg-Straße 9-3-307, 1100 Wien, Österreich"
   },
   "tools": {
-    "solutionsMetaTitle": "IT Solutions - thesolution.at | Cloud & IaC Tools",
-    "solutionsMetaDescription": "Infrastructure-as-Code, Cloud-Architektur, Databricks & Coolify. Spezialisierte IT-Lösungen für Ihr Business in Österreich.",
-    "solutionsTitle": "Our Solutions",
-    "explore": "Explore Solution",
-    "productsMetaTitle": "Products - thesolution.at | AI & SaaS Lösungen",
-    "productsMetaDescription": "SaaS- & Clean-Tech-Produkte aus Europa: PflegschaftsKonto.at, openGym, Energiezelle Hertha-Firnberg, Analyse Stock Agent und Prediction Engine — DSGVO-konform mit höchstem Datenschutz.",
-    "productsTitle": "Our Products",
+    "solutionsMetaTitle": "Enterprise-Lösungen – thesolution.at | CloudShift, Terraform & IaC",
+    "solutionsMetaDescription": "CloudShift VM-Migration, Infrastructure-as-Code, Oracle Cloud, Databricks & Coolify. Spezialisierte Enterprise-IT-Lösungen aus Österreich.",
+    "solutionsTitle": "Unsere Lösungen",
+    "solutionsTitlePrefix": "Enterprise ",
+    "solutionsTitleHighlight": "Lösungen",
+    "solutionsSubtitle": "Produktionsreife Infrastructure-as-Code-Blueprints, Migrations-Tooling für die Broadcom-Ära und praxiserprobte Open-Source-Stacks.",
+    "solutionsLabHeading": "Weitere Tools & Sicherheits-Checklisten",
+    "explore": "Lösung ansehen",
+    "productsMetaTitle": "EU Product Lab – thesolution.at | Live-Produkte & SaaS",
+    "productsMetaDescription": "SaaS-, KI- & Clean-Tech-Produkte aus Europa: PflegschaftsKonto.at, openGym, Energiezelle Hertha-Firnberg, Analyse Stock Agent und Prediction Engine — DSGVO-konform in der EU gehostet.",
+    "productsTitle": "EU Product Lab",
+    "productsTitlePrefix": "EU ",
+    "productsTitleHighlight": "Product Lab",
+    "productsSubtitle": "Eigene produktive EU-Plattformen, auf denen wir DSGVO-Architektur, Security-Hardening und KI-Engineering unter Realbedingungen erproben und betreiben.",
+    "productsCta": "Produkt öffnen",
     "comingSoon": "In Vorbereitung",
     "pflegschaftskonto": {
       "name": "PflegschaftsKonto.at",

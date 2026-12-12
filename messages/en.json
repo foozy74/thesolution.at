@@ -9,58 +9,173 @@
   "nav": {
     "services": "Services",
     "motion": "Motion Graphics",
-    "solution": "Solution",
+    "solution": "Solutions",
     "products": "Products",
     "blog": "Blog",
     "team": "Team",
     "contact": "Contact",
     "openMenu": "Open menu"
   },
+  "cookieBanner": {
+    "title": "Privacy Notice",
+    "text": "This website uses no marketing cookies, no tracking, and no session replays. Zero third-party ad or analytics trackers are loaded on page view.",
+    "learnMore": "Privacy Policy",
+    "acknowledge": "Got it",
+    "storageNote": "Your acknowledgement is stored strictly locally in your browser."
+  },
   "footer": {
-    "heading": "Ready to find your Solution?",
-    "subtitle": "Interested in working together? Let's connect!",
-    "description": "Send us a message directly via the contact form for specialized IT consulting and AI implementation.",
-    "emailButton": "contact@thesolution.at",
+    "heading": "Ready for Clear Architecture Instead of Licensing or AI Risk?",
+    "headingPrefix": "Clear Architecture Instead of ",
+    "headingHighlight": "Licensing or AI Risk?",
+    "subtitle": "Book a complimentary 30-minute architecture call directly with Jürgen Müller — technical, candid, and sales-free.",
+    "description": "Send your inquiry via the contact form or email us directly for specialized IT consulting, VCF 9.x, and Private AI architectures.",
+    "emailButton": "office@thesolution.at",
+    "directEmailLabel": "Or email directly:",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "blog": "Blog & News",
+    "about": "About Us",
+    "products": "EU Product Lab",
+    "blog": "Blog & Audio Blog",
     "impressum": "Legal Notice",
     "datenschutz": "Privacy Policy",
-    "copyright": "© 2026 thesolution.at - Specialized IT Consulting & AI Solutions",
+    "copyright": "© 2026 thesolution.at – Specialized IT Consulting & Private AI Architectures",
     "form": {
-      "title": "Contact Form",
+      "title": "Contact & Architecture Call",
       "nameLabel": "Name / Company",
-      "namePlaceholder": "Jane Doe",
-      "emailLabel": "Email Address",
-      "emailPlaceholder": "jane@example.com",
-      "subjectLabel": "Subject / Topic",
-      "subjectPlaceholder": "e.g. Cloud Migration, AI Consulting...",
+      "namePlaceholder": "Jane Doe · Acme Corp",
+      "emailLabel": "Work Email Address",
+      "emailPlaceholder": "name@company.com",
+      "subjectLabel": "Topic / Package",
+      "subjectPlaceholder": "e.g. VCF 9.x Assessment, Private AI Sprint, CloudShift Workshop...",
       "messageLabel": "Message",
-      "messagePlaceholder": "Describe your project or question...",
-      "submit": "Send Message",
+      "messagePlaceholder": "Briefly describe your infrastructure, goals, or timeline...",
+      "submit": "Send Inquiry",
       "sending": "Sending...",
       "successTitle": "Message sent successfully!",
-      "successText": "Thank you for reaching out. We will get back to you shortly.",
+      "successText": "Thank you for reaching out. Jürgen Müller typically responds personally within one business day.",
       "sendAnother": "Send another message",
-      "errorTitle": "Sending failed",
-      "errorConfig": "EmailJS is not fully configured on the server yet (NEXT_PUBLIC_EMAILJS_*). Please add keys to .env.local.",
-      "errorGeneric": "An error occurred while sending your message. Please try again later."
+      "errorTitle": "Unable to send right now",
+      "errorConfig": "The contact form is temporarily unavailable. Please email your inquiry directly to office@thesolution.at.",
+      "errorGeneric": "An error occurred while sending your message. Please try again or email office@thesolution.at directly."
     }
   },
   "home": {
-    "metaTitle": "thesolution.at - IT Consulting & AI Solutions",
-    "metaDescription": "IT consulting for datacenter, virtualization, AWS, GCP and AI. Expert for Kubernetes, Terraform and Databricks in Austria.",
-    "heroTitle1": "Elevating Infrastructure,",
-    "heroTitle2": "Mastering AI.",
-    "heroSubtitle": "Expert IT Consulting for Datacenter Virtualization, AWS & GCP Multicloud, and Cutting-edge AI Solutions.",
-    "heroIntro": "We architect enterprise-grade Infrastructure-as-Code on Oracle Cloud and AWS, modernize VMware environments for the Broadcom era, and build production-ready AI systems. From Kubernetes platforms and Databricks lakehouses to self-hosted PaaS and custom ML pipelines — our solutions power mission-critical workloads across Europe. Explore our",
-    "heroIntroOr": "or try our",
-    "solutionsLink": "IT solutions",
+    "metaTitle": "thesolution.at – Sovereign Infrastructure, VMware VCF 9.x & Private AI",
+    "metaDescription": "Vienna-based senior IT consulting for VMware Cloud Foundation 9.x, hypervisor migrations (CloudShift), Kubernetes, and sovereign Private AI architectures across Europe.",
+    "heroTitle1": "Sovereign Infrastructure.",
+    "heroTitle2": "VCF 9.x & Private AI.",
+    "heroSubtitle": "Vienna-based senior IT consulting for VMware Cloud Foundation 9.x, hypervisor migrations, and production-grade AI architectures across Europe.",
+    "heroIntro": "No consulting overhead — direct access to 25+ years of enterprise architecture experience. We guide DACH organizations through VCF 9 brownfield convergence and Broadcom-era strategy, engineer hardware-isolated Private AI platforms, and operate our own European SaaS products. Explore our",
+    "heroIntroOr": "or our",
+    "solutionsLink": "consulting solutions",
+    "blogLink": "engineering blog",
     "teamLink": "expert team",
-    "productsLink": "AI-powered products",
-    "cta": "Start a Project",
-    "expertise": "Our Expertise",
-    "statsTitle": "Infrastructure Expertise",
+    "productsLink": "EU products",
+    "cta": "Book a 30-Min Architecture Call",
+    "expertise": "Services & Packages",
+    "trust": {
+      "yearsValue": "25+ Years",
+      "yearsLabel": "Enterprise & Critical Infra",
+      "euValue": "100% EU",
+      "euLabel": "GDPR-First EU Hosting",
+      "directValue": "Principal Architect",
+      "directLabel": "Direct Access in Vienna"
+    },
+    "statsTitle": "Core Capabilities",
+    "servicesSubtitle": "Vendor-independent enterprise architecture without sales detours — from Broadcom-era strategy to production Private AI.",
+    "servicesExplore": "Explore",
+    "services": {
+      "vcf": {
+        "title": "VMware VCF 9.x & Broadcom",
+        "items": [
+          "VCF 9.1.x Brownfield Convergence & Audit",
+          "User-Level Monitor (ULM) & vVols Migration",
+          "vSAN Object Store & VKS Integration",
+          "Broadcom License & Core Optimization"
+        ]
+      },
+      "datacenter": {
+        "title": "Datacenter & Kubernetes",
+        "items": [
+          "vSphere, Proxmox VE, OLVM & Hyper-V",
+          "Kubernetes, VKS, KubeVirt & Cilium eBPF",
+          "Zero-Touch Provisioning & GitOps (Argo CD)",
+          "High Availability & Disaster Recovery"
+        ]
+      },
+      "privateAi": {
+        "title": "Sovereign Private AI",
+        "items": [
+          "Confidential Computing (AMD SEV-SNP / Intel TDX)",
+          "Isolated AI Agent & LLM Workloads",
+          "Databricks Lakehouse, Spark & MLflow",
+          "EU AI Act & GDPR-Aligned Data Flows"
+        ]
+      },
+      "iac": {
+        "title": "CloudShift & Terraform IaC",
+        "items": [
+          "Zero-Downtime Hypervisor Exit (CloudShift)",
+          "Terraform & OpenTofu on OCI, AWS & GCP",
+          "Self-Hosted PaaS & Sovereign Cloud Stacks",
+          "Security by Design & NIS2 Readiness"
+        ]
+      }
+    },
+    "packages": {
+      "badge": "Productized Consulting · Fixed Scope",
+      "titlePrefix": "Fixed-Scope ",
+      "titleHighlight": "Architecture Packages",
+      "subtitle": "Concrete deliverables, predictable timelines, and immediate clarity without months-long RFP cycles.",
+      "cta": "Inquire about this package",
+      "items": [
+        {
+          "tag": "5 Person-Days · 2 Weeks",
+          "title": "VCF 9.x Brownfield & Broadcom-Readiness Assessment",
+          "audience": "For IT Directors & VMware Platform Teams (vSphere 7/8)",
+          "deliverables": [
+            "Executive Decision Memo with 3-year TCO (VCF 9 vs. Rightsize vs. Exit)",
+            "Full VCF 9 blocker audit (VDS, vLCM, ELM, vVols, ULM, KB 449016)",
+            "Technical 6-step brownfield runbook & 90-min review workshop"
+          ]
+        },
+        {
+          "tag": "5–8 Person-Days · 2–3 Weeks",
+          "title": "Sovereign Private AI & Confidential Computing Sprint",
+          "audience": "For CISOs, CIOs & AI Leads in regulated industries",
+          "deliverables": [
+            "Reference architecture with hardware TEEs (AMD SEV-SNP / Intel TDX)",
+            "Working IaC/GitOps starter kit (Terraform / VM CRDs / VKS)",
+            "GDPR & EU AI Act security checklist (Data at Rest / Transit / Use)"
+          ]
+        },
+        {
+          "tag": "3–5 Person-Days · Pilot",
+          "title": "Broadcom-Exit & CloudShift Migration Blueprint",
+          "audience": "For teams evaluating Proxmox VE, OLVM, Hyper-V, or KubeVirt",
+          "deliverables": [
+            "Objective target platform matrix (TCO, backup, ops, skill gap)",
+            "Live pilot migration of 3–5 representative VMs with cutover metrics",
+            "Phased wave-migration roadmap with effort estimates"
+          ]
+        }
+      ]
+    },
+    "productLab": {
+      "badge": "EU Product Lab · Architects who ship",
+      "titlePrefix": "Live ",
+      "titleHighlight": "European Products",
+      "subtitle": "We don't just write slide decks — we build, harden, and operate our own European SaaS, AI, and CleanTech platforms in production.",
+      "viewAll": "Explore all products"
+    },
+    "latestBlog": {
+      "badge": "Engineering Notes & Audio Blog",
+      "titlePrefix": "Latest ",
+      "titleHighlight": "Architecture Deep Dives",
+      "subtitle": "Hands-on guides covering VMware VCF 9.1.2, User-Level Monitor, vSAN Object Store, and AI infrastructure — including our companion Audio Blog.",
+      "viewAll": "View all articles",
+      "readMore": "Read article"
+    },
     "statsToggle": "More Details",
     "statsToggleLess": "Less Details",
     "statsYears": "Years of Experience",
@@ -193,14 +308,14 @@
         "category": "Get in Touch",
         "description": "Let's take your infrastructure, cloud workloads, and data platforms to the next level together. We look forward to hearing from you.",
         "features": [
-          "Non-binding Initial Consultation & Architecture Review",
-          "Tailored Proof-of-Concepts & Roadmaps",
+          "Complimentary 30-Min Architecture Call & Assessment",
+          "Tailored Proof-of-Concepts & Fixed-Scope Assessments",
           "Decades of Experience in Critical & Enterprise Environments",
           "Direct Technical Contact Without Sales Detours"
         ],
         "metrics": [
           { "label": "RESPONSE TIME", "value": "< 24 Hours", "status": "ACTIVE" },
-          { "label": "CLIENT SATISFACTION", "value": "98%+", "status": "TOP" },
+          { "label": "HOSTING", "value": "100% EU / GDPR", "status": "VERIFIED" },
           { "label": "LOCATION", "value": "Vienna & DACH", "status": "DIRECT" }
         ]
       }
@@ -219,10 +334,15 @@
     "audioFallback": "Your browser does not support inline audio playback."
   },
   "team": {
-    "metaTitle": "Our Team - thesolution.at | IT & AI Experts",
-    "metaDescription": "Meet the team behind thesolution.at - experts in datacenter, cloud, Kubernetes, Terraform and AI from Austria. Over 25 years of experience.",
+    "metaTitle": "Our Team – thesolution.at | Senior Infrastructure & AI Architects",
+    "metaDescription": "Meet the team behind thesolution.at – Vienna-based Principal Infrastructure & AI Architects with 25+ years of enterprise experience.",
     "title": "Our Team",
-    "subtitle": "Meet the experts behind thesolution.at",
+    "subtitle": "Direct access to experienced architects and engineers — no sales filters.",
+    "directCallTitle": "Direct Architecture Call",
+    "directCallRole": "30 Min · Complimentary & Technical",
+    "directCallBio": "No sales intermediaries: speak directly with the Principal Architect about your VCF 9.x, CloudShift, or Private AI roadmap.",
+    "directCallSkills": ["Architecture Review", "VCF 9.x & Broadcom", "Private AI", "Vienna & Remote"],
+    "directCallCta": "Book a Call",
     "hiring": "Join Our Team",
     "hiringRole": "Open Position",
     "hiringBio": "We're looking for talented developers, architects, and AI enthusiasts.",
@@ -230,42 +350,50 @@
     "members": {
       "jurgen": {
         "name": "Jürgen Müller",
-        "role": "Founder & Senior Cloud Architect",
-        "bio": "25+ years of experience in datacenter virtualization, AWS & GCP multicloud and AI solutions."
+        "role": "Founder & Principal Infrastructure & AI Architect",
+        "bio": "25+ years of hands-on experience in enterprise datacenters, virtualization, and cloud architecture. Advises DACH IT leaders and platform teams on VMware VCF 9.x, Broadcom-era strategy, Kubernetes/VKS, and sovereign Private AI platforms.",
+        "skills": ["VMware VCF 9.x", "Confidential Computing", "Kubernetes / VKS", "Terraform IaC", "AWS & OCI", "Private AI"]
       },
       "moritz": {
         "name": "Moritz Müller",
-        "role": "Business Developer",
-        "bio": "Young business developer talent with a background in psychology."
+        "role": "Client Relations & Workshop Facilitation",
+        "bio": "Combines structured requirements discovery with a psychology background to drive clear stakeholder alignment, workshop moderation, and smooth delivery from kickoff to handover.",
+        "skills": ["Stakeholder Alignment", "Workshop Moderation", "Discovery & Scoping", "KPI Reporting"]
       },
       "felix": {
         "name": "Felix Müller",
-        "role": "AI/ML Engineer | Web Designer",
-        "bio": "Combines AI engineering with creative web design; positively inspires community and customers."
+        "role": "AI/ML Engineer & Product Frontend",
+        "bio": "Builds production AI workflows, agent pipelines, and high-craft web interfaces for our European SaaS products — spanning document OCR, ML pipelines, and accessible frontend engineering.",
+        "skills": ["Python & PyTorch", "AI Agents & OCR", "Next.js / TypeScript", "MLOps", "UI/UX Engineering"]
       }
     }
   },
   "about": {
-    "metaTitle": "About Us - thesolution.at | IT Consulting Team",
-    "metaDescription": "Learn more about thesolution.at - your partner for IT consulting, datacenter virtualization, cloud and AI in Austria.",
+    "metaTitle": "About Us – thesolution.at | Senior Infrastructure & AI Consulting Vienna",
+    "metaDescription": "Learn more about thesolution.at – your independent architecture and engineering boutique for VMware VCF 9.x, cloud, and Private AI in Vienna.",
     "title": "About thesolution.at",
-    "intro": "We are a specialized IT consulting company based in Vienna, Austria. Our team combines over 25 years of experience in datacenter virtualization, cloud architecture and artificial intelligence to develop tailored solutions for businesses of all sizes.",
+    "intro": "thesolution.at is a specialized architecture and engineering boutique based in Vienna. Led by Jürgen Müller, we combine 25+ years of mission-critical datacenter experience with modern cloud, Kubernetes, and AI engineering — vendor-independent, European by design, and without sales intermediaries.",
     "mission": {
       "title": "Our Mission",
-      "text": "We empower businesses to unlock the full potential of modern IT infrastructure. By combining proven enterprise expertise with cutting-edge cloud and AI technologies, we help our customers become more agile, secure, and cost-efficient."
+      "text": "We deliver resilient engineering decisions instead of slide decks. Whether executing a VCF 9.x brownfield upgrade, planning a structured Broadcom exit, or building a sovereign Private AI platform, our clients get production-ready architectures their own teams can operate with confidence."
     },
     "expertise": {
       "title": "Our Expertise",
-      "text": "Specialized in VMware migration for the Broadcom era, AWS & GCP multicloud strategies, Kubernetes orchestration with Cilium, Databricks lakehouse architectures, and Infrastructure-as-Code with Terraform. Additionally, we develop production-ready AI and ML solutions."
+      "text": "Deep specialization across VMware Cloud Foundation 9.x (brownfield convergence, ULM, vSAN Object Store, VKS, GitOps), cross-hypervisor migrations to Proxmox/OLVM/Hyper-V (CloudShift), Confidential Computing (AMD SEV-SNP, Intel TDX), Terraform IaC (OCI & AWS), and Databricks/AI pipelines."
     },
     "values": {
-      "title": "Our Values",
-      "text": "Transparency, data privacy, and technical excellence are at the core of our work. All our solutions are hosted in the EU, are GDPR-compliant, and follow a \"Security by Design\" approach. We rely on open-source technologies and avoid vendor lock-in."
+      "title": "EU Product Lab & Values",
+      "text": "Independence, European data sovereignty, and security by design guide every engagement. Because we build, harden, and operate our own European SaaS and CleanTech platforms (including PflegschaftsKonto.at, openGym, and Hertha-Firnberg Energy Cell) in production, our advice is grounded exclusively in battle-tested engineering."
     },
     "location": {
-      "title": "Our Location",
-      "text": "Headquartered in Vienna, Austria. We serve customers throughout the DACH region and remotely across Europe. Our hosting infrastructure runs on Oracle Cloud Infrastructure (OCI) with locations in the European Union."
-    }
+      "title": "Location & Delivery",
+      "text": "Headquartered in Vienna, serving enterprise clients across Austria, DACH, and Europe — on-site for architecture workshops and remote for hands-on delivery. All our platforms are hosted exclusively in EU data centers."
+    },
+    "ctaTitle": "Let's discuss your architecture",
+    "ctaPrimary": "Book a 30-Min Call",
+    "ctaSolutions": "Explore Solutions",
+    "ctaProducts": "EU Product Lab",
+    "ctaBlog": "Blog & Audio Blog"
   },
   "privacy": {
     "metaTitle": "Privacy Policy - thesolution.at",
@@ -334,13 +462,21 @@
     "responsibleText": "Jürgen Müller, Hertha-Firnberg-Straße 9/3/307, 1100 Wien, Austria"
   },
   "tools": {
-    "solutionsMetaTitle": "IT Solutions - thesolution.at | Cloud & IaC Tools",
-    "solutionsMetaDescription": "Infrastructure-as-Code, cloud architecture, Databricks & Coolify. Specialized IT solutions for your business in Austria.",
+    "solutionsMetaTitle": "Enterprise Solutions – thesolution.at | CloudShift, Terraform & IaC",
+    "solutionsMetaDescription": "CloudShift VM migration, Infrastructure-as-Code, Oracle Cloud, Databricks & Coolify. Specialized enterprise IT solutions from Vienna.",
     "solutionsTitle": "Our Solutions",
+    "solutionsTitlePrefix": "Enterprise ",
+    "solutionsTitleHighlight": "Solutions",
+    "solutionsSubtitle": "Production-ready Infrastructure-as-Code blueprints, Broadcom-era migration tooling, and battle-tested open-source stacks.",
+    "solutionsLabHeading": "Additional Utilities & Security Guides",
     "explore": "Explore Solution",
-    "productsMetaTitle": "Products - thesolution.at | AI & SaaS Solutions",
-    "productsMetaDescription": "European SaaS & Clean-Tech products: PflegschaftsKonto.at, openGym, Hertha-Firnberg Energy Cell, Analyse Stock Agent, and Prediction Engine — GDPR-compliant with the highest data protection.",
-    "productsTitle": "Our Products",
+    "productsMetaTitle": "EU Product Lab – thesolution.at | Live SaaS & CleanTech Products",
+    "productsMetaDescription": "European SaaS, AI & CleanTech products: PflegschaftsKonto.at, openGym, Hertha-Firnberg Energy Cell, Analyse Stock Agent, and Prediction Engine — GDPR-first EU hosting.",
+    "productsTitle": "EU Product Lab",
+    "productsTitlePrefix": "EU ",
+    "productsTitleHighlight": "Product Lab",
+    "productsSubtitle": "Our own live European platforms where we validate GDPR architecture, security hardening, and production AI engineering under real-world conditions.",
+    "productsCta": "Open Product",
     "comingSoon": "Coming Soon",
     "pflegschaftskonto": {
       "name": "PflegschaftsKonto.at",

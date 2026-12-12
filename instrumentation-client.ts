@@ -3,20 +3,16 @@ import * as Sentry from "@sentry/nextjs";
 Sentry.init({
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
 
-  sendDefaultPii: true,
+  // DSGVO: No PII and no Session Replays without explicit opt-in consent
+  sendDefaultPii: false,
 
   // 100% in dev, 10% in production
   tracesSampleRate: process.env.NODE_ENV === "development" ? 1.0 : 0.1,
 
-  // Session Replay: 10% of all sessions, 100% of sessions with errors
-  replaysSessionSampleRate: 0.1,
-  replaysOnErrorSampleRate: 1.0,
+  replaysSessionSampleRate: 0,
+  replaysOnErrorSampleRate: 0,
 
-  enableLogs: true,
-
-  integrations: [
-    Sentry.replayIntegration(),
-  ],
+  enableLogs: false,
 });
 
 // Hook into App Router navigation transitions

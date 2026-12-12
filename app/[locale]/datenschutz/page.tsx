@@ -13,7 +13,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t("metaTitle"),
     description: t("metaDescription"),
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      languages: {
+        de: `${siteUrl}/datenschutz`,
+        en: `${siteUrl}/en/datenschutz`,
+        "x-default": `${siteUrl}/datenschutz`,
+      },
+    },
     robots: { index: false, follow: true },
   };
 }
@@ -22,6 +29,8 @@ export default async function DatenschutzPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("privacy");
+  const isDe = locale === "de";
+  const stripNum = (s: string) => s.replace(/^\d+\.\s*/, "");
 
   return (
     <section className="container" style={{ paddingTop: "8rem", paddingBottom: "4rem" }}>
@@ -48,13 +57,13 @@ export default async function DatenschutzPage({ params }: Props) {
           </p>
           <p style={{ marginBottom: "0.5rem", color: "var(--text-secondary)" }}>
             {t("owner")}: Jürgen Müller<br />
-            Hertha-Firnberg-Straße 9/3/307<br />
-            1100 Wien, Österreich
+            Hertha-Firnberg-Straße 9-3-307<br />
+            1100 Wien, {isDe ? "Österreich" : "Austria"}
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
             {t("email")}:{" "}
-            <a href="mailto:contact@thesolution.at" style={{ color: "var(--accent-teal)", textDecoration: "none" }}>
-              contact@thesolution.at
+            <a href="mailto:office@thesolution.at" style={{ color: "var(--accent-teal)", textDecoration: "none" }}>
+              office@thesolution.at
             </a>
             <br />
             Handelsgericht Wien, FN 309198d<br />
@@ -80,7 +89,10 @@ export default async function DatenschutzPage({ params }: Props) {
           }}
         >
           <p style={{ color: "var(--text-primary)", marginBottom: "0.5rem" }}>
-            <strong style={{ color: "var(--accent-teal)" }}>{locale === "de" ? "Wichtig:" : "Important:"}</strong> {t("cookiesImportant")}
+            <strong style={{ color: "var(--accent-teal)" }}>{isDe ? "Wichtig:" : "Important:"}</strong>{" "}
+            {isDe
+              ? "Diese Website setzt keine Marketing-, Werbe- oder Tracking-Cookies ein und lädt keine externen Karten-Iframes automatisch."
+              : "This website does not use marketing, advertising, or tracking cookies and does not automatically load external map iframes."}
           </p>
           <p style={{ color: "var(--text-secondary)", fontSize: "0.9rem" }}>{t("cookiesStorage")}</p>
         </div>
@@ -98,45 +110,97 @@ export default async function DatenschutzPage({ params }: Props) {
       </div>
 
       <div className="glass" style={{ padding: "3rem", marginBottom: "2rem" }}>
-        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>{t("ssl")}</h2>
+        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>
+          {isDe ? "5. Kontaktformular (EmailJS) & E-Mail-Kontakt" : "5. Contact Form (EmailJS) & Email Inquiries"}
+        </h2>
+        <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: "1rem" }}>
+          {isDe
+            ? "Wenn Sie uns freiwillig über das Kontaktformular eine Anfrage senden, werden die von Ihnen eingegebenen Daten (Name/Unternehmen, E-Mail-Adresse, Betreff und Nachricht) zur technischen E-Mail-Zustellung über den Dienst EmailJS (api.emailjs.com) an uns übermittelt. Ohne Absenden des Formulars erfolgt keine Datenübertragung an EmailJS."
+            : "If you voluntarily submit an inquiry via our contact form, the information you enter (name/company, email address, subject, and message) is transmitted through EmailJS (api.emailjs.com) solely to deliver your email to us. No data is sent to EmailJS unless you actively submit the form."}
+        </p>
+        <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>
+          {isDe
+            ? "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. Art. 6 Abs. 1 lit. f DSGVO (Beantwortung Ihrer Anfrage). Alternativ können Sie uns jederzeit direkt per E-Mail an office@thesolution.at kontaktieren."
+            : "Legal basis is Art. 6(1)(b) GDPR (pre-contractual measures) or Art. 6(1)(f) GDPR (legitimate interest in responding to your inquiry). Alternatively, you can always contact us directly via email at office@thesolution.at."}
+        </p>
+      </div>
+
+      <div className="glass" style={{ padding: "3rem", marginBottom: "2rem" }}>
+        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>
+          {isDe ? "6. Datenschutzfreundliches Fehler-Monitoring (Sentry)" : "6. Privacy-Hardened Error Monitoring (Sentry)"}
+        </h2>
+        <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>
+          {isDe
+            ? "Zur Sicherstellung der technischen Stabilität und schnellen Behebung von Anwendungsfehlern kann ein datenschutzgehärtetes Fehler-Monitoring via Sentry aktiv sein (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO). Es werden dabei weder personenbezogene Standarddaten (sendDefaultPii: false) noch Session-Replays oder lokale Variableninhalte aufgezeichnet."
+            : "To ensure technical stability and rapidly diagnose application errors, privacy-hardened error monitoring via Sentry may be enabled (legal basis: Art. 6(1)(f) GDPR). Default personally identifiable information (sendDefaultPii: false), session replays, and local variable values are disabled."}
+        </p>
+      </div>
+
+      <div className="glass" style={{ padding: "3rem", marginBottom: "2rem" }}>
+        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>
+          7. {stripNum(t("ssl"))}
+        </h2>
         <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>{t("sslText")}</p>
       </div>
 
       <div className="glass" style={{ padding: "3rem", marginBottom: "2rem" }}>
-        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>{t("fonts")}</h2>
+        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>
+          8. {stripNum(t("fonts"))}
+        </h2>
         <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>{t("fontsText")}</p>
       </div>
 
       <div className="glass" style={{ padding: "3rem", marginBottom: "2rem" }}>
-        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>{t("embeds")}</h2>
-        <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: "1rem" }}>{t("embedsText")}</p>
+        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>
+          9. {stripNum(t("embeds"))}
+        </h2>
+        <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: "1rem" }}>
+          {isDe
+            ? "Auf dieser Website werden keine externen Karten-Iframes (z. B. Google Maps) automatisch geladen. Im Impressum stellen wir stattdessen einfache externe Links zu OpenStreetMap und Google Maps bereit (2-Klick-Prinzip). Erst wenn Sie aktiv auf einen dieser Links klicken, verlassen Sie unsere Website und es gelten die Datenschutzbestimmungen des jeweiligen Anbieters."
+            : "This website does not automatically load external map iframes (such as Google Maps). Instead, our legal notice provides standard external links to OpenStreetMap and Google Maps (2-click approach). Only when you actively click one of these links do you leave our website and become subject to the respective provider's privacy policy."}
+        </p>
       </div>
 
       <div className="glass" style={{ padding: "3rem", marginBottom: "2rem" }}>
-        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>{t("rights")}</h2>
+        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>
+          10. {stripNum(t("rights"))}
+        </h2>
         <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: "1rem" }}>{t("rightsText")}</p>
         <ul style={{ listStyle: "none", padding: 0, color: "var(--text-secondary)", lineHeight: 2 }}>
           {t.raw("rightsList").map((item: string) => (
             <li key={item}>• <strong>{item.split(":")[0]}:</strong>{item.split(":")[1]}</li>
           ))}
         </ul>
+        <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginTop: "1rem" }}>
+          {isDe
+            ? "Zuständige Aufsichtsbehörde in Österreich ist die Österreichische Datenschutzbehörde (Barichgasse 40–42, 1030 Wien, dsb.gv.at)."
+            : "The competent supervisory authority in Austria is the Austrian Data Protection Authority (Österreichische Datenschutzbehörde, Barichgasse 40–42, 1030 Vienna, dsb.gv.at)."}
+        </p>
       </div>
 
       <div className="glass" style={{ padding: "3rem", marginBottom: "2rem" }}>
-        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>{t("contact")}</h2>
+        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>
+          11. {stripNum(t("contact"))}
+        </h2>
         <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>{t("contactText")}</p>
         <a
-          href="mailto:contact@thesolution.at"
+          href="mailto:office@thesolution.at"
           className="btn btn-primary"
           style={{ display: "inline-block", marginTop: "1rem", padding: "0.75rem 2rem", fontSize: "1rem", fontWeight: 700 }}
         >
-          contact@thesolution.at
+          office@thesolution.at
         </a>
       </div>
 
       <div className="glass" style={{ padding: "3rem" }}>
-        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>{t("update")}</h2>
-        <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>{t("updateText")}</p>
+        <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>
+          12. {stripNum(t("update"))}
+        </h2>
+        <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>
+          {isDe
+            ? "Diese Datenschutzerklärung wurde zuletzt aktualisiert im Dezember 2026."
+            : "This privacy policy was last updated in December 2026."}
+        </p>
       </div>
 
       <div style={{ marginTop: "3rem", display: "flex", gap: "1.5rem", justifyContent: "center", flexWrap: "wrap" }}>

@@ -24,6 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical =
     locale === "de" ? `${siteUrl}/blog/${slug}` : `${siteUrl}/${locale}/blog/${slug}`;
 
+  const ogImagePath = post.image?.src ?? "/logo.jpeg";
+  const ogImageUrl = ogImagePath.startsWith("http") ? ogImagePath : `${siteUrl}${ogImagePath}`;
+  const ogImageAlt = post.image
+    ? lang === "en"
+      ? post.image.altEn
+      : post.image.altDe
+    : content.title;
+
   return {
     title: `${content.title} — thesolution.at`,
     description: content.summary,
@@ -32,6 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         de: `${siteUrl}/blog/${slug}`,
         en: `${siteUrl}/en/blog/${slug}`,
+        "x-default": `${siteUrl}/blog/${slug}`,
       },
     },
     openGraph: {
@@ -40,6 +49,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: canonical,
       type: "article",
       publishedTime: post.date,
+      siteName: "thesolution.at",
+      locale: locale === "de" ? "de_AT" : "en_US",
+      images: [
+        {
+          url: ogImageUrl,
+          alt: ogImageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: content.title,
+      description: content.summary,
+      images: [ogImageUrl],
     },
   };
 }
@@ -55,9 +78,51 @@ export default async function BlogPostPage({ params }: Props) {
   const t = await getTranslations("blog");
   const lang: BlogLocale = locale === "en" ? "en" : "de";
   const content = post[lang];
+  const siteUrl = "https://thesolution.at";
+  const postUrl =
+    locale === "de" ? `${siteUrl}/blog/${slug}` : `${siteUrl}/${locale}/blog/${slug}`;
+  const imageSrc = post.image?.src ?? "/logo.jpeg";
+  const imageUrl = imageSrc.startsWith("http") ? imageSrc : `${siteUrl}${imageSrc}`;
+
+  const blogPostingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: content.title,
+    description: content.summary,
+    datePublished: post.date,
+    dateModified: post.date,
+    inLanguage: lang === "de" ? "de-AT" : "en",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": postUrl,
+    },
+    url: postUrl,
+    image: [imageUrl],
+    keywords: post.tags.join(", "),
+    articleSection: content.category,
+    author: {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Jürgen Müller",
+      url: `${siteUrl}/team`,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "the solution — The Solution Virtualization Consolidation Company e.U.",
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/logo.jpeg`,
+      },
+    },
+  };
 
   return (
     <section className="container" style={{ paddingTop: "8rem", paddingBottom: "4rem", minHeight: "100vh" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
+      />
       <article
         className="glass"
         style={{

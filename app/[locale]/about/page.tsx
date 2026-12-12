@@ -41,26 +41,53 @@ export default async function AboutPage({ params }: Props) {
         {t("intro")}
       </p>
 
-      <div className="grid grid-2 gap-8" style={{ maxWidth: "1200px", margin: "0 auto" }}>
-        <article className="glass" style={{ padding: "2.5rem", borderRadius: "12px" }}>
-          <h2 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>{t("mission.title")}</h2>
+      <div className="grid grid-2 gap-8" style={{ maxWidth: "1200px", margin: "0 auto 3.5rem" }}>
+        <article className="glass" style={{ padding: "2.25rem", borderRadius: "12px" }}>
+          <h2 style={{ fontSize: "1.45rem", marginBottom: "0.9rem", color: "var(--accent-teal)" }}>{t("mission.title")}</h2>
           <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>{t("mission.text")}</p>
         </article>
 
-        <article className="glass" style={{ padding: "2.5rem", borderRadius: "12px" }}>
-          <h2 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>{t("expertise.title")}</h2>
+        <article className="glass" style={{ padding: "2.25rem", borderRadius: "12px" }}>
+          <h2 style={{ fontSize: "1.45rem", marginBottom: "0.9rem", color: "var(--accent-teal)" }}>{t("expertise.title")}</h2>
           <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>{t("expertise.text")}</p>
         </article>
 
-        <article className="glass" style={{ padding: "2.5rem", borderRadius: "12px" }}>
-          <h2 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>{t("values.title")}</h2>
+        <article className="glass" style={{ padding: "2.25rem", borderRadius: "12px" }}>
+          <h2 style={{ fontSize: "1.45rem", marginBottom: "0.9rem", color: "var(--accent-teal)" }}>{t("values.title")}</h2>
           <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>{t("values.text")}</p>
         </article>
 
-        <article className="glass" style={{ padding: "2.5rem", borderRadius: "12px" }}>
-          <h2 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>{t("location.title")}</h2>
+        <article className="glass" style={{ padding: "2.25rem", borderRadius: "12px" }}>
+          <h2 style={{ fontSize: "1.45rem", marginBottom: "0.9rem", color: "var(--accent-teal)" }}>{t("location.title")}</h2>
           <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>{t("location.text")}</p>
         </article>
+      </div>
+
+      <div
+        className="glass"
+        style={{
+          maxWidth: "1200px",
+          margin: "0 auto",
+          padding: "2.25rem",
+          textAlign: "center",
+          border: "1px solid rgba(125, 211, 192, 0.28)",
+        }}
+      >
+        <h2 style={{ fontSize: "1.6rem", marginBottom: "1.25rem" }}>{t("ctaTitle")}</h2>
+        <div style={{ display: "flex", gap: "0.85rem", justifyContent: "center", flexWrap: "wrap" }}>
+          <Link href="/#contact" className="btn btn-primary">
+            {t("ctaPrimary")}
+          </Link>
+          <Link href="/tools/solution" className="btn glass">
+            {t("ctaSolutions")}
+          </Link>
+          <Link href="/tools/product" className="btn glass">
+            {t("ctaProducts")}
+          </Link>
+          <Link href="/blog" className="btn glass">
+            {t("ctaBlog")}
+          </Link>
+        </div>
       </div>
     </section>
   );

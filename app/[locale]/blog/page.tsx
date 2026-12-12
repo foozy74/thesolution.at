@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         de: `${siteUrl}/blog`,
         en: `${siteUrl}/en/blog`,
+        "x-default": `${siteUrl}/blog`,
       },
     },
     openGraph: {
@@ -27,6 +28,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: t("metaDescription"),
       url: canonical,
       type: "website",
+      siteName: "thesolution.at",
+      locale: locale === "de" ? "de_AT" : "en_US",
+      images: [
+        {
+          url: `${siteUrl}/logo.jpeg`,
+          width: 1008,
+          height: 1008,
+          alt: t("metaTitle"),
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+      images: [`${siteUrl}/logo.jpeg`],
     },
   };
 }

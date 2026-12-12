@@ -103,8 +103,8 @@ export function Navbar() {
         </svg>
       </button>
 
-      <div style={{ display: "flex", gap: "1.5rem", alignItems: "center" }} className="desktop-menu">
-        <ul style={{ display: "flex", gap: "1.5rem", listStyle: "none", margin: 0, padding: 0, alignItems: "center" }}>
+      <div style={{ display: "flex", gap: "1.25rem", alignItems: "center" }} className="desktop-menu">
+        <ul style={{ display: "flex", gap: "1.25rem", listStyle: "none", margin: 0, padding: 0, alignItems: "center", whiteSpace: "nowrap" }}>
           <li>
             <NavLink href="/#services" pathname={pathname}>{t("services")}</NavLink>
           </li>
@@ -121,7 +121,7 @@ export function Navbar() {
             <NavLink href="/team" pathname={pathname}>{t("team")}</NavLink>
           </li>
           <li>
-            <ContactButton label={t("contact")} />
+            <ContactButton label={t("contact")} pathname={pathname} />
           </li>
           <li>
             <LocaleSwitcher />
@@ -145,22 +145,22 @@ export function Navbar() {
       >
         <ul style={{ display: "flex", flexDirection: "column", gap: "1rem", listStyle: "none", margin: 0, padding: 0 }}>
           <li>
-            <NavLink href="/#services" pathname={pathname} mobile>{t("services")}</NavLink>
+            <NavLink href="/#services" pathname={pathname} mobile onNavigate={() => setIsOpen(false)}>{t("services")}</NavLink>
           </li>
           <li>
-            <NavLink href="/tools/solution" pathname={pathname} mobile>{t("solution")}</NavLink>
+            <NavLink href="/tools/solution" pathname={pathname} mobile onNavigate={() => setIsOpen(false)}>{t("solution")}</NavLink>
           </li>
           <li>
-            <NavLink href="/tools/product" pathname={pathname} mobile>{t("products")}</NavLink>
+            <NavLink href="/tools/product" pathname={pathname} mobile onNavigate={() => setIsOpen(false)}>{t("products")}</NavLink>
           </li>
           <li>
-            <NavLink href="/blog" pathname={pathname} mobile>{t("blog")}</NavLink>
+            <NavLink href="/blog" pathname={pathname} mobile onNavigate={() => setIsOpen(false)}>{t("blog")}</NavLink>
           </li>
           <li>
-            <NavLink href="/team" pathname={pathname} mobile>{t("team")}</NavLink>
+            <NavLink href="/team" pathname={pathname} mobile onNavigate={() => setIsOpen(false)}>{t("team")}</NavLink>
           </li>
           <li>
-            <ContactButton label={t("contact")} mobile />
+            <ContactButton label={t("contact")} pathname={pathname} mobile onNavigate={() => setIsOpen(false)} />
           </li>
           <li>
             <LocaleSwitcher />
@@ -169,7 +169,7 @@ export function Navbar() {
       </div>
 
       <style>{`
-        @media (max-width: 639px) {
+        @media (max-width: 1023px) {
           .mobile-toggle { display: block !important; }
           .desktop-menu { display: none !important; }
           .mobile-menu {
@@ -184,7 +184,7 @@ export function Navbar() {
           }
           .mobile-menu-open { display: block !important; }
         }
-        @media (min-width: 640px) {
+        @media (min-width: 1024px) {
           .mobile-toggle { display: none !important; }
           .desktop-menu { display: flex !important; }
           .mobile-menu { display: none !important; }
@@ -194,7 +194,19 @@ export function Navbar() {
   );
 }
 
-function NavLink({ href, pathname, children, mobile = false }: { href: string; pathname: string; children: React.ReactNode; mobile?: boolean }) {
+function NavLink({
+  href,
+  pathname,
+  children,
+  mobile = false,
+  onNavigate,
+}: {
+  href: string;
+  pathname: string;
+  children: React.ReactNode;
+  mobile?: boolean;
+  onNavigate?: () => void;
+}) {
   const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
@@ -222,6 +234,7 @@ function NavLink({ href, pathname, children, mobile = false }: { href: string; p
   }, [pathname, href]);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    onNavigate?.();
     if (href.startsWith("/#") && pathname === "/") {
       e.preventDefault();
       const hashId = href.replace("/#", "");
@@ -263,15 +276,40 @@ function NavLink({ href, pathname, children, mobile = false }: { href: string; p
   );
 }
 
-function ContactButton({ label, mobile = false }: { label: string; mobile?: boolean }) {
+function ContactButton({
+  label,
+  pathname,
+  mobile = false,
+  onNavigate,
+}: {
+  label: string;
+  pathname: string;
+  mobile?: boolean;
+  onNavigate?: () => void;
+}) {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    onNavigate?.();
+    if (pathname === "/") {
+      const el = document.getElementById("contact");
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth" });
+        window.history.pushState(null, "", "#contact");
+      }
+    }
+  };
+
   return (
     <Link
       href="/#contact"
+      onClick={handleClick}
       className="btn btn-primary"
       style={{
-        padding: mobile ? "0.6rem 1.5rem" : "0.6rem 1.5rem",
-        fontSize: mobile ? "0.95rem" : "0.95rem",
+        padding: mobile ? "0.65rem 1.5rem" : "0.55rem 1.35rem",
+        fontSize: "0.92rem",
         fontWeight: 700,
+        display: mobile ? "inline-block" : "inline-flex",
+        alignItems: "center",
       }}
     >
       {label}

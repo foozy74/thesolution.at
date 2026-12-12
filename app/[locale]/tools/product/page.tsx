@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
+import { ExternalLink } from "lucide-react";
 
 const products = [
   { id: "pflegschaftskonto", logo: "/logos/pflegschaftskonto.svg", path: "https://pflegschaftskonto.at/", tags: ["LegalTech", "EU-OCR", "Österreich"], available: true },
@@ -18,10 +18,13 @@ export default function ProductLandingPage() {
 
   return (
     <section className="container" style={{ paddingTop: "8rem", paddingBottom: "4rem" }}>
-      <h1 style={{ fontSize: "2.5rem", marginBottom: "3rem" }}>
-        {t("productsTitle").split("Products")[0]}
-        <span className="gradient-text">Products</span>
+      <h1 style={{ fontSize: "clamp(2.2rem, 5vw, 3rem)", marginBottom: "1rem" }}>
+        {t("productsTitlePrefix")}
+        <span className="gradient-text">{t("productsTitleHighlight")}</span>
       </h1>
+      <p style={{ color: "var(--text-secondary)", fontSize: "1.1rem", maxWidth: "740px", marginBottom: "3rem", lineHeight: 1.7 }}>
+        {t("productsSubtitle")}
+      </p>
 
       <div className="grid grid-2 gap-8">
         {products.map((product) => {
@@ -29,9 +32,11 @@ export default function ProductLandingPage() {
           const isAvailable = product.available;
 
           return (
-            <Link
+            <a
               key={product.id}
               href={isAvailable ? product.path : "#"}
+              target={isAvailable ? "_blank" : undefined}
+              rel={isAvailable ? "noopener noreferrer" : undefined}
               onMouseEnter={() => setHoveredProduct(product.id)}
               onMouseLeave={() => setHoveredProduct(null)}
               onClick={(e) => {
@@ -41,19 +46,20 @@ export default function ProductLandingPage() {
               }}
               className={`flex flex-col h-full transition-all duration-300 border-none relative overflow-hidden ${!isAvailable ? "opacity-50 grayscale" : ""}`}
               style={{
-                padding: "2.5rem",
+                padding: "2.25rem",
                 backdropFilter: "blur(12px)",
                 border: "1px solid var(--glass-border)",
                 borderRadius: "var(--card-radius)",
-                boxShadow: isHovered && isAvailable ? "0 0 30px rgba(125, 211, 192, 0.3)" : "0 4px 6px rgba(0,0,0,0.1)",
+                boxShadow: isHovered && isAvailable ? "0 0 30px rgba(125, 211, 192, 0.25)" : "0 4px 6px rgba(0,0,0,0.1)",
                 transform: isHovered && isAvailable ? "translateY(-4px)" : "translateY(0)",
                 background: isHovered && isAvailable ? "rgba(255, 255, 255, 0.08)" : "var(--glass-bg)",
                 cursor: isAvailable ? "pointer" : "not-allowed",
+                textDecoration: "none",
               }}
             >
-              <div className="absolute inset-0 transition-all duration-300" style={{ background: isHovered && isAvailable ? "linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%)" : "transparent" }} />
+              <div className="absolute inset-0 transition-all duration-300" style={{ background: isHovered && isAvailable ? "linear-gradient(135deg, rgba(91, 155, 213, 0.12) 0%, rgba(125, 211, 192, 0.12) 100%)" : "transparent" }} />
 
-              <div className="relative z-10" style={{ marginBottom: "1.5rem", transform: isHovered && isAvailable ? "scale(1.15) rotate(5deg)" : "scale(1) rotate(0deg)", transition: "all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)" }}>
+              <div className="relative z-10" style={{ marginBottom: "1.5rem", transform: isHovered && isAvailable ? "scale(1.1) rotate(3deg)" : "scale(1) rotate(0deg)", transition: "all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)" }}>
                 <img
                   src={product.logo}
                   alt={`${t(`${product.id}.name`)} logo`}
@@ -76,7 +82,6 @@ export default function ProductLandingPage() {
                     fontSize: "1.5rem",
                     marginBottom: 0,
                     color: isHovered && isAvailable ? "var(--accent-teal)" : "var(--text-primary)",
-                    textShadow: isHovered && isAvailable ? "0 0 20px rgba(125, 211, 192, 0.8), 0 0 30px rgba(125, 211, 192, 0.6), 0 0 40px rgba(125, 211, 192, 0.4)" : "0 0 10px rgba(125, 211, 192, 0.3)",
                   }}
                 >
                   {t(`${product.id}.name`)}
@@ -88,13 +93,13 @@ export default function ProductLandingPage() {
                 )}
               </div>
 
-              <p className="text-slate-400 text-sm leading-relaxed mb-8 flex-1 relative z-10">{t(`${product.id}.description`)}</p>
+              <p className="text-slate-300 text-sm leading-relaxed mb-6 flex-1 relative z-10">{t(`${product.id}.description`)}</p>
 
               <div className="flex flex-wrap gap-2 mt-auto relative z-10">
                 {product.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-1 text-[10px] uppercase tracking-wider font-bold bg-white/5 text-slate-500 rounded border border-white/5"
+                    className="px-2.5 py-1 text-[11px] uppercase tracking-wider font-semibold bg-white/5 text-slate-300 rounded border border-white/10"
                   >
                     {tag}
                   </span>
@@ -102,12 +107,12 @@ export default function ProductLandingPage() {
               </div>
 
               {isAvailable && (
-                <div className="mt-8 flex items-center relative z-10" style={{ color: isHovered ? "var(--accent-teal)" : "var(--accent-indigo)", fontWeight: 700, fontSize: "0.9rem", transition: "all 0.3s ease" }}>
-                  <span>Mehr erfahren</span>
-                  <span className="ml-2" style={{ transform: isHovered ? "translateX(4px)" : "translateX(0)", transition: "transform 0.3s ease", display: "inline-block" }}>→</span>
+                <div className="mt-6 flex items-center gap-2 relative z-10" style={{ color: isHovered ? "var(--accent-teal)" : "var(--accent-blue)", fontWeight: 700, fontSize: "0.92rem", transition: "all 0.3s ease" }}>
+                  <span>{t("productsCta")}</span>
+                  <ExternalLink size={15} aria-hidden="true" />
                 </div>
               )}
-            </Link>
+            </a>
           );
         })}
       </div>

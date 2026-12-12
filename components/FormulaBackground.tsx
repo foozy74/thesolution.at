@@ -436,11 +436,11 @@ export function FormulaBackground({
         zIndex: 1,
         ...style,
       }}
-      aria-hidden="true"
     >
       {/* Primary HTML5 Canvas */}
       <canvas
         ref={canvasRef}
+        aria-hidden="true"
         style={{
           position: "absolute",
           top: 0,

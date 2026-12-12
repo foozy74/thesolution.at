@@ -1,8 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
 
 export function CookieBanner() {
+  const t = useTranslations("cookieBanner");
   const [showBanner, setShowBanner] = useState(false);
 
   useEffect(() => {
@@ -21,74 +24,81 @@ export function CookieBanner() {
 
   return (
     <div
+      role="region"
+      aria-label={t("title")}
       style={{
         position: "fixed",
-        bottom: "2rem",
+        bottom: "1.5rem",
         left: "50%",
         transform: "translateX(-50%)",
-        width: "90%",
-        maxWidth: "600px",
+        width: "92%",
+        maxWidth: "580px",
         zIndex: 9999,
         animation: "slideInUp 0.3s ease-out",
+        background: "rgba(10, 15, 26, 0.94)",
       }}
       className="glass"
     >
       <div
         style={{
-          padding: "1.5rem 2rem",
+          padding: "1.25rem 1.75rem",
           display: "flex",
           flexDirection: "column",
-          gap: "1rem",
+          gap: "0.85rem",
           alignItems: "center",
           textAlign: "center",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.5rem" }}>
-          <span style={{ fontSize: "1.5rem" }}>🍪</span>
-          <h3 style={{ fontSize: "1.1rem", fontWeight: 700, margin: 0 }}>Cookie-Information</h3>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+          <span aria-hidden="true" style={{ fontSize: "1.25rem" }}>🛡️</span>
+          <h3 style={{ fontSize: "1.05rem", fontWeight: 700, margin: 0 }}>{t("title")}</h3>
         </div>
 
         <p
           style={{
-            fontSize: "0.95rem",
+            fontSize: "0.9rem",
             color: "var(--text-secondary)",
             lineHeight: 1.6,
             margin: 0,
             maxWidth: "500px",
           }}
         >
-          Diese Website verwendet <strong>keine Cookies</strong> und kein Tracking. Wir speichern keine personenbezogenen Daten auf Ihrem Gerät.
-          Diese Website ist rein statisch und benötigt keine Cookie-Einwilligung.
+          {t("text")}
         </p>
 
         <div
           style={{
             display: "flex",
-            gap: "1rem",
-            marginTop: "0.5rem",
+            gap: "0.85rem",
+            marginTop: "0.25rem",
             flexWrap: "wrap",
             justifyContent: "center",
           }}
         >
-          <a
+          <Link
             href="/datenschutz"
             style={{
-              padding: "0.6rem 1.25rem",
+              padding: "0.55rem 1.2rem",
               borderRadius: "50px",
               textDecoration: "none",
               fontWeight: 600,
-              fontSize: "0.9rem",
-              background: "rgba(255, 255, 255, 0.05)",
+              fontSize: "0.88rem",
+              background: "rgba(255, 255, 255, 0.06)",
               color: "var(--text-primary)",
               border: "1px solid var(--glass-border)",
               transition: "all 0.3s ease",
             }}
             className="hover:bg-white/10"
           >
-            Mehr erfahren
-          </a>
-          <button onClick={handleAcknowledge} className="btn btn-primary" style={{ padding: "0.6rem 2rem", fontSize: "0.9rem", fontWeight: 700 }}>
-            Verstanden
+            {t("learnMore")}
+          </Link>
+          <button
+            type="button"
+            onClick={handleAcknowledge}
+            className="btn btn-primary"
+            style={{ padding: "0.55rem 1.75rem", fontSize: "0.88rem", fontWeight: 700 }}
+          >
+            {t("acknowledge")}
           </button>
         </div>
 
@@ -96,11 +106,10 @@ export function CookieBanner() {
           style={{
             fontSize: "0.75rem",
             color: "var(--text-secondary)",
-            marginTop: "0.5rem",
-            opacity: 0.7,
+            opacity: 0.75,
           }}
         >
-          Diese Information wird lokal in Ihrem Browser gespeichert.
+          {t("storageNote")}
         </p>
       </div>
 
