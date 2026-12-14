@@ -59,6 +59,239 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "vks-cloud-native-services-vsan-object-store-leitfaden",
+    date: "2026-12-14",
+    tags: [
+      "VKS",
+      "VM-Operator",
+      "VCF 9",
+      "VCF Automation",
+      "vSAN Object Store",
+      "Kubernetes",
+    ],
+    image: {
+      src: "/blog/vks-dra-gpu-workloads.png",
+      altDe:
+        "Architekturdiagramm: Dynamic Resource Allocation (DRA) für GPU-Workloads in vSphere Kubernetes Service (VKS) über ResourceSlice, DeviceClass, ResourceClaimTemplate und CDI",
+      altEn:
+        "Architecture diagram: Dynamic Resource Allocation (DRA) for GPU workloads in vSphere Kubernetes Service (VKS) via ResourceSlice, DeviceClass, ResourceClaimTemplate, and CDI",
+      captionDe:
+        "Cloud-Native Ressourcensteuerung im vSphere Kubernetes Service (VKS): Beispiel Dynamic Resource Allocation (DRA) für GPU-Workloads von der Node-Ebene bis zum Container.",
+      captionEn:
+        "Cloud-native resource orchestration in vSphere Kubernetes Service (VKS): Dynamic Resource Allocation (DRA) example for GPU workloads from node level to container runtime.",
+    },
+    ctaHref: "/#contact",
+    ctaExternal: false,
+    de: {
+      title:
+        "Provisioning Cloud-Native Services & vSAN Object Store auf VMware vSphere Kubernetes Service (VKS): Ein Schritt-für-Schritt Leitfaden",
+      category: "VMware & Kubernetes",
+      summary:
+        "Praxisleitfaden für Architekten und Cloud-Engineers in VCF 9: Wie VKS und VM-Operator VMs und Container über eine gemeinsame Control Plane steuern, wie der Supervisor in VCF Automation aktiviert wird und wie vSAN Object Store sowie Workloads über Namespaces, VM-Klassen und Target Locations sauber bereitgestellt werden.",
+      highlights: [
+        "Einheitliche Control Plane: VKS und VM-Operator steuern Pods, PVCs, Sandboxes und vollständige VMs deklarativ über Kubernetes-APIs und YAML-Manifeste",
+        "Supervisor-Pflichtschritt: Zentrale Aktivierung in VCF Operations (ENABLE SUPERVISOR IN OPS) vor dem Anlegen von Mandanten-Organisationen",
+        "Harte Systemabhängigkeit: vSAN Object Store setzt best-effort-xsmall in Ziel-Region und KOD-Bereich sowie globale Storage Profiles voraus",
+        "Klare Rollentrennung: Org Administrator erzeugt Key/Secret-Credentials, Cloud-Engineers deklarieren Target Locations und deployen Workloads",
+      ],
+      sections: [
+        {
+          heading:
+            "1. Einleitung & Überblick: Die Rolle von VKS und VM-Operator in VCF 9",
+          paragraphs: [
+            "In modernen Enterprise-Architekturen vollzieht sich ein fundamentaler Wandel: Die klassische imperative Steuerung von Infrastruktur wird zunehmend durch deklarative, cloud-native Kontrollschleifen (Control Loops) abgelöst. Innerhalb von VMware Cloud Foundation (VCF) 9 nimmt der vSphere Kubernetes Service (VKS) in Kombination mit dem VM-Operator die Schlüsselrolle ein, um die Brücke zwischen traditioneller ESXi-Virtualisierung und modernen Anwendungsanforderungen zu schlagen.",
+            "Der VM-Operator durchlief in den vergangenen sechs bis sieben Jahren einen tiefgreifenden Reifeprozess. Was als Open-Source-Initiative begann, um den Lebenszyklus virtueller Maschinen über Kubernetes-APIs abzubilden, ist in VCF 9 zu einer hochperformanten Steuerungsinstanz herangereift. Sie ermöglicht die nahtlose Verwaltung massiver VM-Flotten direkt auf dem ESXi-Hypervisor über vCenter- und vSphere-Infrastrukturen hinweg.",
+            "Architect’s Note: Die Zusammenführung von Container-Workloads und virtuellen Maschinen unter einer gemeinsamen Kubernetes-Control-Plane eliminiert Schatten-IT und ermöglicht Infrastructure-as-Code (IaC) nach echten GitOps-Prinzipien.",
+          ],
+          bullets: [
+            "Einheitliches Datenmodell: Anwendungsarchitekturen deklarieren ihre benötigten Systemressourcen – ob Pod, Persistent Volume Claim (PVC), Sandbox oder vollständige VM – konsistent über YAML-Manifeste.",
+            "Entkopplung über Custom Resource Definitions (CRDs): Entwickler und DevOps-Teams fordern Infrastruktur-Primitiven direkt über Kubernetes-APIs an, ohne direkte Rechte in der vCenter-UI zu benötigen.",
+          ],
+        },
+        {
+          heading:
+            "2. Voraussetzungen und Supervisor-Aktivierung in VCF Automation",
+          paragraphs: [
+            "Bevor Mandanten IaaS-Dienste oder vSphere Kubernetes Services nutzen können, muss die zugrundeliegende Struktur in VCF Automation 9 initialisiert werden. VCF Automation bildet in der Architektur von VCF 9 die zentrale Konsumtionsplattform für IT-Teams und Provider-Administratoren zur Bereitstellung isolierter Mandantenumgebungen.",
+            "Fehlen bei der Erstkonfiguration notwendige Setup-Dateien oder Supervisor-Aktivierungen, zeigt das Provider Management beim Zugriff einen Welcome-Screen mit Hinweis auf die Supervisor-Aktivierung und zwei Optionen:",
+            "Architect’s Note: Aus Architektur-Sicht sollten Provider-Administratoren die Supervisor-Aktivierung stets zentral über VCF Operations vornehmen, bevor Mandanten-Organisationen angelegt werden. Nur so ist sichergestellt, dass Ressourcenlimits und Sicherheits-Policies ab Tag 1 greifen.",
+          ],
+          bullets: [
+            "ENABLE SUPERVISOR IN OPS: Führt direkt in die VCF Operations Konsole. Das Aktivieren der Supervisor-Services in Operations ist die zwingende Voraussetzung, um mandanten-isolierte IaaS-Funktionalitäten – wie VM Service, VKS Service und Partner-Integrationen – im Gesamtsystem freizulegen.",
+            "CONTINUE TO VCF AUTOMATION: Erlaubt das Fortfahren in der VCF Automation Konsole für bestehende vSphere-Deployments, falls die Supervisor-Integration erst zu einem späteren Zeitpunkt durchgeführt werden soll.",
+          ],
+        },
+        {
+          heading:
+            "3. Konfiguration von Supervisor Namespaces, VM-Klassen und Storage Profiles",
+          paragraphs: [
+            "Die strukturierte Zuweisung von Systemressourcen im vSphere Supervisor erfordert das exakte Zusammenspiel aus Namespaces, Hardware-Profilen (VM Classes) und Speicherrichtlinien.",
+          ],
+          table: {
+            headers: [
+              "Ressource / Komponente",
+              "Supervisor Context",
+              "Konfigurations- & Abhängigkeitsregeln",
+            ],
+            rows: [
+              [
+                "Namespace-Management",
+                "vSphere Namespaces",
+                "Erstellung isolierter logischer Grenzen; Verknüpfung mit Content Libraries für VKS-Releases und VM-Provisionierung.",
+              ],
+              [
+                "VM-Klassen (VM Classes)",
+                "System-Namespace / KOD-Region",
+                "Vordefinierte Hardware-Profile. Wichtig: Für spezifische Dienste wie den vSAN Object Store Service ist die Klasse best-effort-xsmall fest im System vorgegeben (hardcoded).",
+              ],
+              [
+                "Storage Profiles",
+                "Regionale Storage Classes",
+                "Verknüpfung von Persistent Storage mit globalen Speicherprofilen, die bei der Service-Aktivierung in den Ziel-Regionen erstellt wurden.",
+              ],
+            ],
+          },
+          bullets: [
+            "Content Libraries: Für den reibungslosen VKS-Betrieb müssen Subscribed Content Libraries für VKS-Releases und VM-Images synchronisiert, abgesichert und explizit den jeweiligen vSphere Namespaces zugewiesen werden.",
+            "VM-Klassen-Hardcoding & KOD-Zugriff: Der vSAN Object Store Service setzt zwingend die VM-Klasse best-effort-xsmall voraus. Vor dem Rollout muss sichergestellt sein, dass sowohl die Ziel-Region als auch der zugewiesene Kubernetes-on-Demand-Bereich (KOD) Zugriff auf best-effort-xsmall besitzen, da die Provisionierung andernfalls fehlschlägt.",
+            "Storage Profile Inheritance: Speicherklassen innerhalb der Namespaces greifen automatisiert auf die globalen Storage Profiles zurück, die beim initialen Deployment des Object Store Service in den Ziel-Regionen definiert wurden.",
+          ],
+        },
+        {
+          heading:
+            "4. Step-by-Step Guide: VKS Cluster Management und Workload-Provisionierung",
+          paragraphs: [
+            "Sobald die Vorarbeiten im Supervisor abgeschlossen und die globalen Speicherprofile aktiv sind, erfolgt das Deployment von Workloads über das vSphere Kubernetes Service Cluster Management in drei klaren Schritten:",
+          ],
+          code: {
+            label: "Provisioning-Ablauf im VKS Cluster Management",
+            content:
+              "1. Org-Admin erzeugt Key & Secret\n2. vSphere Kubernetes Service Cluster Management > Credentials > Create\n3. Create Target Location (Ziel-Region + vSphere Namespace + KOD/best-effort-xsmall prüfen)\n4. Workload Deployment starten (vSAN Object Store Bucket oder VKS-Cluster)",
+          },
+          bullets: [
+            "Schritt 1 – Organisation-Credentials registrieren: Im vSphere Kubernetes Service Cluster Management die vorab vom Org Administrator generierten Key- und Secret-Zugangsdaten eintragen und mit Create bestätigen, um das Sicherheits-Token im Cluster-Manager zu verankern.",
+            "Schritt 2 – Target Location deklarieren: Über Create Target Location die Ziel-Region und den vorbereiteten vSphere Namespace auswählen und validieren, dass die Region-KOD-Zuordnung die VM-Klasse best-effort-xsmall sowie die globalen Storage Profiles vollumfänglich unterstützt.",
+            "Schritt 3 – Workload Deployment ausführen: Den Provisionierungsprozess für den Ziel-Workload (z. B. vSAN Object Store Bucket oder VKS-Cluster) starten. Das System greift im Hintergrund automatisch auf best-effort-xsmall und die hinterlegten globalen Storage Profiles zu.",
+          ],
+        },
+        {
+          heading: "5. Fazit & Key Takeaways für Cloud-Engineers",
+          bullets: [
+            "Einheitliche Control Plane: VKS und der weiterentwickelte VM-Operator in VMware Cloud Foundation 9.x ermöglichen die vollständig deklarative Steuerung von VMs und Containern über einheitliche Kubernetes-APIs und YAML-Manifeste.",
+            "Zentrale Supervisor-Aktivierung: VCF Automation 9 erfordert die Initialisierung der Supervisor-Services in VCF Operations, um IaaS-Dienste, VKS und Partner-Services mandantenfähig bereitzustellen.",
+            "Hardcoded Dependencies beachten: Spezifische Services wie der vSAN Object Store Service besitzen harte Systemabhängigkeiten (z. B. Erreichbarkeit der VM-Klasse best-effort-xsmall in der KOD-Region).",
+            "Rollentrennung einhalten: Der Org Administrator stellt die Sicherheits-Credentials (Key/Secret) bereit, während Cloud-Engineers die Target Locations deklarieren und die Workload-Provisionierung orchestrieren.",
+          ],
+        },
+      ],
+      ctaLabel: "VKS- & VCF-9-Architektur mit uns besprechen",
+    },
+    en: {
+      title:
+        "Provisioning Cloud-Native Services & vSAN Object Store on VMware vSphere Kubernetes Service (VKS): A Step-by-Step Guide",
+      category: "VMware & Kubernetes",
+      summary:
+        "Hands-on guide for architects and cloud engineers on VCF 9: how VKS and VM Operator unify VM and container orchestration on a single Kubernetes control plane, how to enable Supervisor services in VCF Automation, and how to provision vSAN Object Store and workloads cleanly across namespaces, VM classes, and target locations.",
+      highlights: [
+        "Unified control plane: VKS and VM Operator manage pods, PVCs, sandboxes, and full VMs declaratively via Kubernetes APIs and YAML manifests",
+        "Mandatory Supervisor step: enable Supervisor services centrally in VCF Operations (ENABLE SUPERVISOR IN OPS) before onboarding tenant organizations",
+        "Hardcoded dependency: vSAN Object Store requires best-effort-xsmall in both the target region and KOD scope alongside global storage profiles",
+        "Clear separation of duties: Org Administrators generate Key/Secret credentials while cloud engineers declare target locations and deploy workloads",
+      ],
+      sections: [
+        {
+          heading:
+            "1. Introduction & Overview: The Role of VKS and VM Operator in VCF 9",
+          paragraphs: [
+            "Modern enterprise architectures are undergoing a fundamental shift: imperative infrastructure operations are steadily being replaced by declarative, cloud-native control loops. Within VMware Cloud Foundation (VCF) 9, vSphere Kubernetes Service (VKS) combined with the VM Operator serves as the bridge between traditional ESXi virtualization and modern application requirements.",
+            "Over the past six to seven years, the VM Operator has matured significantly. What started as an open-source initiative to represent virtual machine lifecycles through Kubernetes APIs has evolved in VCF 9 into a high-performance control plane capable of managing massive VM fleets directly on ESXi across vCenter and vSphere infrastructures.",
+            "Architect’s Note: Unifying container workloads and virtual machines under one Kubernetes control plane eliminates shadow IT and enables true GitOps-driven Infrastructure-as-Code (IaC).",
+          ],
+          bullets: [
+            "Unified data model: application architectures declare required infrastructure resources — whether Pod, Persistent Volume Claim (PVC), sandbox, or full VM — consistently through YAML manifests.",
+            "Decoupling via Custom Resource Definitions (CRDs): developers and DevOps teams request infrastructure primitives directly via Kubernetes APIs without needing direct vCenter UI permissions.",
+          ],
+        },
+        {
+          heading:
+            "2. Prerequisites and Supervisor Activation in VCF Automation",
+          paragraphs: [
+            "Before tenants can consume IaaS services or vSphere Kubernetes Services, the underlying structure must be initialized in VCF Automation 9. In VCF 9, VCF Automation serves as the central consumption platform for IT teams and provider administrators delivering isolated tenant environments.",
+            "If required setup files or Supervisor activations are missing during initial configuration, Provider Management displays a welcome screen prompting for Supervisor activation with two paths:",
+            "Architect’s Note: From an architecture standpoint, provider administrators should always enable the Supervisor centrally through VCF Operations before creating tenant organizations so resource limits and security policies take effect from Day 1.",
+          ],
+          bullets: [
+            "ENABLE SUPERVISOR IN OPS: Launches the VCF Operations console directly. Enabling Supervisor services in Operations is mandatory to expose tenant-isolated IaaS capabilities — including VM Service, VKS Service, and partner integrations.",
+            "CONTINUE TO VCF AUTOMATION: Allows proceeding into the VCF Automation console for existing vSphere deployments when Supervisor integration is scheduled for a later phase.",
+          ],
+        },
+        {
+          heading:
+            "3. Configuring Supervisor Namespaces, VM Classes, and Storage Profiles",
+          paragraphs: [
+            "Structured resource allocation inside the vSphere Supervisor relies on precise alignment between namespaces, hardware profiles (VM Classes), and storage policies.",
+          ],
+          table: {
+            headers: [
+              "Resource / Component",
+              "Supervisor Context",
+              "Configuration & Dependency Rules",
+            ],
+            rows: [
+              [
+                "Namespace Management",
+                "vSphere Namespaces",
+                "Creates isolated logical boundaries and binds Content Libraries for VKS releases and VM provisioning.",
+              ],
+              [
+                "VM Classes",
+                "System Namespace / KOD Region",
+                "Predefined hardware profiles. Important: specific services such as the vSAN Object Store Service hardcode the best-effort-xsmall class.",
+              ],
+              [
+                "Storage Profiles",
+                "Regional Storage Classes",
+                "Links persistent storage to global storage profiles created in target regions during service activation.",
+              ],
+            ],
+          },
+          bullets: [
+            "Content Libraries: Subscribed Content Libraries for VKS releases and VM images must be synchronized, secured, and explicitly assigned to the respective vSphere Namespaces.",
+            "VM Class hardcoding & KOD access: The vSAN Object Store Service strictly requires best-effort-xsmall. Architects must confirm before rollout that both the target region and the assigned Kubernetes-on-Demand (KOD) scope have access to best-effort-xsmall, otherwise provisioning will fail.",
+            "Storage Profile inheritance: Storage classes inside namespaces automatically inherit the global Storage Profiles created during initial Object Store Service deployment in the target regions.",
+          ],
+        },
+        {
+          heading:
+            "4. Step-by-Step Guide: VKS Cluster Management and Workload Provisioning",
+          paragraphs: [
+            "Once Supervisor prerequisites are complete and global storage profiles are active, workload deployment proceeds through vSphere Kubernetes Service Cluster Management in three steps:",
+          ],
+          code: {
+            label: "Provisioning workflow in VKS Cluster Management",
+            content:
+              "1. Org Admin generates Key & Secret credentials\n2. vSphere Kubernetes Service Cluster Management > Credentials > Create\n3. Create Target Location (select target region + vSphere Namespace + verify KOD/best-effort-xsmall)\n4. Launch workload deployment (vSAN Object Store bucket or VKS cluster)",
+          },
+          bullets: [
+            "Step 1 – Register organization credentials: Open vSphere Kubernetes Service Cluster Management, enter the Key and Secret generated by the Org Administrator, and click Create to store the security token in the cluster manager.",
+            "Step 2 – Declare Target Location: Click Create Target Location, pick the target region and prepared vSphere Namespace, and confirm that the region-KOD mapping supports best-effort-xsmall and the global storage profiles.",
+            "Step 3 – Execute workload deployment: Trigger provisioning for the target workload (such as a vSAN Object Store bucket or VKS cluster). The platform automatically binds the hardcoded best-effort-xsmall VM class and global storage profiles.",
+          ],
+        },
+        {
+          heading: "5. Conclusion & Key Takeaways for Cloud Engineers",
+          bullets: [
+            "Unified control plane: VKS and the matured VM Operator in VMware Cloud Foundation 9.x enable fully declarative management of VMs and containers via unified Kubernetes APIs and YAML manifests.",
+            "Central Supervisor activation: VCF Automation 9 requires initializing Supervisor services in VCF Operations to deliver multi-tenant IaaS, VKS, and partner services.",
+            "Respect hardcoded dependencies: Services such as vSAN Object Store enforce strict system dependencies (including availability of best-effort-xsmall in the KOD region).",
+            "Maintain role separation: Org Administrators issue security credentials (Key/Secret), while cloud engineers declare target locations and orchestrate workload provisioning.",
+          ],
+        },
+      ],
+      ctaLabel: "Discuss VKS & VCF 9 Architecture",
+    },
+  },
+  {
     slug: "vsan-object-store-vcf-automation-9-1-2",
     date: "2026-12-12",
     tags: ["vSAN Object Store", "VCF Automation 9.1.2", "VKS", "Kubernetes", "S3 Storage"],
