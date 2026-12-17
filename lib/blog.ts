@@ -59,6 +59,389 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "vcf-9-1-1-llm-ki-workloads-vsphere-client",
+    date: "2026-12-17",
+    tags: [
+      "VCF 9.1.1",
+      "Private AI",
+      "LLM",
+      "vSphere Client",
+      "Confidential Computing",
+      "NSX VPC",
+    ],
+    ctaHref: "/#contact",
+    ctaExternal: false,
+    de: {
+      title:
+        "Bereitstellung von LLM- und KI-Workloads über den vSphere Client in VMware Cloud Foundation 9.1.1",
+      category: "VMware & Private AI",
+      summary:
+        "Architektur- und Praxisleitfaden für Private AI auf VMware Cloud Foundation (VCF) 9.1.1: Wie VMs, VKS-Container und KubeVMs per Mixed Tenancy konsolidiert betrieben werden, wie nativer S3-Objektspeicher auf vSAN ESA bereitgestellt wird und wie ULM, Confidential Computing, TEP-less NSX VPCs sowie die Salt for VCF Components API den gesamten Stack absichern.",
+      highlights: [
+        "Konsolidierte Private-AI-Plattform: VMs, VKS-Container und KubeVMs laufen ohne Infrastruktur-Silos per Mixed Tenancy auf derselben vCenter- und NSX-Basis",
+        "Nativer S3-Objektspeicher auf vSAN ESA: Self-Service-Buckets für LLMs und RAG-Pipelines (inkl. hartkodierter VM-Klasse best effort extra small als Prerequisite)",
+        "Mehrstufige Sicherheitsarchitektur: User-Level Monitor (ULM), AMD SEV-SNP / Intel TDX sowie korrekt kombinierte vTPM- und Storage-Verschlüsselung",
+        "Latenzarme Netze & Day-2-Compliance: TEP-less Distributed VLAN VPCs in VCF 9.1.1, VMware Salt for VCF Components API und über 250 standardisierte Logdateien",
+      ],
+      sections: [
+        {
+          heading: "1. Einleitung: Die Evolution von Private AI in VCF 9.1.1",
+          paragraphs: [
+            "Die effiziente und sichere Bereitstellung moderner, datenintensiver Künstlicher Intelligenz (KI) und Large Language Models (LLMs) stellt IT-Organisationen vor eine fundamentale Architekturaufgabe. Mit VMware Cloud Foundation (VCF) 9.1.1 vollzieht sich der Wandel von getrennten Spezialinfrastrukturen hin zu einer voll konsolidierten Private-Cloud-Plattform für „Private AI“.",
+            "Statt KI-Workloads in isolierten Hardware-Silos zu betreiben, ermöglicht VCF 9.1.1 das nahtlose Nebeneinander von klassischen virtuellen Maschinen (VMs), modernen Container-Workloads über den vSphere Kubernetes Service (VKS) sowie KubeVMs. Diese tiefgreifende Integration auf Supervisor-Ebene vereinfacht die Skalierung von Trainings- und Inferenz-Pipelines erheblich und bietet gegenüber typischen Cloud- oder Silo-Lösungen entscheidende Vorteile bei Daten-Governance, Mandantenfähigkeit und End-to-End-Sicherheit für vertrauliche KI-Modelle.",
+            "Key Takeaway: VMware Cloud Foundation 9.1.1 transformiert die Private Cloud in eine konsolidierte Plattform, auf der VMs, VKS-Container und KubeVMs für KI- und LLM-Workloads ohne Infrastruktur-Silos mit höchsten Sicherheits- und Governance-Standards betrieben werden können.",
+          ],
+        },
+        {
+          heading: "2. Infrastruktur-Grundlagen & Betriebsmodelle im vSphere Client",
+          paragraphs: [
+            "In VCF Automation und dem vSphere Client stehen Organisationen unterschiedliche Betriebs- und Bereitstellungsmodelle zur Verfügung. Während das traditionelle VM-Apps-Modell stark auf klassisches IaaS ausgerichtet ist, eröffnet das moderne All-Apps-Modell den API-getriebenen Zugriff auf Kubernetes-native Ressourcen.",
+            "Das Mixed-Tenancy-Konzept ab VCF 9.1 fungiert als evolutionäre Architektur-Brücke: Beide Betriebstypen (VM Apps und All Apps) nutzen dieselbe zugrundeliegende vCenter- und NSX-Infrastruktur gemeinsam, ohne dass physische oder logische Infrastruktur-Silos entstehen. Unternehmen können mit bestehenden VM-basierten KI-Diensten starten und schrittweise containerisierte LLM-Frameworks oder KubeVMs im selben Tenant unter einheitlicher Governance adaptieren.",
+          ],
+          table: {
+            headers: [
+              "Eigenschaft",
+              "VM Apps Modell",
+              "All Apps Modell (VCF 9.1+)",
+            ],
+            rows: [
+              [
+                "Fokus & Ausrichtung",
+                "Klassische IaaS-Welt (Erbe von Aria Automation), zentriert auf traditionelle VM-Bereitstellungen.",
+                "Moderne Cloud-Welt für die flexible, einheitliche Bereitstellung von VMs, Containern (VKS) und Pods.",
+              ],
+              [
+                "Bereitstellungsmethodik",
+                "Nutzung von Cloud Zones und traditionellen Infrastructure-Blueprints.",
+                "API-getriebene Bereitstellung direkt über die vSphere Supervisor-API (deklarativ via YAML oder UI).",
+              ],
+              [
+                "Kubernetes-Integration",
+                "Keine native Integration von Kubernetes oder vSphere Kubernetes Service (VKS).",
+                "Vollständige Integration; Ressourcenaufteilung und Quota-Management erfolgen über Kubernetes-Namespaces.",
+              ],
+            ],
+          },
+        },
+        {
+          heading:
+            "3. Speicher- und Datenbereitstellung: S3-kompatibler Objektspeicher für LLM-Modelle",
+          paragraphs: [
+            "LLM-Workloads, RAG-Architekturen (Retrieval-Augmented Generation) und KI-Pipeline-Prozesse benötigen performanten, hochverfügbaren Zugriff auf unstrukturierte Daten, Vektordatenbanken und Modell-Checkpoints via S3-API. In VCF 9.1.1 wird der S3-kompatible Objektspeicher als nativer Dienst direkt auf dem vSphere Supervisor bereitgestellt und durch die vSAN Express Storage Architecture (ESA) abgesichert.",
+            "Durch die tiefe Integration in VCF Automation bleiben Multi-Tenancy-Grenzen und rollenbasierte Zugriffskontrollen (RBAC) gewahrt, während Daten im Ruhezustand auf Speicherebene durch native vSAN Encryption geschützt sind.",
+          ],
+          bullets: [
+            "1. Aktivierung des Object Store Service in VCF Automation: Anmeldung im VCF Automation Provider Management Portal (Organisation system), Navigation zu Service Management, Auswahl des vSAN Object Store Service und Instanziierung für die gewünschten Ziel-Regionen.",
+            "2. System-Namespaces & Hardware-Prerequisites: Der Dienst erstellt automatisch die erforderlichen System-Namespaces auf dem vSphere Supervisor und greift auf das bei der Aktivierung definierte Global Storage Profile zurück. Wichtiger Betriebshinweis: Für interne Steuerungsinstanzen ist die VM-Klasse best effort extra small fest hartkodiert (hardcoded) – sie muss in den zugewiesenen Regionen und Kube-on-Demand (KOD)-Bereichen exakt verfügbar sein, da die Instanziierung sonst fehlschlägt.",
+            "3. Verwaltung von Credentials und Target Locations: Nach der Bereitstellung generiert das System S3-Zugriffsdaten (Access Key und Secret Key). Im vSphere Kubernetes Service (VKS) Cluster Management werden diese Credentials hinterlegt und eine Target Location für den S3-Endpunkt angelegt.",
+            "4. Self-Service-Zugriff für Workload-Konsumenten: Entwickler und Data Scientists fordern S3-Buckets per UI oder deklarativ über YAML-Manifeste an. KubeVMs, VKS-Cluster, vSphere Pods und externe KI-Trainings-Tools greifen direkt auf die Buckets zu.",
+          ],
+        },
+        {
+          heading:
+            "4. Sicherheitsarchitektur: Hypervisor-Isolation mit dem User-Level Monitor (ULM)",
+          paragraphs: [
+            "Der Schutz geistigen Eigentums (Gewichtungen und Parameter von LLMs) sowie vertraulicher Trainings- und Prompt-Daten während der Verarbeitung (Data in Use) ist für Private AI im Unternehmen essenziell. Ab VCF 9.1 führt ESX mit dem User-Level Monitor (ULM) einen fundamentalen Paradigmenwechsel in der Laufzeit-Isolation virtueller Maschinen ein: Statt im privilegierten Kernel-Kontext läuft der Monitor als isolierter User-Mode-Prozess.",
+          ],
+          table: {
+            headers: [
+              "Eigenschaft",
+              "Klassischer VMM",
+              "User-Level Monitor (ULM)",
+            ],
+            rows: [
+              [
+                "Ausführungskontext",
+                "Privilegiert direkt im VMkernel-Kontext des ESX-Hosts.",
+                "Als unprivilegierter User-Mode-Prozess mit minimalen Systemrechten.",
+              ],
+              [
+                "Speichersichtbarkeit",
+                "Grundsätzlich Zugriff auf den gesamten Kernel-Kontext des Hosts.",
+                "Sieht strikt nur den eigenen Adressraum; kein Zugriff auf Host-Geheimnisse oder Speicher anderer VMs.",
+              ],
+              [
+                "Folgen von Sicherheitslücken",
+                "Eine Lücke im VMM betrifft im schlimmsten Fall den gesamten Host und alle darauf laufenden VMs.",
+                "Schadwirkung einer Sicherheitslücke ist streng auf den Adressraum der einzelnen betroffenen VM begrenzt.",
+              ],
+              [
+                "Plattform-Status",
+                "Standard-Architektur bis ESX 9.0.",
+                "Ab VCF 9.1 der Standard-Monitor für alle neu erzeugten virtuellen Maschinen.",
+              ],
+            ],
+          },
+        },
+        {
+          heading:
+            "4.1 Hardware-basiertes Confidential Computing & Verschlüsselungsebenen",
+          paragraphs: [
+            "Um Speicherinhalte vertraulicher KI-Workloads selbst vor kompromittierten Management-Komponenten oder unbefugten Host-Administratoren zu schützen, kombiniert VCF 9.1/9.1.1 hardwarebasierte Trusted Execution Environments (TEEs) mit sauber abgestimmten Verschlüsselungsebenen.",
+          ],
+          bullets: [
+            "AMD SEV-SNP (Secure Encrypted Virtualization with Secure Nested Paging): Unterstützt auf AMD-EPYC-Prozessoren ab der Milan-Generation. Verschlüsselt den VM-Hauptspeicher hardwareseitig und schützt die Speicherintegrität vor Hypervisor-Attacken wie Replaying oder Remapping.",
+            "Intel TDX (Trust Domain Extensions): Unterstützt ab Intel Xeon Prozessoren der 5. Generation (und neuer). Isoliert vertrauliche VMs in hardwarebasierten Trust Domains (TD) und schirmt CPU-Zustände sowie Speicherinhalte kryptografisch gegen den Host ab.",
+            "vTPM (Virtual Trusted Platform Module) – architektonische Nuance: Stellt eine virtuelle Vertrauensanker-Schnittstelle für OS-Funktionen wie BitLocker oder Secure Boot bereit, verschlüsselt jedoch keine virtuellen Disks (VMDKs), sondern nur die VM-Home-Dateien (z. B. NVRAM und Swap) – auch wenn vCenter die VM als „verschlüsselt“ anzeigt. Zum Schutz der KI-Modell-Festplattendaten muss vTPM zwingend mit vSAN Data-at-Rest Encryption, vSphere VM Encryption oder Guest-Level-Verschlüsselung (BitLocker/LUKS) kombiniert werden.",
+            "Virtualization-Based Security (VBS) & vSAN Data-at-Rest Encryption: VBS nutzt Hypervisor-Isolation zum Schutz kritischer Guest-OS-Komponenten; vSAN Data-at-Rest Encryption verschlüsselt alle Blöcke transparent auf Storage-Ebene ohne Einbußen bei Komprimierung oder Deduplizierung.",
+          ],
+        },
+        {
+          heading:
+            "5. Netzwerkanbindung & Mandantenfähigkeit (NSX & Virtual Private Clouds)",
+          paragraphs: [
+            "Über NSX Virtual Private Clouds (VPC) bauen Organisationen isolierte Projekt- und Tenant-Umgebungen mit eigenen Subnetzen, VPC-Gateways, erweiterten NAT-Funktionen sowie integrierten Security- und Load-Balancing-Diensten auf. Im vCenter stehen dafür zwei primäre Konnektivitätsmodelle zur Wahl.",
+          ],
+          bullets: [
+            "Centralized Network Connectivity: Datenverkehr läuft über das Centralized Transit Gateway (CTGW) und zentrale NSX Edge-Cluster; Anbindung an physische Netze erfolgt über Tier-0-Gateways und BGP-Routing. Ideal für Mandantennetze mit erweiterten Edge-Sicherheitsdiensten (Stateful Firewalls, IDS), komplexem NAT oder zentralen Load-Balancern für öffentlich erreichbare LLM-API-Endpunkte.",
+            "Distributed VLAN Network Connectivity (TEP-less ab VCF 9.1.1): Direkte Bereitstellung von Self-Service-Projektnetzen auf bestehenden vSphere Distributed Switch (VDS) Portgruppen. Ab VCF 9.1.1 vollständig ohne Overlay-Tunnel-Endpoints (TEPs) und ohne Geneve-Kapselungs-Overhead betreibbar – optimal für extrem latenzkritische LLM-Inferenz-Workloads und verteilte Trainings-Cluster in bestehenden physischen VLANs.",
+            "Geneve-Overlay-Tunneling: Bei dynamischer L2-über-L3-Kapselung kommen Tunnel Endpoints (TEPs) auf den ESX-Hosts zum Einsatz. VM- und Pod-Pakete werden in einen Geneve-Header verpackt, über UDP-Port 6081 zum Ziel-TEP übertragen und dort entkapselt zugestellt.",
+          ],
+        },
+        {
+          heading:
+            "6. Day-2 Operations: Automatisierung, Compliance und Log-Standardisierung",
+          paragraphs: [
+            "Im laufenden Betrieb von KI-Infrastrukturen sorgen programmatisches Konfigurationsmanagement, kontinuierliche Sicherheits-Benchmarks und vereinheitlichtes Logging für Revisionssicherheit und schnelle Ursachenanalyse.",
+            "Bei der Salt-Architektur unterscheidet Broadcom drei Abstraktionsebenen: (1) Open-Source Salt als CLI-basiertes State-Management-Framework, (2) VMware Salt REST API (Salt RaaS) als kommerzielle Enterprise-Schnittstelle für Workload-Management, RBAC und Multi-Node-Orchestrierung sowie (3) die neue VMware Salt for VCF Components API in VCF 9.1.1. Letztere nutzt eine eingebettete Salt-Architektur (Embedded Deployment) direkt in den VCF-Komponenten, erkennt Konfigurations-Drift automatisiert und setzt den Soll-Zustand (Reconstitution) programmatisch ohne manuelle UI-Eingriffe durch.",
+          ],
+          bullets: [
+            "Security Posture Management in VCF Operations: Kontinuierliche Prüfung gegen gehärtete Regelsätze wie PCI DSS v4.0.1, VCF 9 General Controls oder VCF 9.x Security Configuration Guides. Verankerung über Operations Policies an Gruppen oder Einzelobjekten (vCenter, ESX-Hosts, VMs) mit sofortiger Drift-Meldung.",
+            "Log-Standardisierung über den gesamten Stack: Über 250 Logdateien aller Core-Komponenten (vCenter, ESX, NSX, vSAN, VCF Operations) wurden hinsichtlich Zeitstempeln, strukturierten Feldern und eindeutigen Komponenten-Identifier-Tags vereinheitlicht.",
+            "SIEM-freundliche Audit-Kategorien: Alle audit-relevanten Log-Einträge sind strikt in die Kern-Audit-Gruppen Account, Auth und Security klassifiziert.",
+          ],
+          table: {
+            headers: ["Ebene", "Werkzeug", "Gegenstand"],
+            rows: [
+              [
+                "vCenter",
+                "VCF Operations – Config Templates",
+                "Sicherung und Abgleich von Appliance- und vCenter-Einstellungen.",
+              ],
+              [
+                "Cluster / Host",
+                "vSphere Configuration Profiles",
+                "Einheitliche Host-Konfiguration im Cluster (inkl. Memory Tiering ab VCF 9.1).",
+              ],
+              [
+                "VCF-Inventory",
+                "SDDC Manager – Sync Inventory",
+                "Automatisierter Abgleich der Inventardaten zwischen vCenter und SDDC Manager.",
+              ],
+              [
+                "Compliance",
+                "VCF Operations – Benchmarks",
+                "Kontinuierliche Überwachung von Sicherheits- und Konfigurations-Drift.",
+              ],
+            ],
+          },
+        },
+        {
+          heading:
+            "7. Fazit & Checkliste für die Praxis: LLM-Readiness in VCF 9.1.1",
+          paragraphs: [
+            "VMware Cloud Foundation 9.1.1 etabliert sich als konsolidierte Enterprise-Plattform für anspruchsvolle Private-AI- und LLM-Workloads. Sie vereint flexiblen App-Konsum (Supervisor-API, VKS, Mixed Tenancy), mehrstufige Isolation (ULM, AMD SEV-SNP, Intel TDX) und integrierten S3-Objektspeicher auf vSAN ESA.",
+          ],
+          bullets: [
+            "Infrastruktur-Modell festlegen: Mixed Tenancy aktivieren, um klassische IaaS-VMs und Kubernetes-Namespaces (All Apps) parallel auf derselben Infrastruktur zu betreiben.",
+            "S3 Object Store Prerequisites sichern: Vor Aktivierung des vSAN Object Store Service prüfen, dass die hartkodierte VM-Klasse best effort extra small in Ziel-Region und KOD-Bereich verfügbar ist.",
+            "Confidential Computing aktivieren: Hardware-Unterstützung im BIOS/BMC freischalten (AMD EPYC ab Milan für SEV-SNP oder Intel Xeon ab 5. Generation für TDX).",
+            "Speicher-Verschlüsselung aufbauen: vTPM für Guest-OS-Sicherheit aktivieren und zur Verschlüsselung der VMDK-Disks zwingend mit vSAN Data-at-Rest Encryption kombinieren.",
+            "Hypervisor-Isolation nutzen: Sicherstellen, dass Workloads unter VCF 9.1+ laufen, um von der reduzierten Angriffsfläche des User-Level Monitors (ULM) zu profitieren.",
+            "Netzwerk-Architektur wählen: NSX VPCs einrichten und für extrem latenzkritische Inferenz-Workloads Distributed VLAN Connectivity ohne TEPs (TEP-less in 9.1.1) evaluieren.",
+            "Day-2 Operations konfigurieren: Security-Benchmarks in VCF Operations aktivieren und die VMware Salt for VCF Components API für automatisierte Drift-Remediierung einbinden.",
+          ],
+        },
+      ],
+      ctaLabel: "Private-AI- & VCF-9.1.1-Architektur mit uns planen",
+    },
+    en: {
+      title:
+        "Deploying LLM and AI Workloads via the vSphere Client in VMware Cloud Foundation 9.1.1",
+      category: "VMware & Private AI",
+      summary:
+        "Architecture and hands-on guide for Private AI on VMware Cloud Foundation (VCF) 9.1.1: running VMs, VKS containers, and KubeVMs side by side via Mixed Tenancy, provisioning native S3 object storage on vSAN ESA, and securing LLM workloads with User-Level Monitor (ULM), Confidential Computing, TEP-less NSX VPCs, and the Salt for VCF Components API.",
+      highlights: [
+        "Consolidated Private AI platform: VMs, VKS containers, and KubeVMs share the same vCenter and NSX foundation via Mixed Tenancy without hardware silos",
+        "Native S3 object storage on vSAN ESA: Self-service buckets for LLMs and RAG pipelines (respecting the hardcoded best effort extra small VM class prerequisite)",
+        "Layered security architecture: User-Level Monitor (ULM), AMD SEV-SNP / Intel TDX, and proper pairing of vTPM with storage encryption",
+        "Low-latency networking & Day-2 compliance: TEP-less Distributed VLAN VPCs in VCF 9.1.1, VMware Salt for VCF Components API, and 250+ standardized log files",
+      ],
+      sections: [
+        {
+          heading: "1. Introduction: The Evolution of Private AI in VCF 9.1.1",
+          paragraphs: [
+            "Delivering modern, data-intensive Artificial Intelligence (AI) and Large Language Models (LLMs) efficiently and securely is a foundational architecture challenge for enterprise IT. VMware Cloud Foundation (VCF) 9.1.1 shifts organizations from isolated specialist infrastructure to a consolidated private cloud platform for Private AI.",
+            "Rather than running AI workloads in standalone hardware silos, VCF 9.1.1 runs traditional virtual machines (VMs), container workloads via vSphere Kubernetes Service (VKS), and KubeVMs side by side. Deep Supervisor-level integration simplifies scaling training and inference pipelines while strengthening data governance, multi-tenancy, and end-to-end security for proprietary AI models.",
+            "Key Takeaway: VMware Cloud Foundation 9.1.1 turns the private cloud into a unified platform where VMs, VKS containers, and KubeVMs run AI and LLM workloads without infrastructure silos under strict security and governance controls.",
+          ],
+        },
+        {
+          heading:
+            "2. Infrastructure Foundations & Operating Models in the vSphere Client",
+          paragraphs: [
+            "VCF Automation and the vSphere Client offer two distinct operating and consumption models: the classic IaaS-oriented VM Apps model and the API-driven, Kubernetes-native All Apps model.",
+            "Introduced in VCF 9.1, Mixed Tenancy bridges both worlds so VM Apps and All Apps share the same underlying vCenter and NSX infrastructure without creating physical or logical silos. Organizations can start with existing VM-based AI services and gradually adopt containerized LLM frameworks or KubeVMs within the same tenant under unified governance.",
+          ],
+          table: {
+            headers: [
+              "Characteristic",
+              "VM Apps Model",
+              "All Apps Model (VCF 9.1+)",
+            ],
+            rows: [
+              [
+                "Focus & Positioning",
+                "Classic IaaS model (Aria Automation heritage) centered on traditional VM deployments.",
+                "Modern cloud model for unified provisioning of VMs, containers (VKS), and pods.",
+              ],
+              [
+                "Provisioning Method",
+                "Cloud Zones and traditional infrastructure blueprints.",
+                "API-driven provisioning directly via the vSphere Supervisor API (declaratively via YAML or UI).",
+              ],
+              [
+                "Kubernetes Integration",
+                "No native Kubernetes or vSphere Kubernetes Service (VKS) integration.",
+                "Full integration; resource partitioning and quota management operate through Kubernetes namespaces.",
+              ],
+            ],
+          },
+        },
+        {
+          heading:
+            "3. Storage & Data Delivery: S3-Compatible Object Storage for LLM Models",
+          paragraphs: [
+            "LLM workloads, Retrieval-Augmented Generation (RAG) architectures, and AI data pipelines require fast, highly available S3 API access to unstructured datasets, vector stores, and model checkpoints. VCF 9.1.1 delivers S3-compatible object storage as a native service directly on the vSphere Supervisor backed by vSAN Express Storage Architecture (ESA).",
+            "Deep VCF Automation integration preserves multi-tenancy boundaries and role-based access control (RBAC), while native vSAN Encryption protects data at rest at the storage layer.",
+          ],
+          bullets: [
+            "1. Activate the Object Store Service in VCF Automation: Sign in to the VCF Automation Provider Management Portal (system organization), open Service Management, select the vSAN Object Store Service, and instantiate it for the target regions.",
+            "2. System namespaces & hardware prerequisites: The service automatically creates required system namespaces on the vSphere Supervisor and uses the Global Storage Profile defined during activation. Operational note: Internal control instances strictly hardcode the best effort extra small VM class — platform engineers must confirm it is available in the assigned regions and Kube-on-Demand (KOD) scopes prior to deployment, otherwise instantiation fails.",
+            "3. Manage credentials and Target Locations: Once deployed, the system generates S3 Access Key and Secret Key credentials. Administrators register these credentials in vSphere Kubernetes Service (VKS) Cluster Management and create a Target Location for the S3 endpoint.",
+            "4. Self-service access for workload consumers: Developers and data scientists request S3 buckets via UI or declarative YAML manifests, allowing KubeVMs, VKS clusters, vSphere Pods, and external AI training tools to connect directly.",
+          ],
+        },
+        {
+          heading:
+            "4. Security Architecture: Hypervisor Isolation with User-Level Monitor (ULM)",
+          paragraphs: [
+            "Protecting intellectual property (LLM weights and parameters) as well as sensitive training and prompt data in use is critical for enterprise Private AI. Starting with VCF 9.1, ESX introduces the User-Level Monitor (ULM), moving the Virtual Machine Monitor out of the privileged VMkernel into an isolated user-mode process.",
+          ],
+          table: {
+            headers: [
+              "Characteristic",
+              "Classic VMM",
+              "User-Level Monitor (ULM)",
+            ],
+            rows: [
+              [
+                "Execution Context",
+                "Privileged directly inside the ESX host VMkernel context.",
+                "Unprivileged user-mode process with minimal system privileges.",
+              ],
+              [
+                "Memory Visibility",
+                "Broad access to the host kernel context.",
+                "Restricted strictly to its own address space; no access to host secrets or other VMs' memory.",
+              ],
+              [
+                "Blast Radius of Vulnerabilities",
+                "A VMM vulnerability can potentially compromise the entire host and all resident VMs.",
+                "Impact of a vulnerability is strictly contained to the address space of the single affected VM.",
+              ],
+              [
+                "Platform Status",
+                "Default architecture through ESX 9.0.",
+                "Default monitor for all newly created VMs starting in VCF 9.1.",
+              ],
+            ],
+          },
+        },
+        {
+          heading:
+            "4.1 Hardware-Based Confidential Computing & Encryption Layers",
+          paragraphs: [
+            "To shield confidential AI workload memory even from compromised management planes or unauthorized host administrators, VCF 9.1/9.1.1 pairs hardware Trusted Execution Environments (TEEs) with clearly separated encryption controls.",
+          ],
+          bullets: [
+            "AMD SEV-SNP (Secure Encrypted Virtualization with Secure Nested Paging): Supported on AMD EPYC processors starting with the Milan generation. Encrypts VM memory in hardware and protects memory integrity against hypervisor-level replay or remapping attacks.",
+            "Intel TDX (Trust Domain Extensions): Supported on 5th Gen Intel Xeon processors and newer. Isolates confidential VMs in hardware Trust Domains (TD), cryptographically shielding CPU state and memory from the host.",
+            "vTPM (Virtual Trusted Platform Module) architectural nuance: Exposes a virtual trust anchor for guest OS features such as BitLocker or Secure Boot, but does not encrypt virtual disks (VMDKs). It only encrypts VM home files (such as NVRAM and swap), even though vCenter displays the VM as encrypted. Protecting AI model disk data requires combining vTPM with vSAN Data-at-Rest Encryption, vSphere VM Encryption, or guest-level encryption (BitLocker/LUKS).",
+            "Virtualization-Based Security (VBS) & vSAN Data-at-Rest Encryption: VBS leverages hypervisor isolation to protect critical guest OS components, while vSAN Data-at-Rest Encryption transparently encrypts all datastore blocks without sacrificing compression or deduplication.",
+          ],
+        },
+        {
+          heading:
+            "5. Networking & Multi-Tenancy (NSX & Virtual Private Clouds)",
+          paragraphs: [
+            "NSX Virtual Private Clouds (VPCs) provide isolated project and tenant environments with dedicated subnets, VPC gateways, advanced NAT, and integrated security and load-balancing services. vCenter offers two primary connectivity models for NSX VPCs.",
+          ],
+          bullets: [
+            "Centralized Network Connectivity: Routes traffic through the Centralized Transit Gateway (CTGW) and centralized NSX Edge clusters, peering with physical networks via Tier-0 gateways and BGP. Ideal for tenant networks requiring advanced edge security (stateful firewalls, IDS), complex NAT, or centralized load balancers for externally exposed LLM APIs.",
+            "Distributed VLAN Network Connectivity (TEP-less in VCF 9.1.1): Delivers self-service project networks directly over existing vSphere Distributed Switch (VDS) port groups. Starting in VCF 9.1.1, distributed VPC connectivity operates completely without overlay Tunnel Endpoints (TEPs) or Geneve encapsulation overhead — ideal for ultra-low-latency LLM inference workloads and distributed training clusters attached directly to physical VLANs.",
+            "Geneve Overlay Tunneling: When dynamic L2-over-L3 overlays are used, Tunnel Endpoints (TEPs) on ESX hosts encapsulate VM and pod packets in Geneve headers over UDP port 6081 and decapsulate them at the destination TEP.",
+          ],
+        },
+        {
+          heading:
+            "6. Day-2 Operations: Automation, Continuous Compliance & Log Standardization",
+          paragraphs: [
+            "Operating AI infrastructure reliably over time requires programmatic configuration management, continuous security benchmarking, and consistent logging across the stack.",
+            "Broadcom defines three tiers in its Salt configuration management architecture: (1) Open-Source Salt for CLI-based state management, (2) VMware Salt REST API (Salt RaaS) for commercial enterprise workload management, RBAC, and multi-node orchestration, and (3) the new VMware Salt for VCF Components API in VCF 9.1.1. Built on an embedded deployment inside VCF components, it detects configuration drift automatically and enforces desired state (reconstitution) programmatically without manual UI intervention.",
+          ],
+          bullets: [
+            "Security Posture Management in VCF Operations: Continuously evaluates infrastructure against hardened baselines such as PCI DSS v4.0.1, VCF 9 General Controls, and VCF 9.x Security Configuration Guides. Operations Policies attach benchmarks to groups or objects (vCenter, ESX hosts, VMs) and immediately surface drift.",
+            "Stack-wide log standardization: More than 250 log files across core components (vCenter, ESX, NSX, vSAN, VCF Operations) now follow unified timestamps, structured fields, and component identifier tags.",
+            "SIEM-ready audit categories: All audit-relevant log entries are classified consistently into Account, Auth, and Security categories.",
+          ],
+          table: {
+            headers: ["Layer", "Tool", "Scope"],
+            rows: [
+              [
+                "vCenter",
+                "VCF Operations – Config Templates",
+                "Backup and reconciliation of appliance and vCenter settings.",
+              ],
+              [
+                "Cluster / Host",
+                "vSphere Configuration Profiles",
+                "Consistent host configuration across clusters (including Memory Tiering from VCF 9.1).",
+              ],
+              [
+                "VCF Inventory",
+                "SDDC Manager – Sync Inventory",
+                "Automated inventory synchronization between vCenter and SDDC Manager.",
+              ],
+              [
+                "Compliance",
+                "VCF Operations – Benchmarks",
+                "Continuous monitoring of security and configuration drift.",
+              ],
+            ],
+          },
+        },
+        {
+          heading:
+            "7. Conclusion & Practical Checklist: LLM Readiness in VCF 9.1.1",
+          paragraphs: [
+            "VMware Cloud Foundation 9.1.1 provides a consolidated enterprise foundation for demanding Private AI and LLM workloads — combining flexible consumption (Supervisor API, VKS, Mixed Tenancy), deep isolation (ULM, AMD SEV-SNP, Intel TDX), and native S3 object storage on vSAN ESA.",
+          ],
+          bullets: [
+            "Define the infrastructure model: Enable Mixed Tenancy to run classic IaaS VMs and Kubernetes namespaces (All Apps) side by side on shared infrastructure.",
+            "Verify S3 Object Store prerequisites: Confirm the hardcoded best effort extra small VM class exists in the target region and KOD scope before enabling vSAN Object Store Service.",
+            "Enable Confidential Computing: Unlock hardware support in BIOS/BMC (AMD EPYC Milan+ for SEV-SNP or 5th Gen+ Intel Xeon for TDX).",
+            "Layer storage encryption properly: Enable vTPM for guest OS security and always pair it with vSAN Data-at-Rest Encryption to protect VMDK disk contents.",
+            "Leverage hypervisor isolation: Run workloads on VCF 9.1+ to benefit from the reduced attack surface of the User-Level Monitor (ULM).",
+            "Select the right network topology: Deploy NSX VPCs and evaluate TEP-less Distributed VLAN Connectivity (VCF 9.1.1) for ultra-low-latency inference workloads.",
+            "Configure Day-2 operations: Enable VCF Operations security benchmarks and integrate the VMware Salt for VCF Components API for automated drift remediation.",
+          ],
+        },
+      ],
+      ctaLabel: "Plan Private AI & VCF 9.1.1 architecture with us",
+    },
+  },
+  {
     slug: "vcf-9-1-2-microsoft-ca-tls-zertifikatsauthentifizierung",
     date: "2026-12-17",
     tags: [
