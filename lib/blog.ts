@@ -59,6 +59,239 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "vcf-9-1-2-microsoft-ca-tls-zertifikatsauthentifizierung",
+    date: "2026-12-17",
+    tags: [
+      "VCF 9.1.2",
+      "VCF Operations",
+      "Microsoft CA",
+      "TLS Client Certificate",
+      "Auto-Renewal",
+      "Security",
+    ],
+    image: {
+      src: "/blog/vcf-9-1-2-msca-tls-cert-auth.png",
+      altDe:
+        "Screenshot aus VMware Cloud Foundation Operations 9.1.2: Dialog Configure Certificate Authorities for Fleet mit Microsoft CA, Authentifizierungstyp TLS Client Certificate sowie hochgeladenem Zertifikat (.crt) und Private Key (.key)",
+      altEn:
+        "Screenshot from VMware Cloud Foundation Operations 9.1.2: Configure Certificate Authorities for Fleet dialog with Microsoft CA, TLS Client Certificate authentication type, and uploaded certificate (.crt) and private key (.key) files",
+      captionDe:
+        "VCF Operations 9.1.2 (Manage → Fleet Management → Certificates): Fleet-weite Microsoft-CA-Anbindung über TLS Client Certificate statt Basic Authentication.",
+      captionEn:
+        "VCF Operations 9.1.2 (Manage → Fleet Management → Certificates): Fleet-wide Microsoft CA integration via TLS Client Certificate instead of Basic Authentication.",
+    },
+    ctaHref: "/#contact",
+    ctaExternal: false,
+    de: {
+      title:
+        "VCF 9.1.2: Microsoft CA mit TLS-Client-Zertifikatsauthentifizierung und Auto-Renewal in VCF Operations",
+      category: "VMware & Security",
+      summary:
+        "Mit VMware Cloud Foundation 9.1.2 erweitert VCF Operations das zentrale Zertifikatsmanagement um TLS-Client-Zertifikatsauthentifizierung für Microsoft Certificate Authorities (MSCA), Bulk-Operationen sowie Unterstützung für zusätzliche Komponenten, Standalone-vSphere- und VCF-5.2.x-Deployments. Dieser Leitfaden fasst den kompletten Ablauf aus der Praxis-Demo zusammen.",
+      highlights: [
+        "Neu in VCF 9.1.2: Absicherung der Microsoft-CA-Anbindung über TLS Client Certificate (.crt + .key) statt Basic Authentication (Benutzername/Passwort)",
+        "Erweiterter Scope: Zentrales Fleet-Zertifikatsmanagement jetzt auch für zusätzliche Komponenten, Standalone-vCenter-Instanzen und VCF-5.2.x-Umgebungen",
+        "Saubere vCenter-Zertifikatsrotation: CSR generieren, Microsoft-CA-Zertifikat ausrollen und Bulk-Rotationen kontrolliert staffeln",
+        "Non-disruptives Auto-Renewal: Automatische CSR-Erstellung, Signierung und Ausrollung 60 Tage vor Ablauf für Management-Appliances, Infrastruktur-Komponenten und ESXi-Hosts",
+      ],
+      sections: [
+        {
+          heading:
+            "1. Zentrales Zertifikatsmanagement unter Fleet Management in VCF 9.1.2",
+          paragraphs: [
+            "Das Zertifikatsmanagement in VMware Cloud Foundation Operations bündelt den gesamten Lebenszyklus digitaler Zertifikate über die Private-Cloud-Flotte hinweg unter Manage → Fleet Management → Certificates. Wie Passwörter, Identity & Access sowie Configuration Management sollte auch die PKI-Anbindung idealerweise vor dem Produktivstart konfiguriert werden.",
+            "In VCF 9.1.2 wurde der Funktionsumfang weiter ausgebaut: Neben VCF-Management- und VCF-Infrastruktur-Komponenten lassen sich nun auch zusätzliche Komponenten, Standalone-vSphere-Deployments (Standalone vCenter Instances) sowie VCF-5.2.x-Umgebungen zentral verwalten und im Bulk bearbeiten.",
+            "Das zentrale Overview-Dashboard zeigt den Zertifikatsstatus, den Auto-Renewal-Status sowie die verwalteten VCF-Komponenten auf einen Blick. In der darunterliegenden Tabelle lassen sich alle Zertifikate nach Komponentenname, IP/FQDN/ID, Status, Typ, Ablaufdatum, Auto-Renewal-Status und Kategorie filtern.",
+          ],
+          bullets: [
+            "Standard nach Deployment: VMware Certificate Authority (VMCA) verschlüsselt initial die Kommunikation zwischen allen VCF-Komponenten.",
+            "Enterprise-PKI-Integration: Ab VCF 9.1 werden Certificate Authorities auf Fleet-Ebene konfiguriert – unterstützt werden Microsoft CA, OpenSSL sowie manuell konfigurierte Third-Party-CAs.",
+            "Vertrauenskette: Durch den Austausch der VMCA-Zertifikate gegen Zertifikate der Unternehmens-CA wird der gesamte interne Traffic in die bestehende organisatorische Trust Chain eingebunden.",
+          ],
+        },
+        {
+          heading:
+            "2. Neu in VCF 9.1.2: Basic Auth vs. TLS Client Certificate für Microsoft CA",
+          paragraphs: [
+            "Die Microsoft CA (Active Directory Certificate Services) wird weiterhin außerhalb von VCF betrieben und verwaltet. Neu in VCF 9.1.2 ist die Art, wie sich VCF Operations gegenüber dem Microsoft-CA-Server authentifiziert: Neben der seit VCF 9.0 verfügbaren Basic Authentication steht nun die deutlich sicherere Authentifizierung mittels TLS Client Certificate zur Verfügung.",
+          ],
+          table: {
+            headers: [
+              "Authentifizierungstyp",
+              "Verfügbar ab",
+              "Benötigte Zugangsdaten",
+              "Einordnung",
+            ],
+            rows: [
+              [
+                "Basic Authentication",
+                "VCF 9.0",
+                "Benutzername und Passwort",
+                "Bewährter Einstieg, erfordert jedoch die Verwaltung statischer Zugangsdaten.",
+              ],
+              [
+                "TLS Client Certificate",
+                "VCF 9.1.2",
+                "Öffentliches Zertifikat (.crt) und Private Key (.key) vom Microsoft-CA-Server",
+                "Empfohlener, sichererer Ansatz ohne Passwort-Authentifizierung gegenüber dem CA-Endpunkt.",
+              ],
+            ],
+          },
+        },
+        {
+          heading:
+            "3. Schritt-für-Schritt: Microsoft CA mit TLS-Zertifikat in VCF Operations konfigurieren",
+          paragraphs: [
+            "Voraussetzung ist, dass das Client-Zertifikat (Public Key, z. B. vcf-msft-ca.crt) sowie der zugehörige Private Key (z. B. vcf-msft-ca.key) bereits auf dem Windows Server mit Microsoft Certificate Services ausgestellt bzw. exportiert wurden.",
+          ],
+          code: {
+            label: "Konfigurationsablauf: Configure Certificate Authorities for Fleet",
+            content:
+              "1. VCF Operations > Manage > Fleet Management > Certificates > VCF Management\n2. CONFIGURE CA FOR FLEET öffnen > Certificate Authority Type: Microsoft CA\n3. CA Server URL (z. B. https://<ca-host>/certsrv) & Template Name (CN, z. B. VMware) eintragen\n4. Authentication Type: TLS Client Certificate wählen\n5. Select Certificate File (.crt) & Private Key File (.key) hochladen > SAVE\n6. Grünes Bestätigungsbanner abwarten: Certificate authorities update successful",
+          },
+          bullets: [
+            "CA Server URL & Template Name (CN): Die Web-Enrollment-URL des Microsoft-CA-Servers (z. B. https://dc1.rainpole.local/certsrv) und der Common Name des vorbereiteten Zertifikats-Templates (z. B. VMware) werden zentral hinterlegt.",
+            "Schlüsseldateien hochladen: Zuerst wird das von der Microsoft CA ausgestellte Zertifikat über Select Certificate File geladen, anschließend der passende Private Key über Private Key File.",
+            "Sofortige Bestätigung: Nach Klick auf SAVE meldet VCF Operations mit einem grünen Banner (Certificate authorities update successful), dass die Microsoft CA fleet-weit per zertifikatsbasierter Authentifizierung einsatzbereit ist.",
+          ],
+        },
+        {
+          heading:
+            "4. Praxisbeispiel: vCenter-Zertifikat ersetzen & Bulk-Rotation sicher durchführen",
+          paragraphs: [
+            "Sobald die Microsoft CA auf Fleet-Ebene konfiguriert ist, bleibt der eigentliche Zertifikatsaustausch für einzelne Komponenten unverändert schlank. Infrastruktur-Komponenten wie vCenter werden auf Instanz- bzw. Domain-Ebene unter VCF Instances (z. B. Management Domain mgmt) verwaltet.",
+            "VCF Operations unterstützt zudem gleichartige Zertifikatsoperationen im Bulk – ein wesentlicher Zeitgewinn in größeren Umgebungen. Da jede Zertifikatsrotation automatisierte Retrust-Operationen über abhängige Komponenten hinweg auslöst, weist VCF Operations explizit darauf hin, Bulk-Rotationen gestaffelt durchzuführen und laufende Batches vollständig abzuschließen, bevor eine neue Rotation gestartet wird.",
+          ],
+          bullets: [
+            "Schritt 1 – CSR generieren: Ziel-vCenter unter VCF Instances auswählen und im Aktionsmenü Generate CSR starten. Angaben wie Organization, OU, Country, State/Province, Locality, Key Size (z. B. 2048), Common Name und DNS/FQDN SAN prüfen – grüne Linien bestätigen valide Eingaben – und mit GENERATE erzeugen.",
+            "Schritt 2 – Zertifikat ersetzen: Nach dem grünen Erfolgsbanner Replace With Configured CA Certificate wählen, Microsoft CA selektieren, die Bestätigungs-Checkbox (Warten auf laufende Operationen vor der nächsten Rotation) setzen und mit PROCEED starten.",
+            "Ergebnis: Das bisherige VMCA-Zertifikat des vCenters wird automatisiert durch das von der Microsoft CA signierte Unternehmenszertifikat abgelöst (Type wechselt in der Übersicht auf Microsoft CA).",
+          ],
+        },
+        {
+          heading:
+            "5. Automatisches Certificate Auto-Renewal & Key Takeaways",
+          paragraphs: [
+            "Um ungeplante Ausfälle durch abgelaufene TLS-Zertifikate dauerhaft zu verhindern, überwacht Certificate Auto-Renewal in VCF Operations kontinuierlich alle unterstützten Management-Appliances, Infrastruktur-Komponenten und ESXi-Hosts. Bei angebundener Enterprise CA erzeugt VCF Operations automatisch 60 Tage vor Ablauf einen neuen CSR, fordert das signierte Zertifikat an und rollt es non-disruptiv aus – ohne manuelle CSR-Erstellung, Token-Handling oder einzelne Service-Restarts.",
+            "Die Aktivierung erfolgt per Schalter Activate Auto-renewal für einzelne oder mehrere Komponenten gleichzeitig und lässt sich jederzeit wieder deaktivieren. Nach Bestätigung wechselt der Toggle auf Grün.",
+            "Quelle: Offizielle VMware-Cloud-Foundation-Demonstration „VCF 9.1.2 MSCA Cert based Authentication“ (https://youtu.be/qrK2CQXr3PA).",
+          ],
+          bullets: [
+            "Keine statischen CA-Passwörter mehr: TLS Client Certificate in VCF 9.1.2 härtet die Kommunikation zwischen VCF Operations und Microsoft AD CS deutlich ab.",
+            "Fleet-weit & skalierbar: Einheitliche Steuerung von VCF Management, Workload-Domains, Standalone-vSphere-Instanzen und VCF 5.2.x inklusive Bulk-Aktionen.",
+            "Stabilität bei Massen-Rotationen: Bulk-Batches immer gestaffelt fahren und laufende Retrust-Aufgaben vollständig abwarten.",
+            "60-Tage-Puffer mit Auto-Renewal: Automatisierte, unterbrechungsfreie Zertifikatserneuerung minimiert Betriebsrisiken und manuellen Wartungsaufwand.",
+          ],
+        },
+      ],
+      ctaLabel: "VCF-9.1.2-PKI & Zertifikatsmanagement mit uns planen",
+    },
+    en: {
+      title:
+        "VCF 9.1.2: Microsoft CA with TLS Client Certificate Authentication and Auto-Renewal in VCF Operations",
+      category: "VMware & Security",
+      summary:
+        "VMware Cloud Foundation 9.1.2 enhances centralized certificate management in VCF Operations with TLS client certificate authentication for Microsoft Certificate Authorities (MSCA), bulk operations, and expanded coverage for additional components, standalone vSphere deployments, and VCF 5.2.x environments. This guide summarizes the full workflow from the official walkthrough.",
+      highlights: [
+        "New in VCF 9.1.2: Authenticate VCF Operations to a Microsoft CA using a TLS Client Certificate (.crt + .key) instead of Basic Authentication",
+        "Expanded scope: Fleet-wide certificate management now extends to additional components, standalone vCenter instances, and VCF 5.2.x deployments",
+        "Streamlined vCenter rotation: Generate a CSR, replace the VMCA certificate via Microsoft CA, and stagger bulk rotations safely",
+        "Non-disruptive auto-renewal: Automatically generates CSRs, requests signed certificates, and deploys them 60 days before expiration across management appliances, infrastructure components, and ESXi hosts",
+      ],
+      sections: [
+        {
+          heading:
+            "1. Centralized Certificate Management under Fleet Management in VCF 9.1.2",
+          paragraphs: [
+            "Certificate management in VMware Cloud Foundation Operations automates and simplifies the lifecycle of digital certificates across your entire private cloud fleet under Manage → Fleet Management → Certificates. Alongside passwords, identity and access, and configuration management, certificate authorities are best configured before moving VCF into production.",
+            "With VCF 9.1.2, certificate management covers not only VCF management and infrastructure components, but also additional components, standalone vSphere deployments (Standalone vCenter Instances), and VCF 5.2.x environments — including bulk operations to save administrative effort at scale.",
+            "The overview dashboard presents a graphical summary of certificate status, auto-renewal status, and managed VCF components, while the table below tracks each certificate by component name, IP/FQDN/ID, status, type, expiry date, auto-renewal status, and category.",
+          ],
+          bullets: [
+            "Default deployment state: VMware Certificate Authority (VMCA) initially secures communication between VCF components.",
+            "Enterprise CA integration: Starting with VCF 9.1, certificate authorities are configured at the fleet level with native support for Microsoft CA, OpenSSL, and manually configured third-party CAs.",
+            "Organizational trust chain: Replacing VMCA certificates with enterprise CA-signed certificates ensures internal traffic is encrypted under your corporate trust hierarchy.",
+          ],
+        },
+        {
+          heading:
+            "2. New in VCF 9.1.2: Basic Auth vs. TLS Client Certificate for Microsoft CA",
+          paragraphs: [
+            "The Microsoft CA (Active Directory Certificate Services) continues to be configured and managed outside of VCF. New in VCF 9.1.2 is how VCF Operations authenticates against the CA server: alongside Basic Authentication (supported since VCF 9.0), administrators can now choose TLS Client Certificate authentication for a stronger security posture.",
+          ],
+          table: {
+            headers: [
+              "Authentication Type",
+              "Available Since",
+              "Required Credentials",
+              "Operational Assessment",
+            ],
+            rows: [
+              [
+                "Basic Authentication",
+                "VCF 9.0",
+                "Username and password",
+                "Straightforward setup, but relies on managing static username/password credentials.",
+              ],
+              [
+                "TLS Client Certificate",
+                "VCF 9.1.2",
+                "Public certificate (.crt) and private key (.key) issued from Microsoft Certificate Services",
+                "Recommended, more secure certificate-based authentication without password credentials.",
+              ],
+            ],
+          },
+        },
+        {
+          heading:
+            "3. Step-by-Step: Configuring Microsoft CA with TLS Client Certificate",
+          paragraphs: [
+            "Before starting in VCF Operations, generate both the public certificate file (e.g., vcf-msft-ca.crt) and matching private key file (e.g., vcf-msft-ca.key) from the Windows Server configured for Microsoft Certificate Services.",
+          ],
+          code: {
+            label: "Configuration Workflow: Configure Certificate Authorities for Fleet",
+            content:
+              "1. VCF Operations > Manage > Fleet Management > Certificates > VCF Management\n2. Click CONFIGURE CA FOR FLEET > select Certificate Authority Type: Microsoft CA\n3. Enter CA Server URL (e.g. https://<ca-host>/certsrv) & Template Name (CN, e.g. VMware)\n4. Select Authentication Type: TLS Client Certificate\n5. Upload Select Certificate File (.crt) & Private Key File (.key) > click SAVE\n6. Verify the green banner: Certificate authorities update successful",
+          },
+          bullets: [
+            "CA Server URL & Template Name (CN): Provide the Microsoft CA endpoint URL (e.g., https://dc1.rainpole.local/certsrv) and template common name (e.g., VMware).",
+            "Upload certificate and private key: First attach the public certificate issued by Microsoft Certificate Services under Select Certificate File, then upload the corresponding private key under Private Key File.",
+            "Immediate confirmation: Clicking SAVE completes the fleet-level integration and displays a green confirmation banner (Certificate authorities update successful).",
+          ],
+        },
+        {
+          heading:
+            "4. Example Workflow: Replacing a vCenter Certificate & Staggering Bulk Rotations",
+          paragraphs: [
+            "Once the Microsoft CA is configured at the fleet level, replacing individual component certificates follows the established workflow. Infrastructure components such as vCenter are managed at the instance or domain level under VCF Instances (for example, the mgmt management domain).",
+            "VCF Operations also supports bulk certificate operations of the same type across larger environments. Because each certificate rotation can trigger automated retrust operations across dependent components, VCF Operations advises staggering bulk rotations and waiting for ongoing batch operations to finish before initiating the next rotation.",
+          ],
+          bullets: [
+            "Step 1 – Generate CSR: Select the target vCenter under VCF Instances, choose Generate CSR from the dropdown menu, verify Organization, OU, Country, State/Province, Locality, Key Size (e.g., 2048), Common Name, and DNS/FQDN SAN (green underlines indicate valid entries), and click GENERATE.",
+            "Step 2 – Replace with configured CA: Once the green CSR confirmation appears, open Replace With Configured CA Certificate, select Microsoft CA, tick the acknowledgement checkbox confirming you will wait for ongoing operations to complete, and click PROCEED.",
+            "Result: VCF Operations replaces the initial VMCA certificate on vCenter with a Microsoft CA-signed certificate, updating the certificate Type column accordingly.",
+          ],
+        },
+        {
+          heading:
+            "5. Automated Certificate Auto-Renewal & Key Takeaways",
+          paragraphs: [
+            "To prevent unexpected outages caused by expired TLS certificates, Certificate Auto-Renewal in VCF Operations continuously monitors supported management appliances, infrastructure components, and ESXi hosts. When backed by a configured CA, VCF Operations automatically generates a CSR, requests a signed certificate, and deploys it non-disruptively 60 days prior to expiration — eliminating manual CSR creation, token handling, and individual service restarts.",
+            "Auto-renewal can be activated for one or multiple components in a single operation via the Activate Auto-renewal toggle (which turns green once confirmed) and can be toggled off again at any time.",
+            "Source: Official VMware Cloud Foundation demonstration “VCF 9.1.2 MSCA Cert based Authentication” (https://youtu.be/qrK2CQXr3PA).",
+          ],
+          bullets: [
+            "Eliminate static CA passwords: TLS Client Certificate authentication in VCF 9.1.2 significantly hardens Microsoft CA integration in VCF Operations.",
+            "Unified fleet coverage: Manage VCF management components, workload domains, standalone vSphere instances, and VCF 5.2.x deployments — including bulk operations.",
+            "Stagger bulk rotations: Always let active batch rotations and automated retrust tasks finish before launching the next batch.",
+            "60-day automated renewal window: Non-disruptive auto-renewal removes manual certificate maintenance and protects against expiry-driven outages.",
+          ],
+        },
+      ],
+      ctaLabel: "Plan VCF 9.1.2 PKI & certificate management with us",
+    },
+  },
+  {
     slug: "vks-cloud-native-services-vsan-object-store-leitfaden",
     date: "2026-12-14",
     tags: [
