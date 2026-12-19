@@ -59,6 +59,245 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "cve-2026-123903-vcenter-auth-bypass-vsphere-80-u3m",
+    date: "2026-12-19",
+    tags: [
+      "CVE-2026-123903",
+      "VMSA-2026-0011",
+      "vCenter",
+      "ESXi",
+      "vSphere 8.0 U3m",
+      "IT-Sicherheit",
+      "KEV",
+    ],
+    ctaHref: "/#contact",
+    ctaExternal: false,
+    de: {
+      title:
+        "CVE-2026-123903: Kritischer vCenter-Auth-Bypass — jetzt auf vSphere 8.0 Update 3m patchen",
+      category: "VMware & IT-Sicherheit",
+      summary:
+        "Ein Authentifizierungs-Bypass im VMware Directory Service von vCenter (CVE-2026-123903, CVSS 9,8) erlaubt unbefugten Zugriff auf die zentrale Verwaltungsebene — ohne Authentifizierung und ohne Workaround. Broadcom hat den Fehler mit VMSA-2026-0011 behoben, CISA hat ihn am 15.12.2026 in den KEV-Katalog aufgenommen. Dieser Beitrag fasst die Fakten zusammen und zeigt, mit welchen Builds Sie vSphere 8.0, VCF 9.x und VCF 5.2.x absichern und wie Sie den Patch-Stand verifizieren.",
+      highlights: [
+        "CVE-2026-123903 ist ein Authentifizierungs-Bypass im VMware Directory Service (vmdir) von vCenter mit CVSSv3 9,8 — aus der Ferne, ohne Anmeldung, ohne Benutzerinteraktion ausnutzbar",
+        "Behoben mit VMSA-2026-0011 (24.11.2026); für vSphere 8.0 sind vCenter 8.0 U3m (Build 25934264) und ESXi 8.0 U3m (Build 25926933) die Zielbuilds",
+        "Kein Workaround verfügbar — das Update ist die einzige verlässliche Behebung; CISA-KEV-Aufnahme am 15.12.2026 belegt aktive Ausnutzung",
+        "Das Advisory umfasst 23 CVEs (CVSS 3,4–9,8); ESXi-Patch erfordert Host-Reboot sowie VM-Migration oder Shutdown",
+      ],
+      sections: [
+        {
+          heading: "1. Kurzfassung: Was passiert ist",
+          paragraphs: [
+            "Am 24. November 2026 hat Broadcom mit VMSA-2026-0011 ein kritisches Sicherheitsupdate für VMware ESX, vCenter, Workstation, Fusion, Tools und Avi Load Balancer veröffentlicht. Die schwerwiegendste Lücke ist CVE-2026-123903: ein Authentifizierungs-Bypass im VMware Directory Service (vmdir) von vCenter mit einem CVSSv3-Basisscore von 9,8.",
+            "Am 15. Dezember 2026 hat die US-amerikanische Cybersicherheitsbehörde CISA die Schwachstelle in den Katalog der aktiv ausgenutzten Schwachstellen (Known Exploited Vulnerabilities, KEV) aufgenommen. Damit gilt: Es gibt Hinweise auf reale Ausnutzung, und Patchen ist keine Option, sondern Pflicht.",
+          ],
+          bullets: [
+            "CVSSv3 9,8 (Critical) — Vektor CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "Angriffsvektor: Netzwerkzugriff auf vCenter, keine Authentifizierung erforderlich",
+            "Auswirkung: vollständiger unbefugter Zugriff auf die vCenter-Verwaltungsebene",
+            "Workarounds: laut Broadcom keine verfügbar",
+          ],
+        },
+        {
+          heading: "2. Die Schwachstelle im Detail",
+          paragraphs: [
+            "CVE-2026-123903 betrifft den VMware Directory Service (vmdir), den zentralen Verzeichnisdienst der vCenter Server Appliance. Ein Angreifer mit Netzwerkzugriff auf vCenter kann die Authentifizierung umgehen und sich unbefugten Zugriff auf das System verschaffen. Da vCenter die zentrale Steuerungsebene einer vSphere-Umgebung ist, bedeutet das im schlechtesten Fall die Kontrolle über alle angeschlossenen ESXi-Hosts und virtuellen Maschinen.",
+            "Broadcom stuft die Lücke als Critical ein. Der CVSS-Vektor AV:N/AC:L/PR:N/UI:N beschreibt eine aus der Ferne, ohne Vorkenntnisse und ohne Interaktion eines Benutzers ausnutzbare Schwachstelle — die gefährlichste Kombination für exponierte Verwaltungsschnittstellen. Wer vCenter direkt oder über offene Ports aus dem Internet erreichbar betreibt, ist unmittelbar exponiert.",
+          ],
+        },
+        {
+          heading: "3. Betroffene und gefixte Versionen",
+          paragraphs: [
+            "Das Advisory führt in einer Response-Matrix die betroffenen Produktversionen und die jeweils gefixte Version auf. Für die verbreitete 8.0-Reihe ist vCenter 8.0 Update 3m der Zielbuild. Hinweis zur Einordnung: 8.0 Update 3m erschien bereits am 19. November 2026 und nennt in den Release Notes primär CVE-2026-123890 (VMSA-2026-0009); die VMSA-2026-0011-Matrix führt 8.0 U3m jedoch als Fix-Version für CVE-2026-123903 bis CVE-2026-123909.",
+          ],
+          table: {
+            headers: ["Produkt / Linie", "Betroffene Version", "Gefixte Version", "Build"],
+            rows: [
+              ["vSphere 8.0", "vCenter 8.0", "vCenter 8.0 Update 3m", "25934264"],
+              ["vSphere 8.0", "ESXi 8.0", "ESXi 8.0 Update 3m", "25926933"],
+              ["vSphere 8.0 (Security-only)", "ESXi 8.0", "ESXi 8.0 Update 3sm", "25926924"],
+              ["VMware Cloud Foundation 9.0.x", "vCenter 9.0.x", "vCenter 9.0.2.0300", "-"],
+              ["VMware Cloud Foundation 9.1.x", "vCenter 9.1.x", "vCenter 9.1.2", "-"],
+              ["VMware Cloud Foundation 5.2.x", "vCenter 5.2.x", "VCF 5.2.5", "-"],
+            ],
+          },
+        },
+        {
+          heading: "4. Kein Workaround: Warum Handeln jetzt zählt",
+          paragraphs: [
+            "Broadcom nennt für CVE-2026-123903 keinen Workaround — es gibt also keine Konfigurationsmaßnahme, die die Lücke schließt. Der einzige verlässliche Weg ist das Update auf einen gefixten Build.",
+            "Die Aufnahme in die CISA-KEV-Liste am 15. Dezember 2026 bedeutet konkret: Die Schwachstelle wird in freier Wildbahn ausgenutzt. Für regulierte Umgebungen (NIS2, DORA, ISO 27001) ist das ein dokumentierter, priorisierter Remediation-Fall mit Nachweispflicht.",
+          ],
+          bullets: [
+            "Exponierte vCenter-Instanzen sind das primäre Ziel — Angriffsfläche sofort reduzieren",
+            "vCenter ausschließlich hinter Firewall, VPN oder Jump-Host betreiben; Management nie direkt ins Internet stellen",
+            "Nach dem Patch prüfen, ob vor der Installation Hinweise auf Kompromittierung vorlagen (CISA BOD 26-04 empfiehlt genau das)",
+          ],
+        },
+        {
+          heading: "5. Patch- und Verifikationsleitfaden",
+          paragraphs: [
+            "Für ESXi-Hosts ist ein Reboot erforderlich, und virtuelle Maschinen müssen migriert oder heruntergefahren werden (vMotion bzw. Shutdown). Planen Sie das Patch-Fenster entsprechend ein und patchen Sie Hosts über den vSphere Lifecycle Manager (vLCM) bzw. eine Baseline, statt manuell.",
+          ],
+          bullets: [
+            "vCenter aktualisieren: VCSA-ISO vCenter 8.0 Update 3m (Build 25934264) bzw. das passende Patch-ISO einspielen",
+            "ESXi-Hosts aktualisieren: auf ESXi 8.0 Update 3m (Build 25926933) bzw. auf das Security-only-Image 8.0 U3sm (25926924)",
+            "Build auf ESXi prüfen: esxcli system version get (erwartet Build 25926933) oder vmware -v",
+            "Build auf vCenter prüfen: VAMI unter https://vcenter:5480 unter Administration > Deployment sowie im vSphere Client unter About",
+          ],
+          code: {
+            label: "ESXi-Build verifizieren",
+            content:
+              "esxcli system version get\n# Expected output (vSphere 8.0 U3m):\n#   Version: 8.0.3\n#   Release: 0.106.25926933\n#   Build:   25926933",
+          },
+        },
+        {
+          heading: "6. Was sonst noch in VMSA-2026-0011 steckt",
+          paragraphs: [
+            "Das Advisory umfasst insgesamt 23 CVEs (CVE-2026-123903 bis CVE-2026-123926) mit einer Bandbreite von CVSS 3,4 bis 9,8. Ein vollständiges Update deckt alle ab — ein selektives Einspielen einzelner Fixes ist nicht vorgesehen.",
+          ],
+          table: {
+            headers: ["CVE", "Bereich", "CVSS", "Beschreibung"],
+            rows: [
+              ["CVE-2026-123903", "vCenter (vmdir)", "9,8", "Authentifizierungs-Bypass, unbefugter Zugriff"],
+              ["CVE-2026-123904", "vCenter", "7,5", "Beliebiges Schreiben von Dateien über das Backup-Repository (als root)"],
+              ["CVE-2026-123905 bis 123907", "vCenter (vmdir)", "7,5", "Mehrere Denial-of-Service-Lücken im vmdir-Dienst"],
+              ["CVE-2026-123908", "vCenter (vpxd-Skript)", "6,7", "Lokale Privilegieneskalation auf root"],
+              ["CVE-2026-123909", "vCenter (vDS)", "5,2", "Fehlerhafte Durchsetzung der vDS-Sicherheitsrichtlinie"],
+              ["CVE-2026-123910 bis 123916", "ESX", "bis 9,8", "Mehrere Schwachstellen im Hypervisor"],
+              ["CVE-2026-123918", "VMware Tools", "5,5", "Denial-of-Service in VMware Tools"],
+            ],
+          },
+        },
+        {
+          heading: "7. Fazit und Handlungsempfehlung",
+          paragraphs: [
+            "CVE-2026-123903 ist kein theoretisches Risiko: ein 9,8-Authentifizierungs-Bypass in der zentralen Verwaltungsebene, aktiv ausgenutzt und ohne Workaround. Wer vSphere 8.0 betreibt, sollte vCenter und ESXi auf 8.0 Update 3m anheben — vCenter-Build 25934264, ESXi-Build 25926933. VCF-9- und VCF-5.2-Umgebungen patchen analog auf die oben genannten Zielversionen.",
+          ],
+          bullets: [
+            "Priorität kritisch: umgehend patchen, Patch-Fenster kurzfristig einplanen",
+            "Angriffsfläche sofort minimieren (Management-Zugang auf das Nötigste einschränken)",
+            "Build-Nachweis dokumentieren (Compliance und Audit)",
+            "Nach dem Patch Monitoring auf Anomalien ausweiten (Post-Exploitation-Erkennung)",
+          ],
+        },
+      ],
+      ctaLabel: "Patch-Strategie für Ihre vSphere-Umgebung besprechen",
+    },
+    en: {
+      title:
+        "CVE-2026-123903: Critical vCenter Auth Bypass — Patch to vSphere 8.0 Update 3m Now",
+      category: "VMware & IT Security",
+      summary:
+        "An authentication bypass in vCenter's VMware Directory Service (CVE-2026-123903, CVSS 9.8) lets an unauthenticated attacker gain access to the central management plane — with no workaround available. Broadcom fixed it via VMSA-2026-0011, and CISA added it to the KEV catalog on 15 Dec 2026. This post summarises the facts and shows which builds secure vSphere 8.0, VCF 9.x and VCF 5.2.x, and how to verify your patch level.",
+      highlights: [
+        "CVE-2026-123903 is an authentication bypass in vCenter's VMware Directory Service (vmdir) rated CVSSv3 9.8 — exploitable remotely, without authentication and without user interaction",
+        "Fixed by VMSA-2026-0011 (24 Nov 2026); for vSphere 8.0 the target builds are vCenter 8.0 U3m (build 25934264) and ESXi 8.0 U3m (build 25926933)",
+        "No workaround exists — the update is the only reliable remediation; KEV listing on 15 Dec 2026 confirms active exploitation",
+        "The advisory covers 23 CVEs (CVSS 3.4-9.8); the ESXi patch requires a host reboot plus VM migration or shutdown",
+      ],
+      sections: [
+        {
+          heading: "1. In a nutshell: what happened",
+          paragraphs: [
+            "On 24 November 2026, Broadcom published VMSA-2026-0011, a critical security update for VMware ESX, vCenter, Workstation, Fusion, Tools and Avi Load Balancer. The most severe issue is CVE-2026-123903: an authentication bypass in vCenter's VMware Directory Service (vmdir) with a CVSSv3 base score of 9.8.",
+            "On 15 December 2026 the US cybersecurity agency CISA added the flaw to its Known Exploited Vulnerabilities (KEV) catalog. That means there is evidence of real-world exploitation — patching is not optional.",
+          ],
+          bullets: [
+            "CVSSv3 9.8 (Critical) — vector CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "Attack vector: network access to vCenter, no authentication required",
+            "Impact: full unauthorised access to the vCenter management plane",
+            "Workarounds: none available per Broadcom",
+          ],
+        },
+        {
+          heading: "2. The vulnerability in detail",
+          paragraphs: [
+            "CVE-2026-123903 affects the VMware Directory Service (vmdir), the central directory service of the vCenter Server Appliance. An attacker with network access to vCenter can bypass authentication and gain unauthorised access to the system. Because vCenter is the control plane of a vSphere environment, the worst case is control over every attached ESXi host and virtual machine.",
+            "Broadcom rates the issue Critical. The CVSS vector AV:N/AC:L/PR:N/UI:N describes a flaw exploitable remotely, without privileges and without user interaction — the most dangerous combination for an exposed management interface. Environments that expose vCenter to the internet, directly or via open ports, are immediately at risk.",
+          ],
+        },
+        {
+          heading: "3. Affected and fixed versions",
+          paragraphs: [
+            "The advisory provides a response matrix listing affected product versions and the fixed version for each. For the widely deployed 8.0 line, vCenter 8.0 Update 3m is the target build. One nuance worth noting: 8.0 Update 3m already shipped on 19 November 2026 and its release notes primarily cite CVE-2026-123890 (VMSA-2026-0009); however, the VMSA-2026-0011 matrix lists 8.0 U3m as the fixed version for CVE-2026-123903 through CVE-2026-123909.",
+          ],
+          table: {
+            headers: ["Product / line", "Affected version", "Fixed version", "Build"],
+            rows: [
+              ["vSphere 8.0", "vCenter 8.0", "vCenter 8.0 Update 3m", "25934264"],
+              ["vSphere 8.0", "ESXi 8.0", "ESXi 8.0 Update 3m", "25926933"],
+              ["vSphere 8.0 (security-only)", "ESXi 8.0", "ESXi 8.0 Update 3sm", "25926924"],
+              ["VMware Cloud Foundation 9.0.x", "vCenter 9.0.x", "vCenter 9.0.2.0300", "-"],
+              ["VMware Cloud Foundation 9.1.x", "vCenter 9.1.x", "vCenter 9.1.2", "-"],
+              ["VMware Cloud Foundation 5.2.x", "vCenter 5.2.x", "VCF 5.2.5", "-"],
+            ],
+          },
+        },
+        {
+          heading: "4. No workaround: why acting now matters",
+          paragraphs: [
+            "Broadcom lists no workaround for CVE-2026-123903 — there is no configuration change that closes the gap. The only reliable path is updating to a fixed build.",
+            "The KEV listing on 15 December 2026 means the flaw is being exploited in the wild. For regulated environments (NIS2, DORA, ISO 27001) this is a documented, prioritised remediation case with evidence obligations.",
+          ],
+          bullets: [
+            "Exposed vCenter instances are the primary target — reduce the attack surface immediately",
+            "Run vCenter only behind a firewall, VPN or jump host; never expose management directly to the internet",
+            "After patching, check whether there were signs of compromise before the update (CISA BOD 26-04 recommends exactly this)",
+          ],
+        },
+        {
+          heading: "5. Patch and verification guide",
+          paragraphs: [
+            "ESXi hosts require a reboot, and virtual machines must be migrated or shut down (vMotion or shutdown). Plan the maintenance window accordingly and patch hosts via vSphere Lifecycle Manager (vLCM) or a baseline rather than manually.",
+          ],
+          bullets: [
+            "Update vCenter: apply the VCSA ISO for vCenter 8.0 Update 3m (build 25934264) or the matching patch ISO",
+            "Update ESXi hosts: to ESXi 8.0 Update 3m (build 25926933) or the security-only 8.0 U3sm image (25926924)",
+            "Check the ESXi build: esxcli system version get (expect build 25926933) or vmware -v",
+            "Check the vCenter build: VAMI at https://vcenter:5480 under Administration > Deployment, and the vSphere Client About dialog",
+          ],
+          code: {
+            label: "Verify the ESXi build",
+            content:
+              "esxcli system version get\n# Expected output (vSphere 8.0 U3m):\n#   Version: 8.0.3\n#   Release: 0.106.25926933\n#   Build:   25926933",
+          },
+        },
+        {
+          heading: "6. What else is in VMSA-2026-0011",
+          paragraphs: [
+            "The advisory covers 23 CVEs in total (CVE-2026-123903 through CVE-2026-123926), ranging from CVSS 3.4 to 9.8. A full update addresses all of them — selective, per-fix patching is not supported.",
+          ],
+          table: {
+            headers: ["CVE", "Area", "CVSS", "Description"],
+            rows: [
+              ["CVE-2026-123903", "vCenter (vmdir)", "9.8", "Authentication bypass, unauthorised access"],
+              ["CVE-2026-123904", "vCenter", "7.5", "Arbitrary file write via the backup repository (as root)"],
+              ["CVE-2026-123905 to 123907", "vCenter (vmdir)", "7.5", "Multiple denial-of-service issues in the vmdir service"],
+              ["CVE-2026-123908", "vCenter (vpxd script)", "6.7", "Local privilege escalation to root"],
+              ["CVE-2026-123909", "vCenter (vDS)", "5.2", "Failure to enforce the vDS security policy"],
+              ["CVE-2026-123910 to 123916", "ESX", "up to 9.8", "Multiple hypervisor vulnerabilities"],
+              ["CVE-2026-123918", "VMware Tools", "5.5", "Denial of service in VMware Tools"],
+            ],
+          },
+        },
+        {
+          heading: "7. Conclusion and recommendation",
+          paragraphs: [
+            "CVE-2026-123903 is not a theoretical risk: a 9.8 authentication bypass in the central management plane, actively exploited and with no workaround. If you run vSphere 8.0, upgrade vCenter and ESXi to 8.0 Update 3m — vCenter build 25934264, ESXi build 25926933. VCF 9 and VCF 5.2 environments patch to the target versions listed above.",
+          ],
+          bullets: [
+            "Critical priority: patch immediately and schedule a short-notice maintenance window",
+            "Minimise the attack surface now (restrict management access to the minimum)",
+            "Document build evidence (compliance and audit)",
+            "Expand monitoring for anomalies after patching (post-exploitation detection)",
+          ],
+        },
+      ],
+      ctaLabel: "Discuss a patching strategy for your vSphere environment",
+    },
+  },
+  {
     slug: "vcf-9-1-1-llm-ki-workloads-vsphere-client",
     date: "2026-12-17",
     tags: [
