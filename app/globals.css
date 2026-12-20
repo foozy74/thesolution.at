@@ -53,6 +53,38 @@
 
 html {
   scroll-behavior: smooth;
+  /* clears the fixed navbar for anchors and keyboard focus */
+  scroll-padding-top: 6rem;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  background: var(--accent-teal);
+  color: var(--bg-color);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* !important also beats inline animations (e.g. the navbar logo) and tw-animate utilities */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 body {
