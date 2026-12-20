@@ -56,6 +56,7 @@ Next.js 15 App Router + React 19 marketing site for thesolution.at (IT consultin
 
 - Dark glassmorphism. Brand variables in `app/globals.css`: `--bg-color` `#0a0f1a`, `--accent-teal` `#7dd3c0`, `--accent-blue` `#5b9bd5`, `--accent-purple` `#9b8fb8`, `--glass-bg`, `--glass-border`, `--transition`. Use these rather than the shadcn oklch variables that also live there.
 - Utility classes in `globals.css`: `.glass` (cards), `.gradient-text`, `.btn`, `.container`, `.grid-2/3/4`. Styling is a mix of these, Tailwind 4 and inline `style={{…}}` with `isHovered` state for hover effects.
+- Tailwind 4 is compiled by `@tailwindcss/postcss` (`postcss.config.mjs`). Class scanning is limited to `app/`, `components/`, `lib/` via `@source` in `globals.css` — add a directory there if it renders classes. Precedence: inline styles > unlayered rules in `globals.css` (`body`, `section`, `.glass`, `.btn`, `.container`, `.grid`) > Tailwind utilities (`@layer utilities`) > `@layer base`. So e.g. `rounded-xl`/`bg-*` on a `.glass` element and `gap-*` on `.grid` have no effect.
 - Card standard (from `AGENTS.md`): padding `2.5rem`, radius `12px`, icon `margin-bottom: 1.5rem`, title `1.5rem` / `margin-bottom: 1rem`, list items `margin-bottom: 0.75rem`.
 - Fonts self-hosted (`app/fonts.css`, `public/fonts/`): Inter (body), Outfit (headings).
 - Icons: Lucide React only, e.g. `<Icon size={48} strokeWidth={1.5} />`.
