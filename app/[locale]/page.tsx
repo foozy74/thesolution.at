@@ -289,7 +289,7 @@ export default async function HomePage({ params }: Props) {
         id="services"
         className="container"
         aria-labelledby="services-heading"
-        style={{ padding: "4.5rem 2rem", scrollMarginTop: "5rem" }}
+        style={{ padding: "4.5rem 2rem" }}
       >
         <div style={{ textAlign: "center", maxWidth: "720px", margin: "0 auto 3rem" }}>
           <h2 id="services-heading" style={{ fontSize: "clamp(2rem, 4vw, 2.75rem)", marginBottom: "0.75rem" }}>
@@ -355,7 +355,7 @@ export default async function HomePage({ params }: Props) {
         id="packages"
         className="container"
         aria-labelledby="packages-heading"
-        style={{ padding: "4.5rem 2rem", scrollMarginTop: "5rem" }}
+        style={{ padding: "4.5rem 2rem" }}
       >
         <div style={{ textAlign: "center", maxWidth: "740px", margin: "0 auto 3rem" }}>
           <span
@@ -457,7 +457,7 @@ export default async function HomePage({ params }: Props) {
         id="products"
         className="container"
         aria-labelledby="products-heading"
-        style={{ padding: "4.5rem 2rem", scrollMarginTop: "5rem" }}
+        style={{ padding: "4.5rem 2rem" }}
       >
         <div
           style={{
@@ -596,7 +596,7 @@ export default async function HomePage({ params }: Props) {
         id="blog"
         className="container"
         aria-labelledby="blog-heading"
-        style={{ padding: "4.5rem 2rem", scrollMarginTop: "5rem" }}
+        style={{ padding: "4.5rem 2rem" }}
       >
         <div
           style={{

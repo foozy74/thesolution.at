@@ -194,6 +194,12 @@ export function Navbar() {
   );
 }
 
+// Cmd/Ctrl/Shift/Alt or non-primary clicks must reach the browser (new tab/window).
+// scrollIntoView() without options follows CSS scroll-behavior, so reduced motion is honored.
+function isModifiedClick(e: React.MouseEvent) {
+  return e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
+}
+
 function NavLink({
   href,
   pathname,
@@ -235,12 +241,13 @@ function NavLink({
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     onNavigate?.();
+    if (isModifiedClick(e)) return;
     if (href.startsWith("/#") && pathname === "/") {
       e.preventDefault();
       const hashId = href.replace("/#", "");
       const element = document.getElementById(hashId);
       if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
+        element.scrollIntoView();
         window.history.pushState(null, "", `#${hashId}`);
       }
     }
@@ -289,11 +296,12 @@ function ContactButton({
 }) {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     onNavigate?.();
+    if (isModifiedClick(e)) return;
     if (pathname === "/") {
       const el = document.getElementById("contact");
       if (el) {
         e.preventDefault();
-        el.scrollIntoView({ behavior: "smooth" });
+        el.scrollIntoView();
         window.history.pushState(null, "", "#contact");
       }
     }

@@ -109,7 +109,7 @@ export function FormulaBackground({
 
   // Gentle mouse parallax
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
+    if (!containerRef.current || prefersReducedMotion.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
@@ -190,13 +190,15 @@ export function FormulaBackground({
       if (lastTimeRef.current === null) {
         lastTimeRef.current = time;
       }
-      const dt = Math.min((time - lastTimeRef.current) / 1000, 0.1);
+      // Reduced motion: frozen clock and no camera easing, so the field renders as a still frame
+      const reduce = prefersReducedMotion.current;
+      const dt = reduce ? 0 : Math.min((time - lastTimeRef.current) / 1000, 0.1);
       lastTimeRef.current = time;
 
       totalElapsed.current += dt;
 
       // Ultra-soft rate: slow, hypnotic wave progression (~55s per breathing cycle)
-      const speedScale = prefersReducedMotion.current ? 0.04 : baseSpeed;
+      const speedScale = baseSpeed;
       const SIM_SPEED_FACTOR = 0.0014;
       animTime.current += dt * SIM_SPEED_FACTOR * speedScale;
 
@@ -205,8 +207,9 @@ export function FormulaBackground({
       const autoDriftYaw = 0.05 * Math.sin(totalElapsed.current * 0.04 + 1.0);
 
       // Smooth camera interpolation with heavy damping
-      currentRotX.current += (mouseRotX.current + autoDriftPitch - currentRotX.current) * 0.03;
-      currentRotY.current += (mouseRotY.current + autoDriftYaw - currentRotY.current) * 0.03;
+      const damping = reduce ? 1 : 0.03;
+      currentRotX.current += (mouseRotX.current + autoDriftPitch - currentRotX.current) * damping;
+      currentRotY.current += (mouseRotY.current + autoDriftYaw - currentRotY.current) * damping;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = canvas.width / dpr;

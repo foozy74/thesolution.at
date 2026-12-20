@@ -151,11 +151,15 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const t = await getTranslations("common");
   const jsonLd = buildOrganizationJsonLd(locale);
 
   return (
     <html lang={locale}>
       <body>
+        <a href="#main-content" className="skip-link">
+          {t("skipToContent")}
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

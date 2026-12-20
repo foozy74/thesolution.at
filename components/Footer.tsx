@@ -8,7 +8,7 @@ export function Footer() {
   const t = useTranslations("footer");
 
   return (
-    <footer id="contact" style={{ padding: "5rem 0 4rem", textAlign: "center", scrollMarginTop: "5rem" }}>
+    <footer id="contact" style={{ padding: "5rem 0 4rem", textAlign: "center" }}>
       <div className="container">
         <h2 style={{ fontSize: "clamp(2rem, 4.5vw, 3rem)", marginBottom: "1rem", lineHeight: 1.15 }}>
           {t("headingPrefix")}

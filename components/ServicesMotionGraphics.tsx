@@ -499,7 +499,7 @@ Contact.connect({
   const IconComponent = currentScene.icon;
 
   return (
-    <section id="motion" className="container" style={{ margin: "5rem auto", position: "relative", scrollMarginTop: "6rem" }}>
+    <section id="motion" className="container" style={{ margin: "5rem auto", position: "relative" }}>
       {/* Section Header */}
       <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
         <div
@@ -1068,6 +1068,7 @@ Contact.connect({
                   justifyContent: "center",
                 }}
                 title={t("prevScene")}
+                aria-label={t("prevScene")}
               >
                 <ChevronLeft size={18} />
               </button>
@@ -1109,6 +1110,7 @@ Contact.connect({
                   justifyContent: "center",
                 }}
                 title={t("nextScene")}
+                aria-label={t("nextScene")}
               >
                 <ChevronRight size={18} />
               </button>
@@ -1127,6 +1129,7 @@ Contact.connect({
                   justifyContent: "center",
                 }}
                 title={t("replay")}
+                aria-label={t("replay")}
               >
                 <RotateCcw size={16} />
               </button>
