@@ -7,7 +7,6 @@ import {
   Check,
   ChevronRight,
   Server,
-  Shield,
   Zap,
   BarChart3,
   Clock,
@@ -225,7 +224,7 @@ const migrationSteps = [
     step: "02",
     title: "Define Migration",
     description:
-      "Select VMs, map networks and storage, set target cluster and OS morphing options. Credentials stored securely in Barbican.",
+      "Select VMs, map networks and storage, set target cluster and OS morphing options.",
     icon: <Package size={24} />,
     color: "var(--accent-teal)",
   },
@@ -560,12 +559,6 @@ export default function CloudShiftProductPage() {
               color: "var(--accent-purple)",
               title: "Network & Storage Mapping",
               desc: "Map source port groups, virtual networks, and datastores to destination logical networks and storage domains with a single config block.",
-            },
-            {
-              icon: <Shield size={28} />,
-              color: "var(--accent-teal)",
-              title: "Credential Vault",
-              desc: "Source and destination credentials stored in OpenStack Barbican. Secrets never appear in API payloads or log files.",
             },
             {
               icon: <HardDrive size={28} />,
