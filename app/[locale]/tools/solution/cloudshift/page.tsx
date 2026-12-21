@@ -41,12 +41,10 @@ const featureLayers = [
   },
   {
     icon: <Shield size={24} />,
-    title: "Security & Secrets",
+    title: "Security",
     bgClass: "bg-[var(--accent-purple)]/10",
     items: [
       "Keystone Auth Integration",
-      "Barbican Secret Management",
-      "Credentials kept out of APIs",
       "Isolated tenant migrations",
     ],
   },
@@ -214,10 +212,6 @@ function ArchitectureDiagram() {
       
       {/* Infrastructure side services */}
       <div style={{ display: "flex", gap: "1rem", marginTop: "1rem", width: "100%", maxWidth: "600px" }}>
-        <div className="glass" style={{ flex: 1, padding: "1rem", textAlign: "center", border: "1px dashed rgba(255,255,255,0.1)" }}>
-          <div style={{ fontSize: "1.25rem", color: "var(--text-secondary)", marginBottom: "0.25rem" }}><Shield className="mx-auto" size={20} /></div>
-          <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>Barbican Secrets</div>
-        </div>
         <div className="glass" style={{ flex: 1, padding: "1rem", textAlign: "center", border: "1px dashed rgba(255,255,255,0.1)" }}>
           <div style={{ fontSize: "1.25rem", color: "var(--text-secondary)", marginBottom: "0.25rem" }}><Lock className="mx-auto" size={20} /></div>
           <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>Keystone Auth</div>

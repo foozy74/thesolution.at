@@ -131,10 +131,9 @@ const platforms: Platform[] = [
     logo: "🟠",
     priceMultiplier: 1.1,
     description:
-      "Keystone-integrated migration to any OpenStack environment. cloud-init injection, flavor mapping, and Barbican secret management.",
+      "Keystone-integrated migration to any OpenStack environment. cloud-init injection, flavor and network mapping.",
     features: [
       "Keystone auth integration",
-      "Barbican secret storage",
       "cloud-init injection",
       "Flavor & network mapping",
       "Cinder volume support",
@@ -762,7 +761,7 @@ export default function CloudShiftProductPage() {
                 </div>
               </div>
               <div style={{ fontSize: "0.72rem", color: "var(--accent-teal)" }}>
-                Morphing · Conversion · Secrets
+                Morphing · Conversion
               </div>
             </div>
 
