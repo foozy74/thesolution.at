@@ -117,8 +117,9 @@ h4 {
 
 .glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(12px);
+  /* prefixed first: Lightning CSS (prod minify) drops an unprefixed declaration followed by its -webkit- twin */
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
   border-radius: var(--card-radius);
 }
