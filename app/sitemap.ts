@@ -18,6 +18,7 @@ const STATIC_ROUTES: RouteEntry[] = [
   { path: "/tools/product/cloudshift", changeFrequency: "weekly", priority: 0.85 },
   { path: "/team", changeFrequency: "monthly", priority: 0.85 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/tools/solution/ai-agent-vm", changeFrequency: "monthly", priority: 0.8 },
   { path: "/tools/solution/openclaw-iac", changeFrequency: "monthly", priority: 0.7 },
   { path: "/tools/solution/coolify-iac", changeFrequency: "monthly", priority: 0.7 },
   { path: "/tools/solution/databricks-iac", changeFrequency: "monthly", priority: 0.7 },

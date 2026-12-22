@@ -15,7 +15,8 @@
     "blog": "Blog",
     "team": "Team",
     "contact": "Contact",
-    "openMenu": "Open menu"
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "cookieBanner": {
     "title": "Privacy Notice",
@@ -107,9 +108,9 @@
       "privateAi": {
         "title": "Sovereign Private AI",
         "items": [
+          "Dedicated AI Agent VMs (Terraform & Ansible)",
           "Confidential Computing (AMD SEV-SNP / Intel TDX)",
-          "Isolated AI Agent & LLM Workloads",
-          "Databricks Lakehouse, Spark & MLflow",
+          "Isolated Multi-User Workspaces & BYOK LLMs",
           "EU AI Act & GDPR-Aligned Data Flows"
         ]
       },
@@ -158,6 +159,16 @@
             "Objective target platform matrix (TCO, backup, ops, skill gap)",
             "Live pilot migration of 3–5 representative VMs with cutover metrics",
             "Phased wave-migration roadmap with effort estimates"
+          ]
+        },
+        {
+          "tag": "2–3 Person-Days · Fixed Scope",
+          "title": "Managed Private AI Agent VM (EU Hosting & IaC)",
+          "audience": "For SMBs, engineering & platform teams (GDPR-ready)",
+          "deliverables": [
+            "Dedicated hardened EU VM via Terraform & Ansible (SSH key-only, firewall, CrowdSec/Fail2ban, auto-patching)",
+            "Isolated multi-user workspaces for Antigravity Remote-SSH, Claude Code, Codex, or web AI with BYOK",
+            "Full handover including IaC/Ansible repo, onboarding runbook & GDPR/DPA architecture checklist"
           ]
         }
       ]
@@ -518,6 +529,12 @@
       "metaDescription": "Self-hosted Coolify PaaS on Oracle Cloud with Terraform and LVM. Fully automated deployment on Ubuntu with Docker and cloud-init.",
       "title": "Coolify on OCI",
       "tagline": "Self-hosted PaaS on Oracle Cloud Infrastructure. Automated deployment with Terraform and LVM."
+    },
+    "aiAgentVm": {
+      "metaTitle": "Private AI Agent VM – Terraform & Ansible Blueprint | thesolution.at",
+      "metaDescription": "Dedicated, hardened European AI Agent VM built with Terraform & Ansible: SSH key-only, auto-patching, LVM storage, multi-user isolation, and BYOK for Antigravity, Claude Code & Codex.",
+      "title": "Private AI Agent VM",
+      "tagline": "Dedicated, hardened AI agent infrastructure via Terraform & Ansible — isolated multi-user workspaces, automated patching, and GDPR-first EU hosting with BYOK."
     },
     "databricks": {
       "metaTitle": "Databricks IaC - Terraform & Asset Bundles",

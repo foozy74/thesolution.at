@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ai-vm-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3c0"/>
+      <stop offset="100%" stop-color="#5b9bd5"/>
+    </linearGradient>
+    <linearGradient id="ai-vm-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3c0" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#5b9bd5" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+  <!-- Sovereign Shield Frame -->
+  <path d="M32 4L54 12.5V30.5C54 44.5 44.6 55.2 32 60C19.4 55.2 10 44.5 10 30.5V12.5L32 4Z" fill="url(#ai-vm-fill)" stroke="url(#ai-vm-grad)" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- VM Compute Chassis -->
+  <rect x="19" y="18" width="26" height="19" rx="3.5" stroke="#e8f1f5" stroke-width="2" fill="#0a0f1a" fill-opacity="0.72"/>
+  <!-- AI Agent Spark / Neural Core -->
+  <path d="M32 21.5L34.1 25.9L38.5 27.5L34.1 29.1L32 33.5L29.9 29.1L25.5 27.5L29.9 25.9L32 21.5Z" fill="url(#ai-vm-grad)"/>
+  <!-- Isolated Node Terminals -->
+  <circle cx="23.5" cy="27.5" r="1.4" fill="#7dd3c0"/>
+  <circle cx="40.5" cy="27.5" r="1.4" fill="#5b9bd5"/>
+  <!-- Hardened Storage / Ansible Bus -->
+  <line x1="32" y1="37" x2="32" y2="42.5" stroke="url(#ai-vm-grad)" stroke-width="2" stroke-linecap="round"/>
+  <rect x="21" y="42.5" width="22" height="6" rx="2.5" stroke="url(#ai-vm-grad)" stroke-width="1.8" fill="#0a0f1a" fill-opacity="0.75"/>
+  <circle cx="25.5" cy="45.5" r="1.2" fill="#7dd3c0"/>
+  <line x1="29.5" y1="45.5" x2="39" y2="45.5" stroke="#8899a6" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

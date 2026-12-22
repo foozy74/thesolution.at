@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { Link } from "@/i18n/routing";
-import { Shield, Rocket, Zap, Lock, Eye, ArrowLeftRight } from "lucide-react";
+import { Shield, Rocket, Zap, Lock, Eye, ArrowLeftRight, Cpu } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { AiVmPictogram } from "@/components/AiVmPictogram";
 
 const enterpriseSolutions = [
+  { id: "ai-agent-vm", key: "aiAgentVm", icon: Cpu, useAiPictogram: true, path: "/tools/solution/ai-agent-vm", tags: ["AI Agents", "Terraform", "Ansible", "EU / DSGVO"] },
   { id: "cloudshift", key: "cloudshift", icon: ArrowLeftRight, path: "/tools/product/cloudshift", tags: ["VMware Exit", "Proxmox", "OLVM", "Hyper-V"] },
   { id: "openclaw-iac", key: "openclaw", icon: Shield, path: "/tools/solution/openclaw-iac", tags: ["IaC", "Terraform", "OCI", "Security"] },
   { id: "coolify-iac", key: "coolify", icon: Rocket, path: "/tools/solution/coolify-iac", tags: ["IaC", "Coolify", "OCI", "Docker"] },
@@ -46,7 +48,11 @@ export default function SolutionLandingPage() {
         <div className="absolute inset-0 transition-all duration-300" style={{ background: isHovered ? "linear-gradient(135deg, rgba(91, 155, 213, 0.12) 0%, rgba(125, 211, 192, 0.12) 100%)" : "transparent" }} />
 
         <div className="relative z-10" style={{ marginBottom: "1.25rem", transform: isHovered ? "scale(1.1) rotate(3deg)" : "scale(1) rotate(0deg)", transition: "all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)" }}>
-          <IconComponent size={44} strokeWidth={1.5} style={{ color: isHovered ? "var(--accent-teal)" : "var(--accent-blue)", transition: "color 0.3s ease" }} />
+          {"useAiPictogram" in sol && sol.useAiPictogram ? (
+            <AiVmPictogram size={48} />
+          ) : (
+            <IconComponent size={44} strokeWidth={1.5} style={{ color: isHovered ? "var(--accent-teal)" : "var(--accent-blue)", transition: "color 0.3s ease" }} />
+          )}
         </div>
 
         <h2

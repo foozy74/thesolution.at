@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/routing";
 import { LocaleSwitcher } from "./LocaleSwitcher";
@@ -9,14 +9,36 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const t = useTranslations("nav");
+  const navRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
 
+  // Close the mobile menu on Escape (focus back to the toggle) or on a tap outside the navbar
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setIsOpen(false);
+      toggleRef.current?.focus();
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setIsOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [isOpen]);
+
   return (
     <nav
-      className="glass"
+      ref={navRef}
+      className="glass main-nav"
       style={{
         position: "fixed",
         top: "1rem",
@@ -73,12 +95,10 @@ export function Navbar() {
       </Link>
 
       <button
-        onClick={(e) => {
-          e.stopPropagation();
-          setIsOpen(!isOpen);
-        }}
+        ref={toggleRef}
+        onClick={() => setIsOpen((open) => !open)}
         style={{
-          padding: "0.5rem",
+          padding: "0.625rem",
           background: "transparent",
           border: "none",
           color: "white",
@@ -89,12 +109,14 @@ export function Navbar() {
         }}
         onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.1)")}
         onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
-        aria-label={t("openMenu")}
+        aria-label={isOpen ? t("closeMenu") : t("openMenu")}
         aria-expanded={isOpen}
+        aria-controls="mobile-menu"
         type="button"
         className="mobile-toggle"
       >
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        {/* explicit size: Tailwind utilities are not compiled in this build */}
+        <svg width={24} height={24} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           {isOpen ? (
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           ) : (
@@ -130,6 +152,7 @@ export function Navbar() {
       </div>
 
       <div
+        id="mobile-menu"
         style={{
           position: "absolute",
           top: "100%",
@@ -169,6 +192,9 @@ export function Navbar() {
       </div>
 
       <style>{`
+        @media (max-width: 639px) {
+          .main-nav { padding: 0.625rem 1rem !important; }
+        }
         @media (max-width: 1023px) {
           .mobile-toggle { display: block !important; }
           .desktop-menu { display: none !important; }

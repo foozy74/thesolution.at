@@ -13,6 +13,7 @@ import {
 
 import { FormulaBackground } from "@/components/FormulaBackground";
 import { ServicesMotionGraphics } from "@/components/ServicesMotionGraphics";
+import { AiVmPictogram } from "@/components/AiVmPictogram";
 import { formatBlogDate, getAllBlogPosts, type BlogLocale } from "@/lib/blog";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -87,7 +88,8 @@ export default async function HomePage({ params }: Props) {
     {
       key: "privateAi",
       icon: Cpu,
-      href: "/blog/vcf-9-evolution-der-virtuellen-maschine-ki-kubernetes",
+      useAiPictogram: true,
+      href: "/tools/solution/ai-agent-vm",
       title: t("services.privateAi.title"),
       items: t.raw("services.privateAi.items") as string[],
     },
@@ -319,7 +321,11 @@ export default async function HomePage({ params }: Props) {
                 }}
               >
                 <div style={{ marginBottom: "1.25rem", color: "var(--accent-teal)" }} aria-hidden="true">
-                  <Icon size={40} strokeWidth={1.5} />
+                  {"useAiPictogram" in svc && svc.useAiPictogram ? (
+                    <AiVmPictogram size={42} />
+                  ) : (
+                    <Icon size={40} strokeWidth={1.5} />
+                  )}
                 </div>
                 <h3 style={{ fontSize: "1.3rem", marginBottom: "1rem", color: "var(--text-primary)" }}>
                   {svc.title}
@@ -384,8 +390,8 @@ export default async function HomePage({ params }: Props) {
           </p>
         </div>
 
-        <div className="grid grid-3">
-          {packages.map((pkg) => (
+        <div className="grid grid-2">
+          {packages.map((pkg, idx) => (
             <article
               key={pkg.title}
               className="glass card-interactive"
@@ -396,21 +402,22 @@ export default async function HomePage({ params }: Props) {
                 border: "1px solid rgba(125, 211, 192, 0.22)",
               }}
             >
-              <span
-                style={{
-                  alignSelf: "flex-start",
-                  padding: "0.25rem 0.65rem",
-                  borderRadius: "6px",
-                  background: "rgba(91, 155, 213, 0.14)",
-                  border: "1px solid rgba(91, 155, 213, 0.3)",
-                  color: "var(--accent-blue)",
-                  fontSize: "0.78rem",
-                  fontWeight: 700,
-                  marginBottom: "1rem",
-                }}
-              >
-                {pkg.tag}
-              </span>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", marginBottom: "1rem" }}>
+                <span
+                  style={{
+                    padding: "0.25rem 0.65rem",
+                    borderRadius: "6px",
+                    background: "rgba(91, 155, 213, 0.14)",
+                    border: "1px solid rgba(91, 155, 213, 0.3)",
+                    color: "var(--accent-blue)",
+                    fontSize: "0.78rem",
+                    fontWeight: 700,
+                  }}
+                >
+                  {pkg.tag}
+                </span>
+                {idx === packages.length - 1 && <AiVmPictogram size={34} />}
+              </div>
               <h3 style={{ fontSize: "1.3rem", lineHeight: 1.3, marginBottom: "0.6rem" }}>{pkg.title}</h3>
               <p style={{ color: "var(--accent-teal)", fontSize: "0.88rem", fontWeight: 600, marginBottom: "1.25rem" }}>
                 {pkg.audience}
