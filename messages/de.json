@@ -483,7 +483,7 @@
     "solutionsLabHeading": "Weitere Tools & Sicherheits-Checklisten",
     "explore": "Lösung ansehen",
     "productsMetaTitle": "EU Product Lab – thesolution.at | Live-Produkte & SaaS",
-    "productsMetaDescription": "SaaS-, KI- & Clean-Tech-Produkte aus Europa: PflegschaftsKonto.at, openGym, Energiezelle Hertha-Firnberg, Analyse Stock Agent und Prediction Engine — DSGVO-konform in der EU gehostet.",
+    "productsMetaDescription": "SaaS-, IoT-, KI- & Clean-Tech-Produkte aus Europa: PflegschaftsKonto.at, WLAN-Sturzmelder, openGym, Energiezelle Hertha-Firnberg, Analyse Stock Agent und Prediction Engine — DSGVO-konform in der EU gehostet.",
     "productsTitle": "EU Product Lab",
     "productsTitlePrefix": "EU ",
     "productsTitleHighlight": "Product Lab",
@@ -493,6 +493,10 @@
     "pflegschaftskonto": {
       "name": "PflegschaftsKonto.at",
       "description": "Digitale Unterstützung für Erwachsenenvertreter:innen in Österreich: Belege per EU-OCR erfassen, Barauslagen trennen, Bank-CSV importieren und druckfertige Pflegschaftsrechnung fürs Bezirksgericht erstellen."
+    },
+    "sturzmelder": {
+      "name": "WLAN-Sturzmelder",
+      "description": "Eigenständige WLAN-Sturzerkennung ohne Fremd-Cloud: kompaktes M5StickS3-Wearable und 60-GHz-Radar-Raummodul mit 1-Klick-Installation im Browser, 45-Sekunden-Entwarnung, Begleit-App und Home-Assistant-Anbindung."
     },
     "opengym": {
       "name": "openGym",

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="WLAN-Sturzmelder">
+  <rect width="64" height="64" rx="14" fill="#12372E"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#2c5e50" stroke-width="1.5"/>
+  <!-- 60-GHz radar / Wi-Fi waves -->
+  <path d="M18 22a20 20 0 0 1 28 0" fill="none" stroke="#7dd3c0" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <path d="M23 27a13 13 0 0 1 18 0" fill="none" stroke="#7dd3c0" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+  <!-- Compact wearable sensor housing (M5StickS3-inspired) -->
+  <rect x="22" y="31" width="20" height="22" rx="5" fill="#F7F4ED"/>
+  <!-- Front SOS / cancel button -->
+  <circle cx="32" cy="43" r="5.5" fill="#B35432"/>
+  <circle cx="32" cy="43" r="2" fill="#F7F4ED"/>
+  <!-- Status indicator bar -->
+  <rect x="27" y="34" width="10" height="2.2" rx="1.1" fill="#12372E" opacity="0.75"/>
+</svg>

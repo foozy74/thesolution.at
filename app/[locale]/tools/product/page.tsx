@@ -6,6 +6,7 @@ import { ExternalLink } from "lucide-react";
 
 const products = [
   { id: "pflegschaftskonto", logo: "/logos/pflegschaftskonto.svg", path: "https://pflegschaftskonto.at/", tags: ["LegalTech", "EU-OCR", "Österreich"], available: true },
+  { id: "sturzmelder", logo: "/logos/sturzmelder.svg", path: "https://sturzmelder.pflegschaftskonto.at/", tags: ["CareTech", "IoT / ESP32", "60-GHz-Radar"], available: true },
   { id: "opengym", logo: "/logos/opengym.svg", path: "https://gym.thesolution.at/", tags: ["Fitness", "Self-Hosted", "Passkey"], available: true },
   { id: "herthafirnbergEnergie", logo: "/logos/herthafirnberg-energie.svg", path: "https://herthafirnberg-energie.group/", tags: ["CleanTech", "Live-Telemetrie", "EAG / ElWOG"], available: true },
   { id: "analyseStock", logo: "/logos/analyse-stock.svg", path: "https://agent-eu.thesolution.at/", tags: ["AI", "Finance", "Analysis"], available: true },

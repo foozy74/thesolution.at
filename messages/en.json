@@ -483,7 +483,7 @@
     "solutionsLabHeading": "Additional Utilities & Security Guides",
     "explore": "Explore Solution",
     "productsMetaTitle": "EU Product Lab – thesolution.at | Live SaaS & CleanTech Products",
-    "productsMetaDescription": "European SaaS, AI & CleanTech products: PflegschaftsKonto.at, openGym, Hertha-Firnberg Energy Cell, Analyse Stock Agent, and Prediction Engine — GDPR-first EU hosting.",
+    "productsMetaDescription": "European SaaS, IoT, AI & CleanTech products: PflegschaftsKonto.at, Wi-Fi Fall Detector, openGym, Hertha-Firnberg Energy Cell, Analyse Stock Agent, and Prediction Engine — GDPR-first EU hosting.",
     "productsTitle": "EU Product Lab",
     "productsTitlePrefix": "EU ",
     "productsTitleHighlight": "Product Lab",
@@ -493,6 +493,10 @@
     "pflegschaftskonto": {
       "name": "PflegschaftsKonto.at",
       "description": "Digital ledger for Austrian adult legal representatives: scan receipts with EU OCR, separate out-of-pocket expenses, import Austrian bank CSVs, and export court-ready PDF reports."
+    },
+    "sturzmelder": {
+      "name": "Wi-Fi Fall Detector",
+      "description": "Standalone Wi-Fi fall detection without third-party clouds: compact M5StickS3 wearable and 60 GHz radar room sensor with 1-click browser setup, 45-second false-alarm cancel, companion app, and Home Assistant integration."
     },
     "opengym": {
       "name": "openGym",
