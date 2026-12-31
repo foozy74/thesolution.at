@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="3D-Druck-Service">
+  <rect width="64" height="64" rx="14" fill="#0d1b2a"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#2c5e6b" stroke-width="1.5"/>
+  <!-- Extruder nozzle at top -->
+  <path d="M27 10h10v6l-5 5-5-5v-6z" fill="#5b9bd5" opacity="0.9"/>
+  <line x1="32" y1="21" x2="32" y2="25" stroke="#7dd3c0" stroke-width="2" stroke-linecap="round"/>
+  <!-- Isometric 3D printed cube -->
+  <path d="M32 25L49 34V49L32 57L15 49V34L32 25Z" fill="#13293d" stroke="#7dd3c0" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M32 42L49 34M32 42L15 34M32 42V57" stroke="#5b9bd5" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Subtle FDM layer lines -->
+  <path d="M20 42l12 6 12-6" fill="none" stroke="#7dd3c0" stroke-width="1.2" opacity="0.5"/>
+</svg>

@@ -27,6 +27,12 @@ interface PackageItem {
 
 const liveProducts = [
   {
+    id: "print3d",
+    logo: "/logos/print3d.svg",
+    href: "https://3d.thesolution.at/",
+    badge: "3D-Druck · Wien",
+  },
+  {
     id: "pflegschaftskonto",
     logo: "/logos/pflegschaftskonto.svg",
     href: "https://pflegschaftskonto.at/",

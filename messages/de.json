@@ -12,6 +12,7 @@
     "motion": "Motion Graphics",
     "solution": "Lösungen",
     "products": "Produkte",
+    "print3d": "3D-Druck",
     "blog": "Blog",
     "team": "Team",
     "contact": "Erstgespräch",
@@ -483,13 +484,17 @@
     "solutionsLabHeading": "Weitere Tools & Sicherheits-Checklisten",
     "explore": "Lösung ansehen",
     "productsMetaTitle": "EU Product Lab – thesolution.at | Live-Produkte & SaaS",
-    "productsMetaDescription": "SaaS-, IoT-, KI- & Clean-Tech-Produkte aus Europa: PflegschaftsKonto.at, WLAN-Sturzmelder, openGym, Energiezelle Hertha-Firnberg, Analyse Stock Agent und Prediction Engine — DSGVO-konform in der EU gehostet.",
+    "productsMetaDescription": "SaaS-, IoT-, KI-, 3D-Druck- & Clean-Tech-Produkte aus Europa: 3D-Druck-Service (Bambu Lab), PflegschaftsKonto.at, WLAN-Sturzmelder, openGym, Energiezelle Hertha-Firnberg, Analyse Stock Agent und Prediction Engine — DSGVO-konform in der EU gehostet.",
     "productsTitle": "EU Product Lab",
     "productsTitlePrefix": "EU ",
     "productsTitleHighlight": "Product Lab",
     "productsSubtitle": "Eigene produktive EU-Plattformen, auf denen wir DSGVO-Architektur, Security-Hardening und KI-Engineering unter Realbedingungen erproben und betreiben.",
     "productsCta": "Produkt öffnen",
     "comingSoon": "In Vorbereitung",
+    "print3d": {
+      "name": "3D-Druck-Service (Bambu Lab)",
+      "description": "Automatischer On-Demand-3D-Druck aus Wien: STL/3MF/OBJ hochladen, interaktive 3D-Vorschau, OrcaSlicer-Kalkulation, Live-Materialbestand & Warteschlange, Bestätigung vor Druckstart sowie Abholung (1100 Wien) oder optionaler Paket-Service."
+    },
     "pflegschaftskonto": {
       "name": "PflegschaftsKonto.at",
       "description": "Digitale Unterstützung für Erwachsenenvertreter:innen in Österreich: Belege per EU-OCR erfassen, Barauslagen trennen, Bank-CSV importieren und druckfertige Pflegschaftsrechnung fürs Bezirksgericht erstellen."

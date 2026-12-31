@@ -12,6 +12,7 @@
     "motion": "Motion Graphics",
     "solution": "Solutions",
     "products": "Products",
+    "print3d": "3D Print",
     "blog": "Blog",
     "team": "Team",
     "contact": "Contact",
@@ -483,13 +484,17 @@
     "solutionsLabHeading": "Additional Utilities & Security Guides",
     "explore": "Explore Solution",
     "productsMetaTitle": "EU Product Lab – thesolution.at | Live SaaS & CleanTech Products",
-    "productsMetaDescription": "European SaaS, IoT, AI & CleanTech products: PflegschaftsKonto.at, Wi-Fi Fall Detector, openGym, Hertha-Firnberg Energy Cell, Analyse Stock Agent, and Prediction Engine — GDPR-first EU hosting.",
+    "productsMetaDescription": "European SaaS, IoT, AI, 3D printing & CleanTech products: 3D Printing Service (Bambu Lab), PflegschaftsKonto.at, Wi-Fi Fall Detector, openGym, Hertha-Firnberg Energy Cell, Analyse Stock Agent, and Prediction Engine — GDPR-first EU hosting.",
     "productsTitle": "EU Product Lab",
     "productsTitlePrefix": "EU ",
     "productsTitleHighlight": "Product Lab",
     "productsSubtitle": "Our own live European platforms where we validate GDPR architecture, security hardening, and production AI engineering under real-world conditions.",
     "productsCta": "Open Product",
     "comingSoon": "Coming Soon",
+    "print3d": {
+      "name": "3D Printing Service (Bambu Lab)",
+      "description": "Automated on-demand 3D printing from Vienna: upload STL/3MF/OBJ with interactive 3D preview, OrcaSlicer calculation, live filament inventory & queue, approval before printing, plus Vienna pickup or optional parcel delivery."
+    },
     "pflegschaftskonto": {
       "name": "PflegschaftsKonto.at",
       "description": "Digital ledger for Austrian adult legal representatives: scan receipts with EU OCR, separate out-of-pocket expenses, import Austrian bank CSVs, and export court-ready PDF reports."

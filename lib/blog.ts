@@ -59,6 +59,183 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "bambu-lab-3d-druck-service-wien-3d-thesolution-at",
+    date: "2026-12-31",
+    tags: [
+      "3D-Druck",
+      "Bambu Lab",
+      "OrcaSlicer",
+      "Automatisierung",
+      "Coolify",
+      "PostgreSQL 18",
+      "Wien",
+    ],
+    ctaHref: "https://3d.thesolution.at",
+    ctaExternal: true,
+    de: {
+      title:
+        "Neu bei thesolution.at: Automatisierter Bambu-Lab 3D-Druck-Service unter 3d.thesolution.at",
+      category: "Product Lab & Automatisierung",
+      summary:
+        "Ab sofort bieten wir unter 3d.thesolution.at einen eigenen On-Demand-3D-Druck-Service aus Wien an: 3D-Modell (.stl, .3mf, .obj) hochladen, live in 3D prüfen, automatisch kalkulieren, Bestätigung & Warteschlange transparent verfolgen — inklusive Live-Filamentbestand, automatischer Materialbeschaffung und optionalem Paket-Service.",
+      highlights: [
+        "Interaktiver 3D-Konfigurator: Upload von .stl, .3mf und .obj mit Three.js-Vorschau im 256×256×256-mm Bambu-Lab-Bauraum und sofortiger Richtpreis-Berechnung",
+        "Vollautomatisch mit Sicherheits-Gate: Headless OrcaSlicer-Worker berechnet exakte Gramm & Druckzeit; jeder Auftrag wird vor Druckstart kurz geprüft und verbindlich bestätigt",
+        "Live-Materialbestand & automatische Beschaffung: Echtzeit-Verfügbarkeit für Bambu PLA, PETG HF, ASA und TPU — fehlt Filament, wird automatisch eine Nachbestellung ausgelöst und der Auftrag bei Wareneingang in die Queue geschoben",
+        "Flexibel bei Übergabe & Versand: Kostenlose Selbstabholung in 1100 Wien oder optionaler Paket-Service (AT & EU) mit automatischer Paketgrößen-Berechnung (S/M/L) und Tracking",
+      ],
+      sections: [
+        {
+          heading: "1. Warum wir einen eigenen 3D-Druck-Service gestartet haben",
+          paragraphs: [
+            "Bei unseren eigenen Hardware- und IoT-Projekten — etwa Gehäusen für den WLAN-Sturzmelder, Halterungen für Sensorik oder Prototypen im Labor — sind schnelle, reproduzierbare 3D-Drucke längst Teil unseres Alltags. Gleichzeitig kennen viele Entwickler:innen, Maker und kleine Betriebe das Problem klassischer Druckdienstleister: intransparente Preise, wochenlange Lieferzeiten oder umständliches Hin-und-Her per E-Mail.",
+            "Mit 3d.thesolution.at bringen wir unseren eigenen Bambu-Lab-Druckservice direkt online — so weit wie möglich automatisiert, aber bewusst mit einer menschlichen Qualitäts- und Machbarkeitsprüfung vor dem Druckstart. So vermeiden wir fehlerhafte Meshes, unmögliche Überhänge oder falsche Materialwahl, bevor das erste Gramm Filament verdruckt wird.",
+          ],
+        },
+        {
+          heading: "2. So funktioniert der Ablauf für Kund:innen",
+          paragraphs: [
+            "Von der 3D-Datei bis zum fertigen Bauteil läuft der gesamte Prozess über einen klaren, nachvollziehbaren Workflow — ohne Registrierungszwang:",
+          ],
+          bullets: [
+            "1. Datei hochladen & live prüfen: .stl-, .3mf- oder .obj-Datei (bis 50 MB) per Drag & Drop hochladen. Die integrierte Three.js-Ansicht zeigt das Bauteil direkt auf dem virtuellen Bambu-Lab-Druckbett (256 × 256 × 256 mm) in der gewählten Filamentfarbe und prüft sofort, ob die Maße in den Bauraum passen.",
+            "2. Material, Qualität & Stückzahl wählen: Schichthöhe (0,12 / 0,20 / 0,28 mm), Infill, Stützstrukturen und Stückzahl (inkl. automatischem Mengenrabatt ab 5 bzw. 10 Stück) konfigurieren. Der Konfigurator zeigt live den aktuellen Lagerbestand jedes Filaments.",
+            "3. Abholung oder optionaler Paket-Service: Kostenlose Selbstabholung in 1100 Wien nach Terminvereinbarung — oder versicherter Paketversand nach Österreich und in die EU, wobei die Paketklasse (S, M oder L) automatisch aus den 3D-Maßen inkl. Polsterpuffer und Gewicht berechnet wird.",
+            "4. Automatische OrcaSlicer-Analyse & Bestätigung: Nach dem Absenden reiht das System automatisch einen Slicing-Job mit echten Bambu-Lab-Profilen ein, prüft Gewicht und Druckzeit exakt nach und sendet dir nach kurzer Freigabe die verbindliche Auftragsbestätigung.",
+            "5. Transparente Warteschlange per Status-Link: Über deinen persönlichen Tracking-Link (/auftrag/...) siehst du jederzeit deinen aktuellen Status, deine Position in der Druck-Warteschlange, den Materialstatus und später die Paket-Sendungsnummer.",
+          ],
+        },
+        {
+          heading: "3. Live-Materialbestand & automatische Beschaffung",
+          paragraphs: [
+            "Ein häufiger Engpass bei kleineren 3D-Druck-Services ist die Materialverfügbarkeit. Deshalb verwaltet 3d.thesolution.at den Filamentbestand grammscharf inklusive Reservierungen für bereits bestätigte Aufträge in der Warteschlange.",
+            "Ist das gewünschte Material (z. B. Bambu PLA Matte, PETG HF, UV-beständiges ASA oder flexibles TPU 95A) ausreichend lagernd, wird die benötigte Menge bei Freigabe sofort reserviert. Reicht der Bestand nicht aus, zeigt der Konfigurator bereits vorab die Beschaffungszeit an — bei Bestätigung landet der Bedarf automatisch auf unserer Einkaufsliste. Sobald die neue Spule eingebucht wird, rücken wartende Aufträge automatisch in die aktive Druck-Warteschlange nach und Kund:innen werden per E-Mail informiert.",
+          ],
+        },
+        {
+          heading: "4. Ein Blick unter die Haube: Ressourcenschonende EU-Architektur",
+          paragraphs: [
+            "Wie alle unsere Plattformen im EU Product Lab läuft auch 3d.thesolution.at vollständig DSGVO-konform auf unserer eigenen europäischen VPS-Infrastruktur — klar isoliert von sensiblen LegalTech- und CareTech-Systemen. Besonders beim Headless-Slicing unbekannter 3D-Dateien ist strikte Ressourcenkontrolle entscheidend:",
+          ],
+          table: {
+            headers: ["Komponente", "Technologie & Betrieb", "Zweck & Sicherheitsgrenze"],
+            rows: [
+              [
+                "Web-App & 3D-Preview",
+                "Next.js 15 Standalone · Three.js · Tailwind 4",
+                "Konfigurator, Live-Statusseite & Admin-Steuerung (512 MiB RAM-Limit, non-root)",
+              ],
+              [
+                "Datenbank & Queue",
+                "Coolify-Managed PostgreSQL 18 (intern)",
+                "Aufträge, Materialbestand, Beschaffung & Job-Queue ohne extra Redis-Overhead",
+              ],
+              [
+                "Headless Slicer-Worker",
+                "OrcaSlicer CLI (x86_64) · Bambu-Profile",
+                "Strikt 1 Job gleichzeitig (FOR UPDATE SKIP LOCKED + LISTEN/NOTIFY), 90s Timeout, Read-Only Upload-Volume",
+              ],
+              [
+                "CI/CD-Pipeline",
+                "GitHub Actions → GHCR → Coolify Webhook",
+                "Images werden komplett auf GitHub-Runnern gebaut — null Build-Last am Produktions-VPS",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "5. Rechtliche Klarheit & Start",
+          paragraphs: [
+            "Alle Preise werden vor dem Absenden transparent nach Rüstpauschale, Material, Maschinenzeit und optionalem Paket-Service aufgeschlüsselt. Da es sich um individuelle Maßanfertigungen nach Kundendatei handelt, weisen wir bereits im Bestellprozess klar auf den Ausschluss des 14-tägigen Widerrufsrechts gemäß § 18 Abs. 1 Z 3 FAGG sowie auf Urheberrechts- und Materialhinweise hin.",
+            "Du hast ein 3D-Modell für ein Ersatzteil, Gehäuse oder einen Prototyp? Probier den neuen Konfigurator direkt unter 3d.thesolution.at aus!",
+          ],
+        },
+      ],
+      ctaLabel: "3D-Druck-Konfigurator öffnen",
+    },
+    en: {
+      title:
+        "New at thesolution.at: Automated Bambu Lab 3D Printing Service at 3d.thesolution.at",
+      category: "Product Lab & Automation",
+      summary:
+        "We have launched our own on-demand 3D printing service from Vienna at 3d.thesolution.at: upload your 3D model (.stl, .3mf, .obj), inspect it in an interactive 3D preview, get instant pricing, follow a transparent approval & print queue — complete with live filament inventory, automated procurement, and optional parcel shipping.",
+      highlights: [
+        "Interactive 3D configurator: drag-and-drop .stl, .3mf, and .obj files with a Three.js preview inside the 256×256×256 mm Bambu Lab build volume and instant estimate",
+        "Automated with a human confirmation gate: a headless OrcaSlicer worker computes exact filament weight and print duration, while every order receives a quick review and binding confirmation before printing",
+        "Live filament stock & auto-procurement: real-time availability for Bambu PLA, PETG HF, ASA, and TPU — if stock is low, a restock item is created automatically and waiting orders enter the queue once material arrives",
+        "Flexible handover: free local pickup in 1100 Vienna or optional tracked parcel shipping (Austria & EU) with automatic S/M/L box sizing",
+      ],
+      sections: [
+        {
+          heading: "1. Why We Built Our Own 3D Printing Service",
+          paragraphs: [
+            "Across our own hardware and IoT projects — such as enclosures for our Wi-Fi fall detector, custom sensor mounts, and lab prototypes — fast, repeatable 3D printing has become part of daily engineering. Yet many makers, engineers, and small businesses struggle with traditional print bureaus: opaque quotes, slow turnaround, and endless email back-and-forth.",
+            "With 3d.thesolution.at, we are opening our Bambu Lab printing workflow directly online — automated end-to-end where it helps, while intentionally keeping a fast human confirmation step before printing starts so broken meshes, impossible overhangs, or mismatched materials are caught upfront.",
+          ],
+        },
+        {
+          heading: "2. How Ordering Works",
+          paragraphs: [
+            "From 3D file upload to finished part, the entire workflow is transparent and requires no account registration:",
+          ],
+          bullets: [
+            "1. Upload & live 3D inspection: drop any .stl, .3mf, or .obj file (up to 50 MB). The built-in Three.js viewer renders your part directly on the 256 × 256 × 256 mm Bambu Lab build plate in your chosen filament color and checks fit instantly.",
+            "2. Configure material, quality & quantity: choose layer height (0.12 / 0.20 / 0.28 mm), infill, supports, and quantity (with automatic volume discounts at 5+ and 10+ parts) alongside real-time filament availability.",
+            "3. Pickup or optional parcel service: free pickup in 1100 Vienna by appointment, or tracked parcel shipping across Austria and the EU with automatic S/M/L sizing based on padded 3D dimensions and weight.",
+            "4. Headless OrcaSlicer check & confirmation: once submitted, our worker slices the model with Bambu Lab profiles for exact gram and time numbers; after our quick review you receive your binding confirmation.",
+            "5. Transparent queue tracking: your personal tracking link (/auftrag/...) shows live order status, print queue position, material status, and parcel tracking details.",
+          ],
+        },
+        {
+          heading: "3. Live Filament Inventory & Automatic Restocking",
+          paragraphs: [
+            "To prevent unexpected delays, 3d.thesolution.at tracks every filament spool down to the gram — separating physical stock from grams already reserved for confirmed orders in the queue.",
+            "When enough material is available, grams are reserved automatically upon approval. When a color or engineering filament needs restocking, the configurator displays the lead time upfront and automatically creates a purchasing entry upon confirmation. As soon as new spools are checked in, waiting orders are promoted to the print queue and customers are notified automatically.",
+          ],
+        },
+        {
+          heading: "4. Under the Hood: Lean, Hardened EU Architecture",
+          paragraphs: [
+            "Just like every platform in our EU Product Lab, 3d.thesolution.at runs GDPR-first on our own European VPS infrastructure — isolated from critical LegalTech and CareTech workloads, with strict resource caps on untrusted 3D file slicing:",
+          ],
+          table: {
+            headers: ["Component", "Stack & Runtime", "Purpose & Isolation"],
+            rows: [
+              [
+                "Web App & 3D Preview",
+                "Next.js 15 Standalone · Three.js · Tailwind 4",
+                "Configurator, live status page & admin console (512 MiB RAM limit, non-root)",
+              ],
+              [
+                "Database & Queue",
+                "Coolify-Managed PostgreSQL 18 (internal)",
+                "Orders, filament inventory, procurement & job queue without extra Redis overhead",
+              ],
+              [
+                "Headless Slicer Worker",
+                "OrcaSlicer CLI (x86_64) · Bambu profiles",
+                "Strict 1-job concurrency (FOR UPDATE SKIP LOCKED + LISTEN/NOTIFY), 90s timeout, read-only upload mount",
+              ],
+              [
+                "CI/CD Pipeline",
+                "GitHub Actions → GHCR → Coolify Webhook",
+                "Images are built on GitHub runners — zero build load on the production VPS",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "5. Ready to Try",
+          paragraphs: [
+            "Every quote transparently breaks down setup fee, filament cost, machine time, volume discount, and optional shipping — including clear Austrian/EU custom-manufacturing notices (§ 18 FAGG) and copyright confirmation.",
+            "Have a replacement part, enclosure, or prototype ready to print? Try the new configurator directly at 3d.thesolution.at.",
+          ],
+        },
+      ],
+      ctaLabel: "Open 3D Print Configurator",
+    },
+  },
+  {
     slug: "vsphere-express-vs-vvf-vs-vcf-vmware-betriebsmodelle",
     date: "2026-12-21",
     tags: [

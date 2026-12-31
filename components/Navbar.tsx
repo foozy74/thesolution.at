@@ -137,6 +137,22 @@ export function Navbar() {
             <NavLink href="/tools/product" pathname={pathname}>{t("products")}</NavLink>
           </li>
           <li>
+            <a
+              href="https://3d.thesolution.at/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: "var(--accent-teal)",
+                textDecoration: "none",
+                fontWeight: 600,
+                fontSize: "0.9rem",
+                transition: "all 0.3s ease",
+              }}
+            >
+              {t("print3d")}
+            </a>
+          </li>
+          <li>
             <NavLink href="/blog" pathname={pathname}>{t("blog")}</NavLink>
           </li>
           <li>
@@ -175,6 +191,22 @@ export function Navbar() {
           </li>
           <li>
             <NavLink href="/tools/product" pathname={pathname} mobile onNavigate={() => setIsOpen(false)}>{t("products")}</NavLink>
+          </li>
+          <li>
+            <a
+              href="https://3d.thesolution.at/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
+              style={{
+                color: "var(--accent-teal)",
+                textDecoration: "none",
+                fontWeight: 600,
+                fontSize: "1.125rem",
+              }}
+            >
+              {t("print3d")}
+            </a>
           </li>
           <li>
             <NavLink href="/blog" pathname={pathname} mobile onNavigate={() => setIsOpen(false)}>{t("blog")}</NavLink>
