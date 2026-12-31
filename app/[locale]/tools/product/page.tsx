@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { ExternalLink } from "lucide-react";
 
 const products = [
-  { id: "print3d", logo: "/logos/print3d.svg", path: "https://3d.thesolution.at/", tags: ["3D-Druck", "Bambu Lab", "OrcaSlicer", "Wien"], available: true },
+  { id: "print3d", logo: "/logos/print3d.svg", path: "https://3d.thesolution.at/", tags: ["3D-Druck", "FDM", "On-Demand", "Wien"], available: true },
   { id: "pflegschaftskonto", logo: "/logos/pflegschaftskonto.svg", path: "https://pflegschaftskonto.at/", tags: ["LegalTech", "EU-OCR", "Österreich"], available: true },
   { id: "sturzmelder", logo: "/logos/sturzmelder.svg", path: "https://sturzmelder.pflegschaftskonto.at/", tags: ["CareTech", "IoT / ESP32", "60-GHz-Radar"], available: true },
   { id: "opengym", logo: "/logos/opengym.svg", path: "https://gym.thesolution.at/", tags: ["Fitness", "Self-Hosted", "Passkey"], available: true },

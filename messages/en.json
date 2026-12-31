@@ -12,7 +12,6 @@
     "motion": "Motion Graphics",
     "solution": "Solutions",
     "products": "Products",
-    "print3d": "3D Print",
     "blog": "Blog",
     "team": "Team",
     "contact": "Contact",
@@ -484,7 +483,7 @@
     "solutionsLabHeading": "Additional Utilities & Security Guides",
     "explore": "Explore Solution",
     "productsMetaTitle": "EU Product Lab – thesolution.at | Live SaaS & CleanTech Products",
-    "productsMetaDescription": "European SaaS, IoT, AI, 3D printing & CleanTech products: 3D Printing Service (Bambu Lab), PflegschaftsKonto.at, Wi-Fi Fall Detector, openGym, Hertha-Firnberg Energy Cell, Analyse Stock Agent, and Prediction Engine — GDPR-first EU hosting.",
+    "productsMetaDescription": "European SaaS, IoT, AI, 3D printing & CleanTech products: 3D Printing Service, PflegschaftsKonto.at, Wi-Fi Fall Detector, openGym, Hertha-Firnberg Energy Cell, Analyse Stock Agent, and Prediction Engine — GDPR-first EU hosting.",
     "productsTitle": "EU Product Lab",
     "productsTitlePrefix": "EU ",
     "productsTitleHighlight": "Product Lab",
@@ -492,8 +491,8 @@
     "productsCta": "Open Product",
     "comingSoon": "Coming Soon",
     "print3d": {
-      "name": "3D Printing Service (Bambu Lab)",
-      "description": "Automated on-demand 3D printing from Vienna: upload STL/3MF/OBJ with interactive 3D preview, OrcaSlicer calculation, live filament inventory & queue, approval before printing, plus Vienna pickup or optional parcel delivery."
+      "name": "3D Printing Service",
+      "description": "Automated on-demand 3D printing from Vienna: upload STL/3MF/OBJ with interactive 3D preview, automated slicer calculation, live filament inventory & queue, approval before printing, plus Vienna pickup or optional parcel delivery."
     },
     "pflegschaftskonto": {
       "name": "PflegschaftsKonto.at",
