@@ -413,7 +413,8 @@
     "address": "Address",
     "email": "Email",
     "hosting": "2. Hosting",
-    "hostingText": "This website is hosted on a server from Oracle Cloud Infrastructure (OCI), managed via Coolify. Server locations are within the European Union (EU). All data is processed and stored exclusively in EU data centers.",
+    "hostingText": "This website is hosted in a data center in Düsseldorf, Germany, on a server of WIIT AG (Joachim-Erwin-Platz 3, 40212 Düsseldorf), which we manage ourselves via Coolify. The server location is therefore within the European Union (EU).",
+    "hostingCdnText": "To protect against attacks and speed up delivery, requests pass through the network of Cloudflare, Inc. (USA). Cloudflare processes technical connection data such as your IP address, and processing outside the EU is possible. Legal basis is Art. 6(1)(f) GDPR (secure and stable operation).",
     "cookies": "3. No Tracking Cookies",
     "cookiesText": "This website does not use marketing or tracking cookies. No personal data is stored on your device.",
     "cookiesImportant": "This website is purely static and therefore does not require cookie consent.",
@@ -449,7 +450,7 @@
     "contact": "9. Contact",
     "contactText": "For data protection inquiries, you can contact us at any time:",
     "update": "10. Update of this Privacy Policy",
-    "updateText": "This privacy policy was last updated on March 10, 2026.",
+    "updateText": "This privacy policy was last updated on January 1, 2027.",
     "backToImpressum": "← To Legal Notice",
     "backHome": "Back to Home"
   },

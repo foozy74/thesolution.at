@@ -74,7 +74,8 @@ export default async function DatenschutzPage({ params }: Props) {
 
       <div className="glass" style={{ padding: "3rem", marginBottom: "2rem" }}>
         <h2 style={{ fontSize: "1.5rem", marginBottom: "1.5rem", color: "var(--accent-teal)" }}>{t("hosting")}</h2>
-        <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>{t("hostingText")}</p>
+        <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: "1rem" }}>{t("hostingText")}</p>
+        <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>{t("hostingCdnText")}</p>
       </div>
 
       <div className="glass" style={{ padding: "3rem", marginBottom: "2rem" }}>
@@ -198,8 +199,8 @@ export default async function DatenschutzPage({ params }: Props) {
         </h2>
         <p style={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>
           {isDe
-            ? "Diese Datenschutzerklärung wurde zuletzt aktualisiert im Dezember 2026."
-            : "This privacy policy was last updated in December 2026."}
+            ? "Diese Datenschutzerklärung wurde zuletzt aktualisiert am 1. Jänner 2027."
+            : "This privacy policy was last updated on January 1, 2027."}
         </p>
       </div>
 

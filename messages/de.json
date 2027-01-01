@@ -413,7 +413,8 @@
     "address": "Adresse",
     "email": "E-Mail",
     "hosting": "2. Hosting",
-    "hostingText": "Diese Website wird auf einem Server von Oracle Cloud Infrastructure (OCI) gehostet, der über Coolify verwaltet wird. Die Serverstandorte befinden sich in der Europäischen Union (EU). Alle Daten werden ausschließlich in EU-Rechenzentren verarbeitet und gespeichert.",
+    "hostingText": "Diese Website wird auf einem Server der WIIT AG (Joachim-Erwin-Platz 3, 40212 Düsseldorf) in einem Rechenzentrum in Düsseldorf, Deutschland, gehostet, den wir selbst über Coolify verwalten. Der Serverstandort liegt damit in der Europäischen Union (EU).",
+    "hostingCdnText": "Zum Schutz vor Angriffen und zur schnelleren Auslieferung läuft der Aufruf über das Netzwerk von Cloudflare, Inc. (USA). Cloudflare verarbeitet dabei technische Verbindungsdaten wie Ihre IP-Adresse, auch eine Verarbeitung außerhalb der EU ist möglich. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler Betrieb).",
     "cookies": "3. Keine Tracking-Cookies",
     "cookiesText": "Diese Website verwendet keine Marketing- oder Tracking-Cookies. Es werden keine personenbezogenen Daten auf Ihrem Endgerät gespeichert.",
     "cookiesImportant": "Diese Website ist rein statisch und benötigt daher keine Cookie-Einwilligung.",
@@ -449,7 +450,7 @@
     "contact": "9. Kontakt",
     "contactText": "Für datenschutzrechtliche Anfragen können Sie uns jederzeit kontaktieren:",
     "update": "10. Aktualisierung dieser Datenschutzerklärung",
-    "updateText": "Diese Datenschutzerklärung wurde zuletzt aktualisiert am 10. März 2026.",
+    "updateText": "Diese Datenschutzerklärung wurde zuletzt aktualisiert am 1. Jänner 2027.",
     "backToImpressum": "← Zum Impressum",
     "backHome": "Zurück zur Startseite"
   },
