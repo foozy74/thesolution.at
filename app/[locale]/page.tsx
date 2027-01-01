@@ -29,7 +29,7 @@ const liveProducts = [
   {
     id: "print3d",
     logo: "/logos/print3d.svg",
-    href: "https://3d.thesolution.at/",
+    href: null, // in preparation: set https://3d.thesolution.at/ on launch
     badge: "3D-Druck · Wien",
   },
   {
@@ -532,13 +532,13 @@ export default async function HomePage({ params }: Props) {
             gap: "1.25rem",
           }}
         >
-          {liveProducts.map((product) => (
-            <a
+          {liveProducts.map((product) => {
+            const Card = product.href ? "a" : "div";
+            return (
+            <Card
               key={product.id}
-              href={product.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass card-interactive"
+              {...(product.href && { href: product.href, target: "_blank", rel: "noopener noreferrer" })}
+              className={product.href ? "glass card-interactive" : "glass"}
               style={{
                 padding: "1.5rem",
                 display: "flex",
@@ -587,7 +587,7 @@ export default async function HomePage({ params }: Props) {
               </p>
               <span
                 style={{
-                  color: "var(--accent-teal)",
+                  color: product.href ? "var(--accent-teal)" : "var(--text-secondary)",
                   fontSize: "0.85rem",
                   fontWeight: 700,
                   display: "inline-flex",
@@ -596,11 +596,12 @@ export default async function HomePage({ params }: Props) {
                   marginTop: "auto",
                 }}
               >
-                <span>{tTools("productsCta")}</span>
-                <ExternalLink size={14} aria-hidden="true" />
+                <span>{tTools(product.href ? "productsCta" : "comingSoon")}</span>
+                {product.href && <ExternalLink size={14} aria-hidden="true" />}
               </span>
-            </a>
-          ))}
+            </Card>
+            );
+          })}
         </div>
       </section>
 

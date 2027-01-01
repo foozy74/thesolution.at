@@ -69,14 +69,12 @@ export const BLOG_POSTS: BlogPost[] = [
       "PostgreSQL 18",
       "Wien",
     ],
-    ctaHref: "https://3d.thesolution.at",
-    ctaExternal: true,
     de: {
       title:
-        "Neu bei thesolution.at: Automatisierter 3D-Druck-Service unter 3d.thesolution.at",
+        "In Vorbereitung: Automatisierter 3D-Druck-Service unter 3d.thesolution.at",
       category: "Product Lab & Automatisierung",
       summary:
-        "Ab sofort bieten wir unter 3d.thesolution.at einen eigenen On-Demand-3D-Druck-Service aus Wien an: 3D-Modell (.stl, .3mf, .obj) hochladen, live in 3D prüfen, automatisch kalkulieren, Bestätigung & Warteschlange transparent verfolgen — inklusive Live-Filamentbestand, automatischer Materialbeschaffung und optionalem Paket-Service.",
+        "Wir bereiten unter 3d.thesolution.at einen eigenen On-Demand-3D-Druck-Service aus Wien vor. Bestellungen sind noch nicht möglich. Geplant ist: 3D-Modell (.stl, .3mf, .obj) hochladen, live in 3D prüfen, automatisch kalkulieren, Bestätigung & Warteschlange transparent verfolgen — inklusive Live-Filamentbestand, automatischer Materialbeschaffung und optionalem Paket-Service.",
       highlights: [
         "Interaktiver 3D-Konfigurator: Upload von .stl, .3mf und .obj mit Three.js-Vorschau im 256×256×256-mm Druck-Bauraum und sofortiger Richtpreis-Berechnung",
         "Vollautomatisch mit Sicherheits-Gate: Ein Headless-Slicer-Worker berechnet exakte Gramm & Druckzeit; jeder Auftrag wird vor Druckstart kurz geprüft und verbindlich bestätigt",
@@ -85,14 +83,14 @@ export const BLOG_POSTS: BlogPost[] = [
       ],
       sections: [
         {
-          heading: "1. Warum wir einen eigenen 3D-Druck-Service gestartet haben",
+          heading: "1. Warum wir einen eigenen 3D-Druck-Service aufbauen",
           paragraphs: [
             "Bei unseren eigenen Hardware- und IoT-Projekten — etwa Gehäusen für den WLAN-Sturzmelder, Halterungen für Sensorik oder Prototypen im Labor — sind schnelle, reproduzierbare 3D-Drucke längst Teil unseres Alltags. Gleichzeitig kennen viele Entwickler:innen, Maker und kleine Betriebe das Problem klassischer Druckdienstleister: intransparente Preise, wochenlange Lieferzeiten oder umständliches Hin-und-Her per E-Mail.",
-            "Mit 3d.thesolution.at bringen wir unseren eigenen 3D-Druck-Service direkt online — so weit wie möglich automatisiert, aber bewusst mit einer menschlichen Qualitäts- und Machbarkeitsprüfung vor dem Druckstart. So vermeiden wir fehlerhafte Meshes, unmögliche Überhänge oder falsche Materialwahl, bevor das erste Gramm Filament verdruckt wird.",
+            "Mit 3d.thesolution.at bereiten wir unseren eigenen 3D-Druck-Service vor — so weit wie möglich automatisiert, aber bewusst mit einer menschlichen Qualitäts- und Machbarkeitsprüfung vor dem Druckstart. So vermeiden wir fehlerhafte Meshes, unmögliche Überhänge oder falsche Materialwahl, bevor das erste Gramm Filament verdruckt wird.",
           ],
         },
         {
-          heading: "2. So funktioniert der Ablauf für Kund:innen",
+          heading: "2. So wird der Ablauf für Kund:innen funktionieren",
           paragraphs: [
             "Von der 3D-Datei bis zum fertigen Bauteil läuft der gesamte Prozess über einen klaren, nachvollziehbaren Workflow — ohne Registrierungszwang:",
           ],
@@ -143,21 +141,20 @@ export const BLOG_POSTS: BlogPost[] = [
           },
         },
         {
-          heading: "5. Rechtliche Klarheit & Start",
+          heading: "5. Rechtliche Klarheit & nächste Schritte",
           paragraphs: [
             "Alle Preise werden vor dem Absenden transparent nach Rüstpauschale, Material, Maschinenzeit und optionalem Paket-Service aufgeschlüsselt. Da es sich um individuelle Maßanfertigungen nach Kundendatei handelt, weisen wir bereits im Bestellprozess klar auf den Ausschluss des 14-tägigen Widerrufsrechts gemäß § 18 Abs. 1 Z 3 FAGG sowie auf Urheberrechts- und Materialhinweise hin.",
-            "Du hast ein 3D-Modell für ein Ersatzteil, Gehäuse oder einen Prototyp? Probier den neuen Konfigurator direkt unter 3d.thesolution.at aus!",
+            "Der Service ist noch in Vorbereitung und nimmt derzeit keine Bestellungen an. Sobald es losgeht, informieren wir hier im Blog.",
           ],
         },
       ],
-      ctaLabel: "3D-Druck-Konfigurator öffnen",
     },
     en: {
       title:
-        "New at thesolution.at: Automated 3D Printing Service at 3d.thesolution.at",
+        "Coming Soon: Automated 3D Printing Service at 3d.thesolution.at",
       category: "Product Lab & Automation",
       summary:
-        "We have launched our own on-demand 3D printing service from Vienna at 3d.thesolution.at: upload your 3D model (.stl, .3mf, .obj), inspect it in an interactive 3D preview, get instant pricing, follow a transparent approval & print queue — complete with live filament inventory, automated procurement, and optional parcel shipping.",
+        "We are preparing our own on-demand 3D printing service from Vienna at 3d.thesolution.at. Orders are not open yet. The plan: upload your 3D model (.stl, .3mf, .obj), inspect it in an interactive 3D preview, get instant pricing, follow a transparent approval & print queue — complete with live filament inventory, automated procurement, and optional parcel shipping.",
       highlights: [
         "Interactive 3D configurator: drag-and-drop .stl, .3mf, and .obj files with a Three.js preview inside the 256×256×256 mm build volume and instant estimate",
         "Automated with a human confirmation gate: a headless slicer worker computes exact filament weight and print duration, while every order receives a quick review and binding confirmation before printing",
@@ -166,14 +163,14 @@ export const BLOG_POSTS: BlogPost[] = [
       ],
       sections: [
         {
-          heading: "1. Why We Built Our Own 3D Printing Service",
+          heading: "1. Why We Are Building Our Own 3D Printing Service",
           paragraphs: [
             "Across our own hardware and IoT projects — such as enclosures for our Wi-Fi fall detector, custom sensor mounts, and lab prototypes — fast, repeatable 3D printing has become part of daily engineering. Yet many makers, engineers, and small businesses struggle with traditional print bureaus: opaque quotes, slow turnaround, and endless email back-and-forth.",
-            "With 3d.thesolution.at, we are opening our 3D printing workflow directly online — automated end-to-end where it helps, while intentionally keeping a fast human confirmation step before printing starts so broken meshes, impossible overhangs, or mismatched materials are caught upfront.",
+            "With 3d.thesolution.at, we are preparing to bring our 3D printing workflow online — automated end-to-end where it helps, while intentionally keeping a fast human confirmation step before printing starts so broken meshes, impossible overhangs, or mismatched materials are caught upfront.",
           ],
         },
         {
-          heading: "2. How Ordering Works",
+          heading: "2. How Ordering Will Work",
           paragraphs: [
             "From 3D file upload to finished part, the entire workflow is transparent and requires no account registration:",
           ],
@@ -224,14 +221,13 @@ export const BLOG_POSTS: BlogPost[] = [
           },
         },
         {
-          heading: "5. Ready to Try",
+          heading: "5. Next Steps",
           paragraphs: [
             "Every quote transparently breaks down setup fee, filament cost, machine time, volume discount, and optional shipping — including clear Austrian/EU custom-manufacturing notices (§ 18 FAGG) and copyright confirmation.",
-            "Have a replacement part, enclosure, or prototype ready to print? Try the new configurator directly at 3d.thesolution.at.",
+            "The service is still in preparation and does not accept orders yet. We will announce the launch here on the blog.",
           ],
         },
       ],
-      ctaLabel: "Open 3D Print Configurator",
     },
   },
   {
