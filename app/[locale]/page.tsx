@@ -25,13 +25,8 @@ interface PackageItem {
   deliverables: string[];
 }
 
+// Two examples that fit the consulting offer, all others are on /tools/product
 const liveProducts = [
-  {
-    id: "print3d",
-    logo: "/logos/print3d.svg",
-    href: null, // in preparation: set https://3d.thesolution.at/ on launch
-    badge: "3D-Druck · Wien",
-  },
   {
     id: "pflegschaftskonto",
     logo: "/logos/pflegschaftskonto.svg",
@@ -39,28 +34,10 @@ const liveProducts = [
     badge: "LegalTech · AT",
   },
   {
-    id: "opengym",
-    logo: "/logos/opengym.svg",
-    href: "https://gym.thesolution.at/",
-    badge: "Self-Hosted · Passkey",
-  },
-  {
     id: "herthafirnbergEnergie",
     logo: "/logos/herthafirnberg-energie.svg",
     href: "https://herthafirnberg-energie.group/",
     badge: "CleanTech · Wien",
-  },
-  {
-    id: "analyseStock",
-    logo: "/logos/analyse-stock.svg",
-    href: "https://agent-eu.thesolution.at/",
-    badge: "AI · Multi-Agent",
-  },
-  {
-    id: "prediction",
-    logo: "/logos/mirofish.svg",
-    href: "https://prediction.thesolution.at/",
-    badge: "AI · Simulation",
   },
 ] as const;
 
@@ -205,6 +182,12 @@ export default async function HomePage({ params }: Props) {
                   {t("expertise")}
                 </a>
               </div>
+              <p style={{ fontSize: "0.88rem", color: "var(--text-secondary)", marginTop: "1rem" }}>
+                {t("privacyNote")}{" "}
+                <Link href="/datenschutz" style={{ textDecoration: "underline" }}>
+                  {t("privacyLink")}
+                </Link>
+              </p>
             </div>
 
             <div style={{ flex: "0.85" }} className="w-full flex justify-center items-center">
@@ -532,13 +515,13 @@ export default async function HomePage({ params }: Props) {
             gap: "1.25rem",
           }}
         >
-          {liveProducts.map((product) => {
-            const Card = product.href ? "a" : "div";
-            return (
-            <Card
+          {liveProducts.map((product) => (
+            <a
               key={product.id}
-              {...(product.href && { href: product.href, target: "_blank", rel: "noopener noreferrer" })}
-              className={product.href ? "glass card-interactive" : "glass"}
+              href={product.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass card-interactive"
               style={{
                 padding: "1.5rem",
                 display: "flex",
@@ -587,7 +570,7 @@ export default async function HomePage({ params }: Props) {
               </p>
               <span
                 style={{
-                  color: product.href ? "var(--accent-teal)" : "var(--text-secondary)",
+                  color: "var(--accent-teal)",
                   fontSize: "0.85rem",
                   fontWeight: 700,
                   display: "inline-flex",
@@ -596,12 +579,11 @@ export default async function HomePage({ params }: Props) {
                   marginTop: "auto",
                 }}
               >
-                <span>{tTools(product.href ? "productsCta" : "comingSoon")}</span>
-                {product.href && <ExternalLink size={14} aria-hidden="true" />}
+                <span>{tTools("productsCta")}</span>
+                <ExternalLink size={14} aria-hidden="true" />
               </span>
-            </Card>
-            );
-          })}
+            </a>
+          ))}
         </div>
       </section>
 

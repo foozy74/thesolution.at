@@ -173,7 +173,6 @@ app/              # App Router pages & layouts
 components/       # Shared components
   Navbar.tsx
   Footer.tsx
-  CookieBanner.tsx
 public/           # Static assets
 ```
 

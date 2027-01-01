@@ -25,7 +25,7 @@ Next.js 15 App Router + React 19 marketing site for thesolution.at (IT consultin
 ### i18n (next-intl) — affects every page
 
 - Locales `de` (default, **no URL prefix**) and `en` (`/en/...`), `localePrefix: "as-needed"` — see `i18n/routing.ts`. `middleware.ts` applies the locale routing to everything except `/api`, `/_next` and files.
-- All pages live under `app/[locale]/`. There is **no** `app/layout.tsx`: `app/[locale]/layout.tsx` renders `<html>`, the Organization JSON-LD, `NextIntlClientProvider`, Navbar/Footer/CookieBanner.
+- All pages live under `app/[locale]/`. There is **no** `app/layout.tsx`: `app/[locale]/layout.tsx` renders `<html>`, the Organization JSON-LD, `NextIntlClientProvider`, Navbar/Footer.
 - Use `Link`, `useRouter`, `usePathname` from `@/i18n/routing` (locale-aware), not from `next/link` / `next/navigation`.
 - UI strings: `messages/de.json` and `messages/en.json` (namespaces `common`, `nav`, `home`, `blog`, `team`, `tools`, …). Keep both files key-identical. Server components: `setRequestLocale(locale)` + `getTranslations`; client components: `useTranslations`.
 - URL convention for canonicals/hreflang: DE = `https://thesolution.at/path`, EN = `https://thesolution.at/en/path`.

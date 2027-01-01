@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { CookieBanner } from "@/components/CookieBanner";
 import "../globals.css";
 
 const SITE_URL = "https://thesolution.at";
@@ -168,7 +167,6 @@ export default async function LocaleLayout({ children, params }: Props) {
           <Navbar />
           <main id="main-content">{children}</main>
           <Footer />
-          <CookieBanner />
         </NextIntlClientProvider>
       </body>
     </html>

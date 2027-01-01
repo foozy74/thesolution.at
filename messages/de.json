@@ -18,13 +18,6 @@
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen"
   },
-  "cookieBanner": {
-    "title": "Datenschutz-Hinweis",
-    "text": "Diese Website verwendet keine Marketing-Cookies, kein Tracking und keine Session-Replays. Es werden keine Drittanbieter-Tracker beim Seitenaufruf geladen.",
-    "learnMore": "Datenschutz lesen",
-    "acknowledge": "Verstanden",
-    "storageNote": "Ihre Bestätigung wird ausschließlich lokal in Ihrem Browser gespeichert."
-  },
   "footer": {
     "heading": "Klare Architektur statt Lizenz- oder KI-Risiko?",
     "headingPrefix": "Klare Architektur statt ",
@@ -75,6 +68,8 @@
     "productsLink": "EU-Produkte",
     "cta": "30-Min. Erstgespräch buchen",
     "expertise": "Pakete & Leistungen",
+    "privacyNote": "Kein Cookie-Banner: Wir setzen keine Marketing- oder Tracking-Cookies.",
+    "privacyLink": "Datenschutz",
     "trust": {
       "yearsValue": "25+ Jahre",
       "yearsLabel": "Enterprise- & KRITIS-Praxis",
@@ -177,7 +172,7 @@
       "badge": "EU Product Lab · Architects who ship",
       "titlePrefix": "Eigene ",
       "titleHighlight": "EU-Live-Produkte",
-      "subtitle": "Wir schreiben nicht nur Folien — wir entwickeln, härten und betreiben eigene europäische SaaS-, KI- und CleanTech-Plattformen im produktiven Einsatz.",
+      "subtitle": "Wir schreiben nicht nur Folien: zwei Beispiele für Plattformen, die wir selbst entwickeln, härten und betreiben.",
       "viewAll": "Alle Produkte im Überblick"
     },
     "latestBlog": {
@@ -335,7 +330,7 @@
   },
   "blog": {
     "metaTitle": "Blog & News - thesolution.at | Produkte, Cloud & AI Updates",
-    "metaDescription": "Neuigkeiten, Produkt-Releases, Sicherheits-Updates und Praxisberichte rund um thesolution.at, PflegschaftsKonto.at, openGym und EU-Cloud-Infrastruktur.",
+    "metaDescription": "Neuigkeiten, Produkt-Releases, Sicherheits-Updates und Praxisberichte rund um thesolution.at, PflegschaftsKonto.at und EU-Cloud-Infrastruktur.",
     "titlePrefix": "Blog &",
     "titleHighlight": "News",
     "subtitle": "Neuigkeiten zu unseren europäischen Produkten, Hardware-Add-ons, Sicherheits-Reviews und Cloud-Architekturen.",
@@ -395,7 +390,7 @@
     },
     "values": {
       "title": "EU Product Lab & Werte",
-      "text": "Unabhängigkeit, Datenschutz und Betriebssicherheit leiten jedes Projekt. Weil wir eigene europäische SaaS- und CleanTech-Anwendungen (u. a. PflegschaftsKonto.at, openGym, Energiezelle Hertha-Firnberg) produktiv hosten und härten, beraten wir ausschließlich auf Basis von Architekturen, die sich im echten Betrieb bewährt haben."
+      "text": "Unabhängigkeit, Datenschutz und Betriebssicherheit leiten jedes Projekt. Weil wir eigene europäische SaaS- und CleanTech-Anwendungen (u. a. PflegschaftsKonto.at, Energiezelle Hertha-Firnberg) produktiv hosten und härten, beraten wir ausschließlich auf Basis von Architekturen, die sich im echten Betrieb bewährt haben."
     },
     "location": {
       "title": "Standort & Arbeitsweise",
@@ -419,10 +414,10 @@
     "email": "E-Mail",
     "hosting": "2. Hosting",
     "hostingText": "Diese Website wird auf einem Server von Oracle Cloud Infrastructure (OCI) gehostet, der über Coolify verwaltet wird. Die Serverstandorte befinden sich in der Europäischen Union (EU). Alle Daten werden ausschließlich in EU-Rechenzentren verarbeitet und gespeichert.",
-    "cookies": "3. Keine Cookie-Verwendung",
-    "cookiesText": "Diese Website verwendet keine Cookies und setzt auch kein Tracking ein. Es werden keine personenbezogenen Daten auf Ihrem Endgerät gespeichert.",
+    "cookies": "3. Keine Tracking-Cookies",
+    "cookiesText": "Diese Website verwendet keine Marketing- oder Tracking-Cookies. Es werden keine personenbezogenen Daten auf Ihrem Endgerät gespeichert.",
     "cookiesImportant": "Diese Website ist rein statisch und benötigt daher keine Cookie-Einwilligung.",
-    "cookiesStorage": "Der lokale Speicher (localStorage) wird ausschließlich verwendet, um Ihre Entscheidung bezüglich des Cookie-Hinweis-Banners zu speichern.",
+    "cookiesStorage": "Gesetzt wird nur ein technisches Cookie für die gewählte Sprache (NEXT_LOCALE). Es endet mit der Browsersitzung.",
     "logs": "4. Server-Log-Dateien",
     "logsText1": "Der Hosting-Provider erhebt automatisch technische Informationen, die Ihr Browser beim Aufruf dieser Website übermittelt. Diese Daten sind für uns nicht personenbezogen zuordenbar.",
     "logsList": [
@@ -483,7 +478,7 @@
     "solutionsLabHeading": "Weitere Tools & Sicherheits-Checklisten",
     "explore": "Lösung ansehen",
     "productsMetaTitle": "EU Product Lab – thesolution.at | Live-Produkte & SaaS",
-    "productsMetaDescription": "SaaS-, IoT-, KI-, 3D-Druck- & Clean-Tech-Produkte aus Europa: 3D-Druck-Service, PflegschaftsKonto.at, WLAN-Sturzmelder, openGym, Energiezelle Hertha-Firnberg, Analyse Stock Agent und Prediction Engine — DSGVO-konform in der EU gehostet.",
+    "productsMetaDescription": "SaaS-, IoT-, KI-, 3D-Druck- & Clean-Tech-Produkte aus Europa: 3D-Druck-Service, PflegschaftsKonto.at, WLAN-Sturzmelder, Energiezelle Hertha-Firnberg und Prediction Engine — DSGVO-konform in der EU gehostet.",
     "productsTitle": "EU Product Lab",
     "productsTitlePrefix": "EU ",
     "productsTitleHighlight": "Product Lab",
@@ -502,10 +497,6 @@
       "name": "WLAN-Sturzmelder",
       "description": "Eigenständige WLAN-Sturzerkennung ohne Fremd-Cloud: kompaktes M5StickS3-Wearable und 60-GHz-Radar-Raummodul mit 1-Klick-Installation im Browser, 45-Sekunden-Entwarnung, Begleit-App und Home-Assistant-Anbindung."
     },
-    "opengym": {
-      "name": "openGym",
-      "description": "Self-hosted Trainings- und Körpergewichts-Tracker mit über 5.600 Übungen, geführten Workouts, Progressionsregeln, optionalem KI-Coach und Passkey-Login — komplett unter eigener Datenkontrolle."
-    },
     "prediction": {
       "name": "Prediction",
       "description": "KI-Prognosemaschine der nächsten Generation. Treffe fundierte Entscheidungen durch Tausende von Simulationen in einer digitalen Sandbox."
@@ -513,10 +504,6 @@
     "herthafirnbergEnergie": {
       "name": "Energiezelle Hertha-Firnberg",
       "description": "Clean-Tech-Plattform für das Pionierquartier Hertha-Firnberg-Straße (1100 Wien): PV-Erzeugung, Speicher- & Live-Telemetrie (Anker SOLIX) sowie interaktiver EAG- & § 16a ElWOG-Ersparnisrechner für Wohnhausanlagen."
-    },
-    "analyseStock": {
-      "name": "Analyse Stock Agent Team",
-      "description": "Dein KI-Investment-Komitee. Spezialisierte Agenten analysieren, debattieren und bewerten Aktien in Echtzeit – transparent und fundiert."
     },
     "cloudshift": {
       "name": "CloudShift",

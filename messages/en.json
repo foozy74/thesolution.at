@@ -18,13 +18,6 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
-  "cookieBanner": {
-    "title": "Privacy Notice",
-    "text": "This website uses no marketing cookies, no tracking, and no session replays. Zero third-party ad or analytics trackers are loaded on page view.",
-    "learnMore": "Privacy Policy",
-    "acknowledge": "Got it",
-    "storageNote": "Your acknowledgement is stored strictly locally in your browser."
-  },
   "footer": {
     "heading": "Ready for Clear Architecture Instead of Licensing or AI Risk?",
     "headingPrefix": "Clear Architecture Instead of ",
@@ -75,6 +68,8 @@
     "productsLink": "EU products",
     "cta": "Book a 30-Min Architecture Call",
     "expertise": "Services & Packages",
+    "privacyNote": "No cookie banner: we set no marketing or tracking cookies.",
+    "privacyLink": "Privacy policy",
     "trust": {
       "yearsValue": "25+ Years",
       "yearsLabel": "Enterprise & Critical Infra",
@@ -177,7 +172,7 @@
       "badge": "EU Product Lab · Architects who ship",
       "titlePrefix": "Live ",
       "titleHighlight": "European Products",
-      "subtitle": "We don't just write slide decks — we build, harden, and operate our own European SaaS, AI, and CleanTech platforms in production.",
+      "subtitle": "We don't just write slide decks: two examples of platforms we build, harden and operate ourselves.",
       "viewAll": "Explore all products"
     },
     "latestBlog": {
@@ -335,7 +330,7 @@
   },
   "blog": {
     "metaTitle": "Blog & News - thesolution.at | Products, Cloud & AI Updates",
-    "metaDescription": "News, product releases, security hardening updates, and engineering notes from thesolution.at, PflegschaftsKonto.at, openGym, and European cloud infrastructure.",
+    "metaDescription": "News, product releases, security hardening updates, and engineering notes from thesolution.at, PflegschaftsKonto.at, and European cloud infrastructure.",
     "titlePrefix": "Blog &",
     "titleHighlight": "News",
     "subtitle": "Updates on our European products, hardware add-ons, security reviews, and cloud architectures.",
@@ -395,7 +390,7 @@
     },
     "values": {
       "title": "EU Product Lab & Values",
-      "text": "Independence, European data sovereignty, and security by design guide every engagement. Because we build, harden, and operate our own European SaaS and CleanTech platforms (including PflegschaftsKonto.at, openGym, and Hertha-Firnberg Energy Cell) in production, our advice is grounded exclusively in battle-tested engineering."
+      "text": "Independence, European data sovereignty, and security by design guide every engagement. Because we build, harden, and operate our own European SaaS and CleanTech platforms (including PflegschaftsKonto.at and Hertha-Firnberg Energy Cell) in production, our advice is grounded exclusively in battle-tested engineering."
     },
     "location": {
       "title": "Location & Delivery",
@@ -419,10 +414,10 @@
     "email": "Email",
     "hosting": "2. Hosting",
     "hostingText": "This website is hosted on a server from Oracle Cloud Infrastructure (OCI), managed via Coolify. Server locations are within the European Union (EU). All data is processed and stored exclusively in EU data centers.",
-    "cookies": "3. No Cookie Usage",
-    "cookiesText": "This website does not use cookies and does not implement any tracking. No personal data is stored on your device.",
+    "cookies": "3. No Tracking Cookies",
+    "cookiesText": "This website does not use marketing or tracking cookies. No personal data is stored on your device.",
     "cookiesImportant": "This website is purely static and therefore does not require cookie consent.",
-    "cookiesStorage": "Local storage (localStorage) is used exclusively to save your decision regarding the cookie notice banner.",
+    "cookiesStorage": "Only a technical cookie for the selected language (NEXT_LOCALE) is set. It expires when the browser session ends.",
     "logs": "4. Server Log Files",
     "logsText1": "The hosting provider automatically collects technical information that your browser transmits when you access this website. This data is not personally identifiable to us.",
     "logsList": [
@@ -483,7 +478,7 @@
     "solutionsLabHeading": "Additional Utilities & Security Guides",
     "explore": "Explore Solution",
     "productsMetaTitle": "EU Product Lab – thesolution.at | Live SaaS & CleanTech Products",
-    "productsMetaDescription": "European SaaS, IoT, AI, 3D printing & CleanTech products: 3D Printing Service, PflegschaftsKonto.at, Wi-Fi Fall Detector, openGym, Hertha-Firnberg Energy Cell, Analyse Stock Agent, and Prediction Engine — GDPR-first EU hosting.",
+    "productsMetaDescription": "European SaaS, IoT, AI, 3D printing & CleanTech products: 3D Printing Service, PflegschaftsKonto.at, Wi-Fi Fall Detector, Hertha-Firnberg Energy Cell, and Prediction Engine — GDPR-first EU hosting.",
     "productsTitle": "EU Product Lab",
     "productsTitlePrefix": "EU ",
     "productsTitleHighlight": "Product Lab",
@@ -502,10 +497,6 @@
       "name": "Wi-Fi Fall Detector",
       "description": "Standalone Wi-Fi fall detection without third-party clouds: compact M5StickS3 wearable and 60 GHz radar room sensor with 1-click browser setup, 45-second false-alarm cancel, companion app, and Home Assistant integration."
     },
-    "opengym": {
-      "name": "openGym",
-      "description": "Self-hosted gym and body-weight tracker with 5,600+ exercises, guided workouts, progression rules, optional AI Coach, and passkey sign-in — fully under your own data control."
-    },
     "prediction": {
       "name": "Prediction",
       "description": "Next-generation AI prediction engine. Make informed decisions through thousands of simulations in a digital sandbox."
@@ -513,10 +504,6 @@
     "herthafirnbergEnergie": {
       "name": "Hertha-Firnberg Energy Cell",
       "description": "Clean-Tech platform for the Hertha-Firnberg-Straße pioneer district in Vienna: local solar generation, battery & live telemetry (Anker SOLIX), plus an interactive Austrian EAG / § 16a ElWOG savings calculator for residential communities."
-    },
-    "analyseStock": {
-      "name": "Analyse Stock Agent Team",
-      "description": "Your AI investment committee. Specialized agents analyze, debate, and evaluate stocks in real time — transparent and well-founded."
     },
     "cloudshift": {
       "name": "CloudShift",
